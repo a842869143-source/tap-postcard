@@ -1,0 +1,36 @@
+放心点 · TapPostcard
+
+打开 TapPostcard.html，选择「试试发照片」。所有操作只发生在练习图片里。
+如果在压缩包预览里打不开，先解压，再选浏览器。手机文件管理器可能只允许预览，
+可以先在电脑上使用，或在手机浏览器访问 https://a842869143-source.github.io/tap-postcard/#zh
+
+想看图解
+打开 zh 文件夹。photo 是发照片，call 是视频电话，type 是调大字体，alarm 是设闹钟。
+classroom 是练习入口单，四个二维码第一次打开需要网络。
+
+想动手练
+打开工具，选「打开练习图」，再选一张完整的练习图片。按圈点一遍，随后关掉提示试试。
+课堂练习单仅供扫描入口，不是单项练习图。
+
+想教家人
+选「做一张练习图」。一张截图对应一步。先遮隐私，再标位置、写提示。
+检查每张画面和放大的局部，保存原图。发图时一并复制打开方法。
+不提供云端存储。刷新会清空当前草稿。请避开付款、密码、验证码和身份资料。
+
+English
+
+Extract the kit, open TapPostcard.html in a modern browser and select EN.
+If your phone only previews HTML, use a desktop browser or visit
+https://a842869143-source.github.io/tap-postcard/#en
+
+Try the illustrated tasks. No real action occurs. Hide the circles on the next attempt.
+To open a picture, select Open a card, then choose photo, call, type or alarm from the en folder.
+The classroom sheet is a set of QR links, not an importable task. The links need a first online visit.
+
+Make a card from one to five screenshots. Cover private pixels before marking each tap.
+Check the close-ups and text, then send the original picture and the opening instructions.
+The draft is in memory only. Avoid passwords, codes, payments or identity details.
+
+Source & license
+https://github.com/a842869143-source/tap-postcard
+MIT. The portable app includes its third-party license notices.

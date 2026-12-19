@@ -1,0 +1,35 @@
+{
+  "name": "tap-postcard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A phone practice postcard for family tech support. Turn screenshots into a picture you can tap.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "examples": "node scripts/examples.mjs",
+    "demo": "node scripts/demo.mjs",
+    "format": "prettier --write src tests scripts playwright.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "e2e": "playwright test",
+    "check": "npm run typecheck && npm test && npm run build && npm run e2e"
+  },
+  "dependencies": {
+    "lucide-preact": "1.94.0",
+    "preact": "^10.27.2",
+    "qr": "0.7.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}

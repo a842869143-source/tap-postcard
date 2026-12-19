@@ -1,0 +1,337 @@
+/* The same controls surround both simulated and personal screens. */
+.simulation {
+  font-weight: 700;
+  color: var(--green);
+  gap: 0.4em;
+}
+.practice {
+  --display-height: min(69vh, 642px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1fr);
+  gap: 3em;
+  align-items: center;
+  max-width: 1000px;
+  margin: 2.2vh auto 0;
+}
+.practice-copy {
+  padding: 1.25em 0;
+}
+.practice-label {
+  font-size: 1.12em;
+  color: var(--muted);
+  font-weight: 600;
+  gap: 0.75em;
+}
+.count {
+  white-space: nowrap;
+  color: var(--blue);
+}
+.track {
+  display: flex;
+  gap: 8px;
+  margin: 0.8em 0 2.3em;
+}
+.track span {
+  height: 8px;
+  border-radius: 5px;
+  flex: 1;
+  background: #d7e2f7;
+}
+.track .filled {
+  background: var(--blue);
+}
+.instruction {
+  gap: 1.1em;
+}
+.instruction h1 {
+  font-size: clamp(1.9em, 2.75vw, 2.45em);
+  text-wrap: pretty;
+}
+.speak.round {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  background: var(--ice);
+  color: var(--blue);
+}
+.speak.round svg.lucide {
+  height: 1.7em;
+  width: 1.7em;
+}
+.feedback {
+  font-size: 1.26em;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 0.8em;
+}
+.feedback.try {
+  color: #8d470b;
+  font-weight: 700;
+}
+.feedback.good {
+  color: var(--green);
+  font-weight: 700;
+}
+.speech-note {
+  margin: 0.65em 0 0;
+}
+.controls {
+  gap: 1em;
+  margin: 2.6em 0 0.75em;
+}
+.controls .btn {
+  flex: 1;
+  font-size: 1.12em;
+  min-height: 3.25em;
+}
+.controls .soft {
+  background: #dfeaff;
+}
+.fine-actions {
+  justify-content: space-between;
+  font-size: 1.04em;
+  color: #354f76;
+}
+.practice-copy > .safe {
+  justify-content: center;
+  margin-top: 1.65em;
+  border-top: 1px solid var(--line);
+  padding-top: 1.3em;
+}
+.practice-phone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--display-height) + 48px);
+  border-radius: 32px;
+  background: #e3eeff;
+  padding: 1.6em;
+}
+.screen {
+  width: min(100%, calc(var(--ratio) * var(--display-height)));
+  min-width: 0;
+  touch-action: manipulation;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 7px #162e55,
+    0 14px 30px #253e672c;
+  border-radius: 20px;
+  background: white;
+}
+.screen > img {
+  border-radius: inherit;
+}
+.screen:focus-visible {
+  outline-offset: 10px;
+}
+.ring {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  width: clamp(50px, 20%, 78px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #db420d;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 7px #e9711d3f,
+    inset 0 0 0 2px white;
+  transform: translate(-50%, -50%);
+  animation: ping 0.42s ease-out;
+}
+.paint .ring {
+  width: clamp(38px, 17%, 68px);
+  border-width: 3px;
+}
+.screen.success .ring {
+  background: var(--green);
+  color: white;
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--green);
+  animation: ping 0.18s ease-out;
+}
+.screen.success .ring svg {
+  width: 68%;
+  height: 68%;
+  stroke-width: 3;
+}
+.lens {
+  overflow: auto;
+  border-radius: 16px;
+  max-width: 100%;
+  width: fit-content;
+  margin: 1.4em auto;
+  background: var(--ice);
+  padding: 8px;
+}
+.lens-inner {
+  width: 280px;
+  height: 164px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 11px;
+}
+.lens img {
+  max-width: none;
+  position: absolute;
+}
+.lens .ring {
+  width: 69px;
+}
+.zoomed {
+  text-align: center;
+}
+.zoomed .text-btn {
+  margin: 0.4em auto 0;
+}
+@keyframes ping {
+  0% {
+    scale: 0.85;
+    opacity: 0.5;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+/* Native dialog keeps focus inside and supports Escape. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  padding: 0;
+  border: 0;
+  width: min(92vw, 550px);
+  background: white;
+  color: var(--ink);
+  border-radius: 27px;
+  box-shadow: 0 30px 120px #10224936;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #10234c85;
+}
+dialog.wide {
+  width: min(95vw, 876px);
+}
+.dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: white;
+  gap: 0.75em;
+  border-bottom: 1px solid var(--line);
+  padding: 1.1em 1.6em;
+}
+.dialog-head h2 {
+  font-size: 1.35em;
+}
+.dialog-head .round {
+  background: #f1f4fc;
+}
+.prose,
+.review-grid {
+  padding: 1.3em 1.75em 1.75em;
+}
+.prose p,
+.share-options p {
+  font-size: 1em;
+  margin: 0.38em 0 1.25em;
+}
+.prose h3 {
+  font-size: 1.1em;
+}
+.review-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.6em;
+}
+.card-preview {
+  background: #f2f5fc;
+  border-radius: 12px;
+  max-height: 65vh;
+  overflow: auto;
+  box-shadow: 0 0 0 1px var(--line);
+  scrollbar-gutter: stable;
+}
+.card-preview span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 32vh;
+}
+.card-preview img {
+  width: 100%;
+  height: auto;
+}
+.qr-line {
+  margin: 0.7em 0 0.8em;
+  gap: 1em;
+}
+.qr {
+  width: 46%;
+  height: auto;
+  flex-shrink: 0;
+}
+.qr-line p {
+  margin: 0;
+  font-size: 1.03em;
+  color: var(--muted);
+}
+.share-options .btn {
+  margin: 0.7em 0;
+}
+.share-options .small {
+  font-size: 0.935em;
+}
+.share-options h3 {
+  text-wrap: pretty;
+  margin: 0.2em 0 0.4em;
+}
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85em;
+  padding: 1em;
+  background: #fff4d3;
+  cursor: pointer;
+  border-radius: 14px;
+  line-height: 1.62;
+  font-weight: 600;
+}
+.consent input {
+  height: 24px;
+  width: 24px;
+  flex-shrink: 0;
+  margin: 0.15em 0;
+}
+.share-options > .text-btn {
+  margin: 0.4em auto;
+}
+.manual {
+  margin: 1em 0;
+}
+.share-message {
+  color: var(--green);
+  margin: 0.8em 0;
+  font-size: 0.98em;
+  line-height: 1.5;
+}
+.share-message:empty,
+.share-options .save-tip {
+  display: none;
+}
+.spin {
+  animation: spin 1.5s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

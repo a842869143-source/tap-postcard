@@ -1,0 +1,56 @@
+# Testing and limits
+
+## Reproduce the checks
+
+Start with Node.js 22.18 or newer and npm. The project binds the development and test server to loopback.
+
+```sh
+npm ci
+npx playwright install chromium webkit
+npm run check
+```
+
+The default tests use Chromium or a standard Windows Chrome installation if present. Set `TEST_ENGINE=webkit` to repeat browser checks with Playwright WebKit. An optional `TEST_BROWSER` sets the path to the matching executable. For example, in PowerShell after installing Playwright browsers, run the following.
+
+```powershell
+$env:TEST_ENGINE = 'webkit'
+npm run e2e
+```
+
+Run `npm run examples` after a build to export the included fictional cards, re-open them in isolated offline tabs and render the classroom PDFs. This step uses Chromium. Run `npm run demo` to capture the README walkthrough from those example cards. The animation step additionally needs ffmpeg with GIF and H.264 output. `python scripts/pack.py` uses Python 3's standard library to bundle the offline HTML, exercise images, instructions and PDFs. None of these steps publishes anything.
+
+## Version 1.0 test notes
+
+Local Windows runs used Chrome 159 and Playwright WebKit 27.2, with touch emulation and viewport checks from 320 to 1,392 CSS pixels wide. All six unit tests and the 20 browser checks in each engine passed. These are software tests, not trials on a physical phone or with families.
+
+| Area | What the test actually checks |
+| --- | --- |
+| Practice | Four full tap sequences, hiding cues, misses, local retry, zoom, help, keyboard activation and no fallback to a remote voice |
+| Creation | Synthetic screenshot, two-corner and drag redaction, preview, consent control, actual PNG download, re-import, masked pixel and remix |
+| Delivery | Stubbed share sheet and clipboard, public routes without personal data, image-only payload and conditional download UI |
+| Local use | Portable file with network disabled, offline refresh after service worker readiness, public cache key inventory |
+| Accessibility | axe-core checks on seven UI states plus manual visual inspection. No certification of conformance |
+| Printing | Four QR destinations per language, one A4 page in Chromium and manual rendering of the resulting PDFs |
+
+The UI tests never send messages or inspect the user's clipboard. System speech, native share destinations, real print hardware, third-party webviews, screen readers and individual versions of messaging apps need separate device testing.
+
+## How small can a card get?
+
+The transport test uses one synthetic five-step lesson with Chinese captions. It resizes the whole image once with the browser canvas and encodes it as JPEG. Success requires all captions, five steps, title and tap positions within 0.001 of the originals. It does not measure picture legibility or whether a phone camera can read the QR code.
+
+| Long edge, pixels | JPEG quality inputs | Chrome | WebKit |
+| --- | --- | --- | --- |
+| 2560, 2048, 1920, 1600, 1440, 1280, 1080, 960 | 0.82, 0.55, 0.35 | 24 of 24 read | 24 of 24 read |
+| 720 | Same three | 0 of 3 read | 0 of 3 read |
+| 70 px removed from bottom of original | PNG | Rejected | Rejected |
+
+An earlier 8-pixel-cell prototype rejected all three 1080-pixel variants. The published layout uses 10-pixel cells. At 720 pixels on the long edge this particular card was only 176 pixels wide, below the 220-pixel reader limit. Other text lengths, step counts, resizing kernels, low quality, overlays and repeated forwarding can change the result. The original PNG remains the best way to share a personal card. The test writes the individual outcomes under `dist/qa/`.
+
+Another test covers cards with one, three and five panels as PNG, two resized JPEG variants and a WebP encoding request. It checks the recovered caption, a covered area and a visible target, and decodes the reader QR separately. A browser may fall back to PNG for unsupported canvas encodings.
+
+## When trying a real device
+
+1. Begin with a public practice link. Check if the last tap feels safe and the circles can be hidden.
+2. Use the sample editor to make a fictional card. Send a copy to yourself or a willing partner. Record where saving and selecting a picture become confusing.
+3. Repeat with the original file if the chat app recompressed it. Compare pixel dimensions. Never put a private screenshot in an issue.
+4. If offline use matters, load the portable file separately. The web cache can be unavailable or evicted.

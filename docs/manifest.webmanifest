@@ -1,0 +1,17 @@
+{
+  "name": "放心点 · TapPostcard",
+  "short_name": "TapPostcard",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#f7f9ff",
+  "background_color": "#f7f9ff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
