@@ -17,7 +17,7 @@ $env:TEST_ENGINE = 'webkit'
 npm run e2e
 ```
 
-Run `npm run examples` after a build to export the included fictional cards, re-open them in isolated offline tabs and render the classroom PDFs. This step uses Chromium. Run `npm run demo` to capture the README walkthrough from those example cards. The animation step additionally needs ffmpeg with GIF and H.264 output. `python scripts/pack.py` uses Python 3's standard library to bundle the offline HTML, exercise images, instructions and PDFs. None of these steps publishes anything.
+Run `npm run examples` after a build to export the included fictional cards, re-open them in isolated offline tabs and render the classroom PDFs. This step uses Chromium. Run `npm run demo` to capture the original release walkthrough from those example cards. The [README images](../media/post/README.md) are separate editorial exports. The animation step additionally needs ffmpeg with GIF and H.264 output. `python scripts/pack.py` uses Python 3's standard library to bundle the offline HTML, exercise images, instructions and PDFs. None of these steps publishes anything.
 
 ## Version 1.0 test notes
 

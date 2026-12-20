@@ -1,4 +1,4 @@
-// Optional README animation from real, offline app interactions. Requires ffmpeg.
+// Release walkthrough from real, offline app interactions. Requires ffmpeg.
 // The screenshots are never taken from an existing browser profile.
 import { chromium } from 'playwright'
 import { existsSync } from 'node:fs'
