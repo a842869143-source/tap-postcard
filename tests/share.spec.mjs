@@ -1,5 +1,19 @@
 import { expect, test } from '@playwright/test'
 
+test('public previews use one static cover and never request it during practice', async ({ page }) => {
+  const requests = []
+  page.on('request', r => requests.push(r.url()))
+  await page.goto('/?private=test#zh/photo')
+  await expect(page.locator('.practice-label')).toBeVisible()
+  const cover = 'https://a842869143-source.github.io/tap-postcard/share.jpg'
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', cover)
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', cover)
+  expect(requests.some(url => url.includes('share.jpg'))).toBe(false)
+  const image = await page.request.get('/share.jpg')
+  expect(image.headers()['content-type']).toBe('image/jpeg')
+  expect((await image.body()).length).toBeLessThan(1_000_000)
+})
+
 // Intercept the Web Share and clipboard interfaces inside an isolated test page.
 // No OS share panel, contacts, real clipboard or delivery service are involved.
 test('share sample as URL and personal card as reviewed picture only', async ({ page }) => {

@@ -2,7 +2,7 @@
 // the user's device or requests beyond this static folder are stored here.
 const scope = self.registration.scope
 const prefix = 'tappostcard:' + scope + ':'
-const cacheKey = prefix + 'rNvxGDUPBrPJ83bo'
+const cacheKey = prefix + 'J5yI259x9pTeTUXG'
 const assets = ['index.html', 'manifest.webmanifest', 'icon.svg'].map(name => new URL(name, scope).href)
 self.addEventListener('install', event => {
   event.waitUntil(

@@ -5,6 +5,7 @@ const types = {
   js: 'text/javascript',
   svg: 'image/svg+xml',
   png: 'image/png',
+  jpg: 'image/jpeg',
   webmanifest: 'application/manifest+json',
   txt: 'text/plain',
 }

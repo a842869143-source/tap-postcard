@@ -1,6 +1,6 @@
 import { build } from 'esbuild'
 import { createHash } from 'node:crypto'
-import { mkdir, writeFile, readFile } from 'node:fs/promises'
+import { copyFile, mkdir, writeFile, readFile } from 'node:fs/promises'
 import { watch } from 'node:fs'
 
 const read = path => readFile(path, 'utf8')
@@ -46,8 +46,26 @@ async function generate() {
     .replaceAll('\r\n', '\n')
   const svg = await read('art/icon.svg')
   const icon = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')
+  // A single public cover for all routes. No personal pictures or lesson data in previews.
+  const site = 'https://a842869143-source.github.io/tap-postcard/'
+  const coverAlt = '放心点 · TapPostcard。母女一起练习用手机。A mother and daughter practicing together.'
   function render(web) {
-    const hosted = web ? '<link rel="manifest" href="./manifest.webmanifest">' : ''
+    const hosted = web
+      ? [
+          '<link rel="manifest" href="./manifest.webmanifest">',
+          '<meta property="og:type" content="website">',
+          '<meta property="og:site_name" content="放心点 · TapPostcard">',
+          `<meta property="og:url" content="${site}">`,
+          `<meta property="og:image" content="${site}share.jpg">`,
+          '<meta property="og:image:type" content="image/jpeg">',
+          '<meta property="og:image:width" content="1280">',
+          '<meta property="og:image:height" content="640">',
+          `<meta property="og:image:alt" content="${coverAlt}">`,
+          '<meta name="twitter:card" content="summary_large_image">',
+          `<meta name="twitter:image" content="${site}share.jpg">`,
+          `<meta name="twitter:image:alt" content="${coverAlt}">`,
+        ].join('')
+      : ''
     return (
       '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8">\n' +
       "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-" +
@@ -77,6 +95,7 @@ async function generate() {
   await Promise.all([
     writeFile('docs/.nojekyll', ''),
     writeFile('docs/index.html', home),
+    copyFile('art/share.jpg', 'docs/share.jpg'),
     writeFile('docs/icon.svg', svg),
     writeFile('docs/manifest.webmanifest', manifest),
     writeFile('docs/sw.js', (await read('scripts/worker.js')).replace('__VERSION__', version)),
