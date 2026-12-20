@@ -9,6 +9,7 @@ These assets belong to the [Chinese](../../README.md) and [English](../../README
 | `practice-*.gif` | The four steps of the built-in photo lesson, captured offline. The magnifying glass enlarges the selected detail. Text and framing are specific to the animation. |
 | `practice-*.webp` | The final Send step, used as a still for reduced motion. |
 | `strip-*.webp` | A detail from each [sample postcard](../../examples), showing why its bottom edge matters. To try an import, use the complete example PNG. |
+| `lesson-cards-*.pdf` | Four cut-out invitations per A4 page. Each QR code and PDF link opens the same public demo. Check both the language and the task after changing a route. These cards contain no personal lesson data. |
 
 The felt portrait and four object illustrations were made with OpenAI image generation for this project. All phone screens come from the fictional tasks in [lessons.ts](../../src/lessons.ts). Display lettering uses [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc). No font files or third-party project artwork are embedded in the app by this set.
 

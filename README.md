@@ -52,6 +52,8 @@
 
 ## 带一堂手机课
 
+想让大家回家接着练？[打印四张可剪开的入口卡](media/post/lesson-cards-zh.pdf)，一张 A4 纸就够。每人带走想练的那一张，扫码就能回到同一个示例。下载 PDF 后也可以直接点卡片。
+
 [打开四项练习单](https://a842869143-source.github.io/tap-postcard/#zh/sheet)或[保存入口图](examples/zh/classroom.png)。第一次访问网页需要联网，教室信号不好时可以提前准备[离线工具包](https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard-kit.zip)。
 
 单项练习原图　[发照片](examples/zh/photo.png)　[打视频电话](examples/zh/call.png)　[调大字号](examples/zh/type.png)　[设闹钟](examples/zh/alarm.png)

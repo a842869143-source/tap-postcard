@@ -52,6 +52,8 @@ Your family can read the picture as it is. To practice, they save the whole pict
 
 ## Teach a group
 
+[Print four take-home cards on one A4 sheet](media/post/lesson-cards-en.pdf). Cut them apart so each person can take the lesson they want to practice. Scan the code to return to that lesson, or tap a card in the downloaded PDF.
+
 [Print one sheet with four lessons](https://a842869143-source.github.io/tap-postcard/#en/sheet) or [save the four codes together](examples/en/classroom.png). First visits need internet. For a room with patchy Wi-Fi, bring the [offline kit](https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard-kit.zip).
 
 Individual cards &nbsp; [Photos](examples/en/photo.png) · [Video calls](examples/en/call.png) · [Text size](examples/en/type.png) · [Alarms](examples/en/alarm.png)
