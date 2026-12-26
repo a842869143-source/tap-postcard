@@ -10,6 +10,7 @@ const fixture = (
       resolveDir: process.cwd(),
     },
     bundle: true,
+    loader: { '.svg': 'dataurl', '.webp': 'dataurl' },
     write: false,
     format: 'iife',
     globalName: 'transport',

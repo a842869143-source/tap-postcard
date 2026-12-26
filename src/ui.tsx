@@ -1,9 +1,10 @@
 import { createContext } from 'preact'
 import type { ComponentChildren } from 'preact'
-import { useContext, useEffect, useRef } from 'preact/hooks'
-import { CircleHelp, X, Languages, Type, Check, ChevronLeft } from 'lucide-preact'
+import { useContext, useLayoutEffect, useRef } from 'preact/hooks'
+import { CircleHelp, X, Languages, Check, ChevronLeft } from 'lucide-preact'
 import type { Lang } from './model.ts'
 import icon from '../art/icon.svg'
+import wordmark from '../art/wordmark.svg'
 
 export const Language = createContext<Lang>('zh')
 export const useWords = () => {
@@ -12,12 +13,19 @@ export const useWords = () => {
 }
 
 export function Logo({ home }: { home: () => void }) {
+  const lang = useContext(Language)
   const t = useWords()
   return (
     <button onClick={home} class="brand" aria-label={t('放心点 TapPostcard 首页', 'TapPostcard home')}>
-      <img src={icon} alt="" width="44" height="44" />
-      <span>{t('放心点', 'TapPostcard')}</span>
-      <small>{t('TapPostcard', '')}</small>
+      <img class="brand-icon" src={icon} alt="" width="44" height="44" />
+      {lang === 'zh' ? (
+        <>
+          <img class="brand-script" src={wordmark} alt="放心点" width="96" height="33" />
+          <small>TapPostcard</small>
+        </>
+      ) : (
+        <span>TapPostcard</span>
+      )}
     </button>
   )
 }
@@ -35,16 +43,23 @@ export function Tools({
 }) {
   const t = useWords()
   return (
-    <div class="tools">
+    <div class="tools preferences">
       <button class="icon-text" onClick={zoom} aria-pressed={big} title={t('切换大字', 'Larger text')}>
-        <Type />
+        <span class="type-glyph" aria-hidden="true">
+          A<b>A</b>
+        </span>
         {t('大字', 'Large')}
       </button>
       <button class="icon-text" onClick={toggleLang} aria-label={t('EN · English', '中文')}>
         <Languages />
         {t('EN', '中文')}
       </button>
-      <button class="round" onClick={help} aria-label={t('使用说明', 'How to use')}>
+      <button
+        class="round"
+        onClick={help}
+        title={t('使用说明', 'How to use')}
+        aria-label={t('使用说明', 'How to use')}
+      >
         <CircleHelp />
       </button>
     </div>
@@ -74,7 +89,8 @@ export function Dialog({
 }) {
   const t = useWords()
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  // Make the modal and its focus trap active before the first visible frame.
+  useLayoutEffect(() => {
     const el = ref.current!
     if (typeof el.showModal === 'function') el.showModal()
     else el.setAttribute('open', '')

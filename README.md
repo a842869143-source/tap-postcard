@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#zh/create">制作练习</a> · <a href="https://a842869143-source.github.io/tap-postcard/#zh/open">打开练习</a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard.html">离线</a> · <a href="README.en.md">English</a>
+  <a href="https://a842869143-source.github.io/tap-postcard/#zh">打开首页</a> · <a href="https://a842869143-source.github.io/tap-postcard/#zh/create">制作练习</a> · <a href="https://a842869143-source.github.io/tap-postcard/#zh/open">打开练习</a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard.html">离线</a> · <a href="README.en.md">English</a>
 </p>
 
 <p align="center">

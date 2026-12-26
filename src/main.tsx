@@ -26,6 +26,8 @@ function App() {
   const [route, set] = useState<Route>(current)
   const { lang, page, lesson } = route
   const [draft, update] = useState<Draft>(() => fresh(lang))
+  // This visit only. No profile, storage or tracking across visits.
+  const [completed, record] = useState<Topic[]>([])
   const [share, send] = useState<Lesson | null>(null)
   const [big, zoom] = useState(false),
     [help, explain] = useState(false)
@@ -178,6 +180,8 @@ function App() {
           {page === 'home' && (
             <Home
               start={practice}
+              completed={completed}
+              sheet={() => navigate({ page: 'sheet', lang })}
               read={() => navigate({ page: 'open', lang })}
               create={create}
               share={id => send(demo(id, lang))}
@@ -211,6 +215,9 @@ function App() {
               home={preview ? create : home}
               remix={() => (preview ? create() : adapt(lesson))}
               preview={preview}
+              onFinish={topic =>
+                record(current => (current.includes(topic) ? current : [...current, topic]))
+              }
             />
           )}
         </main>
@@ -221,9 +228,6 @@ function App() {
               {t('图片在本机处理，无需注册', 'Local image processing. No account.')}
             </span>
             <div>
-              <button onClick={() => navigate({ page: 'sheet', lang })}>
-                {t('打印练习单', 'Practice sheet')}
-              </button>
               <button onClick={() => explain(true)}>{t('使用说明', 'How to use')}</button>
               <a
                 href="https://github.com/a842869143-source/tap-postcard"

@@ -1,0 +1,97 @@
+import { test, expect } from '@playwright/test'
+
+test('the home artwork and display fonts work offline at both text sizes', async ({ page }) => {
+  await page.goto('/#zh')
+  await expect(page.locator('.lesson-tile')).toHaveCount(4)
+  await page.context().setOffline(true)
+  for (const lang of ['zh', 'en']) {
+    if (lang === 'en') await page.getByRole('button', { name: 'English' }).click()
+    for (const big of [false, true]) {
+      const size = page.locator('.preferences [aria-pressed]')
+      if ((await size.getAttribute('aria-pressed')) !== String(big)) await size.click()
+      for (const width of [320, 390, 609, 768, 1024, 1200, 1440]) {
+        await page.setViewportSize({ width, height: 844 })
+        const defects = await page.evaluate(async () => {
+          const failures = []
+          await document.fonts.ready
+          for (const face of ['CardRounded', 'CardSC']) {
+            const loaded = await document.fonts.load('700 20px ' + face, face === 'CardSC' ? '点' : 'A')
+            if (!loaded.length || loaded.some(font => font.status !== 'loaded')) failures.push(face)
+          }
+          const pictures = [...document.querySelectorAll('.hello-art,.tile-start .badge img')]
+          await Promise.all(pictures.map(i => i.decode()))
+          if (pictures.length !== 5 || pictures.some(i => !i.naturalWidth || !i.width))
+            failures.push('missing art')
+          for (const button of document.querySelectorAll('button')) {
+            const r = button.getBoundingClientRect()
+            if (
+              r.width &&
+              (r.width < 43.9 || r.height < 43.9 || r.right > innerWidth + 1 || r.left < -1)
+            )
+              failures.push(button.className)
+          }
+          const hero = document.querySelector('.hello-art').getBoundingClientRect()
+          const cta = document.querySelector('.hero-actions .primary').getBoundingClientRect()
+          if (cta.right > hero.left + hero.width * 0.07 && cta.bottom > hero.top + hero.height * 0.15)
+            failures.push('portrait covers button')
+          if (document.documentElement.scrollWidth > innerWidth + 1) failures.push('horizontal scroll')
+          return failures
+        })
+        expect.soft(defects, lang + ' ' + width + ' large=' + big).toEqual([])
+      }
+    }
+  }
+})
+
+test('a practice mark follows the task across languages and clears on reload', async ({ page }) => {
+  await page.goto('/#zh')
+  await page.locator('.lesson-tile.alarm .tile-start').click()
+  const screen = page.locator('.screen')
+  await screen.press('Enter')
+  await expect(page.locator('.count')).toContainText('2 / 3')
+  await page.locator('.back').click()
+  await expect(page.locator('.seal')).toHaveCount(0)
+  await page.locator('.lesson-tile.alarm .tile-start').click()
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.locator('.count')).toContainText(i + ' / 3')
+    await screen.press('Enter')
+  }
+  await expect(page.locator('.finish')).toBeVisible()
+  await page.locator('.back').click()
+  await expect(page.locator('.seal')).toHaveCount(1)
+  await expect(page.locator('.alarm .seal')).toHaveText('已练过')
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.locator('.alarm .seal')).toHaveText('Done')
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0])
+  await page.reload()
+  await expect(page.locator('.lesson-tile')).toHaveCount(4)
+  await expect(page.locator('.seal')).toHaveCount(0)
+})
+
+test('the zoom lens keeps an edge target aligned on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  for (const lang of ['zh', 'en']) {
+    await page.goto('/#' + lang + '/photo')
+    await page.reload()
+    await page.locator('.tools [aria-pressed]').click()
+    await expect(page.locator('.screen')).toBeInViewport({ ratio: 0.99 })
+    await expect(page.locator('.controls .soft')).toBeInViewport({ ratio: 0.98 })
+    await page.locator('.controls .soft').click()
+    await expect(page.locator('.lens img')).toBeVisible()
+    const target = await page.locator('.lens').evaluate(lens => {
+      const img = lens.querySelector('img').getBoundingClientRect()
+      const ring = lens.querySelector('.ring').getBoundingClientRect()
+      const box = lens.getBoundingClientRect()
+      return {
+        fits:
+          lens.scrollWidth <= lens.clientWidth + 1 && ring.right < box.right && ring.bottom < box.bottom,
+        x: (ring.left + ring.width / 2 - img.left) / img.width,
+        y: (ring.top + ring.height / 2 - img.top) / img.height,
+      }
+    })
+    expect(target.fits).toBe(true)
+    expect(target.x).toBeCloseTo(330 / 360, 2)
+    expect(target.y).toBeCloseTo(576 / 622, 2)
+    await page.keyboard.press('Escape')
+  }
+})

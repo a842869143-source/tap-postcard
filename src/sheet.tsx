@@ -4,19 +4,31 @@ import { surface, box, label, image, INK, BLUE } from './images.ts'
 import { titles, totals } from './lessons.ts'
 import { topics, publicLink } from './model.ts'
 import type { Lang, Topic } from './model.ts'
-import { qrMatrix } from './postcard.ts'
+import { qrMatrix, drawBadge, paperTints } from './postcard.ts'
 import { Back, useWords } from './ui.tsx'
-import hello from '../art/hello.svg'
+import portrait from '../art/family.webp'
+import patchwork from '../art/patches.webp'
+import { Badge } from './artwork.tsx'
 import icon from '../art/icon.svg'
 
 async function renderSheet(lang: Lang) {
   const zh = lang === 'zh'
   const c = surface(1440, 2036)
-  const hero = await image(hello)
+  const [hero, patches] = await Promise.all([image(portrait), image(patchwork)])
   c.drawImage(await image(icon), 72, 64, 74, 74)
   label(c, zh ? '放心点   TapPostcard' : 'TapPostcard', 164, 100, 43, INK, 750)
-  box(c, 60, 171, 1320, 348, 46, '#e3edff')
-  c.drawImage(hero, 815, 178, 535, 341)
+  box(c, 60, 171, 1320, 348, 46, '#e5efff')
+  c.drawImage(hero, 874, 192, 393, 327)
+  c.strokeStyle = '#7596cc'
+  c.lineWidth = 3.5
+  c.setLineDash([10, 14])
+  c.lineCap = 'round'
+  c.stroke(
+    new Path2D(
+      'M719 337 C797 324 806 245 765 255 C730 267 778 310 824 304 C842 248 799 247 796 276 Q789 316 886 354',
+    ),
+  )
+  c.setLineDash([])
   label(c, zh ? '手机练习单' : 'Practice together', 110, 258, zh ? 78 : 71, INK, 750)
   label(
     c,
@@ -39,9 +51,12 @@ async function renderSheet(lang: Lang) {
   for (const [i, id] of topics.entries()) {
     const x = 62 + (i % 2) * 670,
       y = 564 + Math.floor(i / 2) * 603
-    box(c, x, y, 645, 578, 36, ['#eaf1ff', '#e3f6ef', '#fff2d8', '#f1edff'][i]!)
+    box(c, x, y, 645, 578, 36, paperTints[i]!)
     const center = x + 322
-    label(c, titles[id][zh ? 0 : 1], center, y + 70, 48, INK, 720, 'center')
+    const iconSize = 74
+    const title = titles[id][zh ? 0 : 1]
+    label(c, title, center + 42, y + 59, 46, INK, 700, 'center')
+    drawBadge(c, patches, i, center - 47 - c.measureText(title).width / 2, y + 22, iconSize)
     const m = qrMatrix(publicLink(id, lang, location))
     const r = Math.floor(408 / m.length)
     const ox = center - Math.round((m.length * r) / 2),
@@ -162,6 +177,7 @@ export function Sheet({
         <div class="paper-links">
           {topics.map(id => (
             <button class="text-btn" key={id} onClick={() => start(id)}>
+              <Badge id={id} />
               {titles[id][lang === 'zh' ? 0 : 1]}
             </button>
           ))}

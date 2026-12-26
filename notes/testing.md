@@ -17,7 +17,15 @@ $env:TEST_ENGINE = 'webkit'
 npm run e2e
 ```
 
-Run `npm run examples` after a build to export the included fictional cards, re-open them in isolated offline tabs and render the classroom PDFs. This step uses Chromium. Run `npm run demo` to capture the original release walkthrough from those example cards. The [README images](../media/post/README.md) are separate editorial exports. The animation step additionally needs ffmpeg with GIF and H.264 output. `python scripts/pack.py` uses Python 3's standard library to bundle the offline HTML, exercise images, instructions and PDFs. None of these steps publishes anything.
+Run `npm run examples` after a build to export the included fictional cards, re-open them in isolated offline tabs and render the classroom PDFs. This step uses Chromium. Run `npm run demo` to capture the current release walkthrough from those example cards. The [README images](../media/post/README.md) are separate editorial exports. The animation step additionally needs ffmpeg with GIF and H.264 output. `python scripts/pack.py` uses Python 3's standard library to bundle the offline HTML, exercise images, instructions and PDFs. None of these steps publishes anything.
+
+## Version 1.1 test notes
+
+Six unit tests passed. All 24 browser tests passed in both Chrome and Playwright WebKit on Windows, including the checks in [appearance.spec.mjs](../tests/appearance.spec.mjs). The tests cover loading the local artwork and fonts, the lifetime of a completion check and the position of a magnified target while it animates.
+
+For release review, each engine also rendered 522 combinations of 29 viewport sizes (320 to 1,670 CSS pixels wide), two languages and the home, photo, reader, maker start and classroom pages. Both text sizes were checked wherever the toggle is present. There was no horizontal page overflow or clipping of the practice controls. Short screens can still require vertical scrolling. Long English task names can use two lines.
+
+The v1.0 reader at `c07aad9` opened all eight new sample cards offline in Chrome. The v1.1 reader opened all eight previous samples. These checks inspected the first picture and step count. The JPEG results below were also reproduced in both engines. Individual phone models and messaging apps were outside these tests.
 
 ## Version 1.0 test notes
 

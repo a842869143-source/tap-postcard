@@ -1,6 +1,6 @@
 // All screens are deliberately fictional. They contain no real account, system
 // controls or platform UI assets. CSS-size coordinates below are doubled on export.
-import { BLUE, INK, box, frame, label, surface } from './images.ts'
+import { BLUE, INK, FONT, box, frame, label, surface, rounded } from './images.ts'
 import type { Brush } from './images.ts'
 import type { Lang, Lesson, Topic } from './model.ts'
 
@@ -91,7 +91,7 @@ function gallery(c: Brush, x: number, y: number, size: number, i: number) {
   c.translate(x, y)
   c.scale(size / 100, size / 100)
   c.beginPath()
-  c.rect(0, 0, 100, 100)
+  rounded(c, 0, 0, 100, 100, 6)
   c.clip()
   box(c, 0, 0, 100, 100, 0, ['#c0deff', '#86cbf7', '#ffc69d', '#f5dca1', '#bce3dc', '#ddd6f9'][i]!)
   if (i === 1) {
@@ -132,16 +132,36 @@ function gallery(c: Brush, x: number, y: number, size: number, i: number) {
   c.restore()
 }
 
-function chat(c: Brush, zh: boolean, menu: boolean) {
-  box(c, 0, 0, W, H, 0, '#ecf0f5')
+function chat(c: Brush, zh: boolean, menu: boolean, calling = false) {
+  box(c, 0, 0, W, H, 0, '#edf1f6')
   top(c, zh ? '小林' : 'Alex')
-  label(c, zh ? '上午 9:38' : '9:38 AM', 180, 119, 14, gray, 500, 'center')
-  avatar(c, 14, 146)
-  box(c, 65, 146, zh ? 181 : 209, 44, 12, 'white')
-  label(c, zh ? '今天出去玩得好吗？' : 'How was your day?', 77, 168, 17, INK, 500)
-  avatar(c, 304, 215, true)
-  box(c, zh ? 136 : 170, 215, zh ? 157 : 122, 44, 12, '#beeed4')
-  label(c, zh ? '好呀，去公园了' : 'At the park!', zh ? 149 : 182, 237, 17, INK, 500)
+  const script = calling
+    ? zh
+      ? ['今天过得怎么样？', '在家看书呢', '方便视频吗？', '好呀，我打给你']
+      : ['How was your day?', 'Just reading.', 'Free for a video call?', 'I’ll call you!']
+    : zh
+      ? ['去公园了吗？', '去了，向日葵开了！', '拍了照片吗？', '拍了，发给你看看']
+      : ['Did you go to the park?', 'Yes, the flowers are out!', 'Any pictures?', 'I’ll send you one.']
+  label(c, zh ? '上午 9:38' : '9:38 AM', 180, 117, 14, gray, 500, 'center')
+  const visible = menu ? script.slice(2) : script
+  visible.forEach((text, i) => {
+    const me = i % 2 === 1
+    const y = 145 + i * 70
+    c.font = '500 17px ' + FONT
+    const w = Math.ceil(c.measureText(text).width) + 27
+    avatar(c, me ? 304 : 14, y, me)
+    const left = me ? 292 - w : 68
+    const color = me ? '#b8edcf' : 'white'
+    box(c, left, y, w, 44, 13, color)
+    c.fillStyle = color
+    const x = me ? left + w - 1 : left + 1
+    c.beginPath()
+    c.moveTo(x, y + 14)
+    c.lineTo(x + (me ? 7 : -7), y + 20)
+    c.lineTo(x, y + 26)
+    c.fill()
+    label(c, text, left + 13, y + 22, 17, INK, 500)
+  })
   const y = menu ? 345 : 540
   box(c, 0, y, W, H - y, 0, '#fafbff')
   disc(c, 26, y + 36, 16, INK)
@@ -168,7 +188,7 @@ function chat(c: Brush, zh: boolean, menu: boolean) {
   const names = zh ? ['相册', '拍照', '视频通话'] : ['Album', 'Camera', 'Video call']
   for (const [i, name] of names.entries()) {
     const x = 66 + 114 * i
-    box(c, x - 34, 449, 68, 68, 19, '#e1ebff')
+    box(c, x - 34, 449, 68, 68, 19, ['#e1ebff', '#e9ebf1', '#d6f6e8'][i]!)
     label(c, name, x, 543, 17, INK, 600, 'center')
     if (i === 0) {
       box(c, x - 20, 466, 40, 34, 6, BLUE)
@@ -217,7 +237,7 @@ function album(c: Brush, zh: boolean, selected: boolean) {
 }
 
 function video(c: Brush, zh: boolean) {
-  chat(c, zh, true)
+  chat(c, zh, true, true)
   box(c, 0, 0, W, H, 0, '#0d194766')
   box(c, 0, 365, W, 270, 23, 'white')
   const labels = zh ? ['发起视频', '只打语音', '取消'] : ['Start video', 'Audio only', 'Cancel']
@@ -225,6 +245,30 @@ function video(c: Brush, zh: boolean) {
     label(c, s, 180, 411 + i * 78, 21, i === 0 ? green : INK, 600, 'center')
     box(c, 15, 449 + i * 78, 330, 1, 0, '#d7deeb')
   })
+}
+
+// The row icon, label and chevron all belong to one selectable setting.
+const systemIcons = {
+  wifi: 'M-10 -4 Q0 -13 10 -4 M-6 0 Q0 -6 6 0 M-3 4 Q0 1 3 4 M0 7h.1',
+  sound: 'M-10 -3H-6L-1 -8V8L-6 3H-10Z M3 -4Q7 0 3 4 M7 -7Q13 0 7 7',
+  sun: 'M0 -5 A5 5 0 1 1 -.01 -5 M0 -10v1.8 M0 10v-1.8 M10 0h-1.8 M-10 0h1.8 M7 -7l-1.2 1.2 M-7 7l1.2 -1.2 M-7 -7l1.2 1.2 M7 7l-1.2 -1.2',
+  bell: 'M-8 5Q-6 3 -6 -2A6 6 0 0 1 6 -2Q6 3 8 5Z M-2 8Q0 10 2 8 M0 -8v-1',
+  scene: 'M-9 6V-6Q-9 -8 -7 -8H7Q9 -8 9 -6V6Q9 8 7 8H-7Q-9 8 -9 6Z M-8 4L-3 -1 2 4 5 1 9 4 M4 -4H4.1',
+  access: 'M-8 -4Q0 -2 8 -4 M0 -3V2 M-4 9L0 2 4 9 M0 -7A1.25 1.25 0 1 1 .01 -7',
+  text: 'M-9 6l4 -10 4 10 M-7 2h4 M-1 6l5 -14 5 14 M1 1h6',
+  colors: 'M0 -9A9 9 0 1 0 0 9Q3 9 2 5T6 2Q10 3 9 -2T0 -9 M-5 1h.2 M-2 -4h.2 M4 -4h.2',
+  lock: 'M-7 -2H7V9H-7Z M-4 -2V-5A4 4 0 1 1 4 -5V-2 M0 2V5',
+}
+function settingIcon(c: Brush, key: keyof typeof systemIcons, y: number, color: string) {
+  c.save()
+  c.translate(46, y)
+  box(c, -17, -17, 34, 34, 10, color)
+  c.lineWidth = 2.1
+  c.lineCap = 'round'
+  c.lineJoin = 'round'
+  c.strokeStyle = 'white'
+  c.stroke(new Path2D(systemIcons[key]))
+  c.restore()
 }
 
 function settings(c: Brush, zh: boolean, i: number) {
@@ -243,20 +287,16 @@ function settings(c: Brush, zh: boolean, i: number) {
     box(c, 14, 120, 332, list.length * 72, 18, 'white')
     list.forEach((s, k) => {
       const y = 156 + k * 72
-      box(c, 29, y - 17, 34, 34, 10, ['#377ce7', green, '#e26436', '#8056ce', BLUE, green][k]!)
-      if (i === 1 && k === 1) label(c, 'A', 46, y, 21, 'white', 700, 'center')
-      else {
-        disc(c, 46, y, 7, 'white')
-        for (let a = 0; a < 6; a++)
-          disc(
-            c,
-            46 + 11 * Math.cos((a * Math.PI) / 3),
-            y + 11 * Math.sin((a * Math.PI) / 3),
-            1.7,
-            'white',
-          )
-      }
-      label(c, s, 78, y, 20, INK, 500)
+      const keys =
+        i === 0
+          ? (['wifi', 'sound', 'sun', 'bell', 'scene', 'access'] as const)
+          : (['sun', 'text', 'colors', 'lock'] as const)
+      const colors =
+        i === 0
+          ? ['#347ae3', '#e25661', '#ed8529', '#7f60c8', BLUE, green]
+          : ['#ec8a29', BLUE, '#9e52bc', '#47708e']
+      settingIcon(c, keys[k]!, y, colors[k]!)
+      label(c, s, 84, y, 20, INK, 500)
       line(c, [316, y - 6, 322, y, 316, y + 6], gray)
       if (k !== list.length - 1) box(c, 78, y + 36, 249, 1, 0, tint)
     })
@@ -284,10 +324,10 @@ function alarm(c: Brush, zh: boolean, i: number) {
     label(c, '+', 316, 60, 42, BLUE, 500, 'center')
     for (let j = 0; j < 2; j++) {
       const y = 115 + 136 * j
-      box(c, 14, y, 332, 116, 19, tint)
+      box(c, 14, y, 332, 116, 19, '#f3f6fa')
       label(c, j ? '13:30' : '06:30', 35, y + 44, 37, INK, 700)
       label(c, zh ? '每天' : 'Every day', 36, y + 87, 15, gray)
-      box(c, 265, y + 39, 56, 32, 16, '#8c9db4')
+      box(c, 265, y + 39, 56, 32, 16, '#8d9db3')
       disc(c, 281, y + 55, 13, 'white')
     }
   } else {
@@ -317,18 +357,20 @@ export function demo(topic: Topic, lang: Lang): Lesson {
     c.canvas.width = 0
   }
   if (topic === 'call' || topic === 'photo') {
-    add('点聊天框右边的「＋」', 'Tap the + beside the message box.', 330, 576, c => chat(c, zh, false))
+    add('点聊天框右边的「＋」', 'Tap the + beside the message box.', 330, 576, c =>
+      chat(c, zh, false, topic === 'call'),
+    )
     if (topic === 'photo') {
       add('点「相册」', 'Tap Album.', 66, 488, c => chat(c, zh, true))
       add('选中向日葵的照片', 'Choose the sunflower photo.', 182, 201, c => album(c, zh, false))
       add('点右上角的「发送」', 'Tap Send at the top right.', 315, 62, c => album(c, zh, true))
     } else {
-      add('点「视频通话」', 'Tap Video call.', 294, 488, c => chat(c, zh, true))
+      add('点「视频通话」', 'Tap Video call.', 294, 488, c => chat(c, zh, true, true))
       add('点「发起视频」', 'Tap Start video.', 180, 410, c => video(c, zh))
     }
   } else if (topic === 'type') {
-    add('点「显示与亮度」', 'Tap Display.', 127, 300, c => settings(c, zh, 0))
-    add('点「字体大小」', 'Tap Text size.', 117, 228, c => settings(c, zh, 1))
+    add('点「显示与亮度」', 'Tap Display.', 46, 300, c => settings(c, zh, 0))
+    add('点「字体大小」', 'Tap Text size.', 46, 228, c => settings(c, zh, 1))
     add('点右边的「大」', 'Choose L for large.', 291, 421, c => settings(c, zh, 2))
     add('点右上角的「完成」', 'Tap Done at the top right.', 315, 62, c => settings(c, zh, 3))
   } else {

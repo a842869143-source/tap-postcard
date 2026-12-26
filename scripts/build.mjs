@@ -16,7 +16,7 @@ const script = async () =>
       charset: 'utf8',
       target: ['chrome100', 'safari16', 'firefox110'],
       legalComments: 'none',
-      loader: { '.svg': 'dataurl' },
+      loader: { '.svg': 'dataurl', '.webp': 'dataurl' },
     })
   ).outputFiles[0].text.trim()
 
@@ -26,6 +26,7 @@ async function generate() {
   const css = (
     await build({
       entryPoints: ['src/styles.css'],
+      loader: { '.woff': 'dataurl', '.svg': 'dataurl' },
       bundle: true,
       write: false,
       minify: true,
@@ -36,6 +37,7 @@ async function generate() {
     await Promise.all(
       [
         'LICENSE',
+        'art/OFL.txt',
         'node_modules/preact/LICENSE',
         'node_modules/lucide-preact/LICENSE',
         'node_modules/qr/LICENSE-MIT',
@@ -68,10 +70,10 @@ async function generate() {
       : ''
     return (
       '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8">\n' +
-      "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-" +
+      "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' blob: data:; font-src data:; manifest-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-" +
       hash(js) +
       '\'">\n' +
-      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f7f9ff">' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fcfbf7">' +
       '<meta name="description" content="把手机截图做成家人能点着练的图片。TapPostcard turns screenshots into a picture your family can practice on. No accounts or uploads.">' +
       '<meta property="og:title" content="放心点 · TapPostcard"><meta property="og:description" content="发给家人的练习图，点错也没关系。Try a phone task without sending or changing anything.">' +
       '<link rel="icon" href="' +

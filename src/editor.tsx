@@ -29,6 +29,7 @@ import {
   validText,
 } from './model.ts'
 import type { Draft, DraftStep, Lesson, Point, Rect } from './model.ts'
+import { Stationery } from './artwork.tsx'
 import { useWords } from './ui.tsx'
 
 function overlay(r: Rect) {
@@ -350,7 +351,10 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
         e.preventDefault()
         dragging(true)
       }}
-      onDragLeave={() => dragging(false)}
+      onDragLeave={e => {
+        if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget))
+          dragging(false)
+      }}
       onDrop={e => {
         e.preventDefault()
         dragging(false)
@@ -369,43 +373,45 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
         }}
       />
       {!s ? (
-        <div class="narrow">
-          <section class={'panel start-card ' + (drag ? 'drag' : '')}>
-            <div class="import-art">
-              <ImagePlus size={48} />
+        <div class="arrival">
+          <section class={'intake start-card ' + (drag ? 'drag' : '')}>
+            <div class="intake-visual">
+              <Stationery kind="create" />
             </div>
-            <h1>{t('做一张练习图', 'Make a practice card')}</h1>
-            <p>
-              {t(
-                '每一步选一张手机截图，点出要按的地方，再写一句话。最多 5 步。',
-                'Choose one screenshot for each tap. Mark a spot and write a short instruction. Up to 5 steps.',
-              )}
-            </p>
-            <button class="btn primary full" disabled={busy} onClick={() => add()}>
-              <ImagePlus />
-              {busy ? t('正在读取…', 'Reading…') : t('选择手机截图', 'Choose screenshots')}
-            </button>
-            <button class="btn soft full" onClick={sample}>
-              {t('没有截图？用示例试做', 'Try with sample pictures')}
-            </button>
-            <span class="small">
-              {t(
-                '支持粘贴、拖放或多选。PNG、JPG、WebP',
-                'Paste, drop or select PNG, JPG or WebP pictures.',
-              )}
-            </span>
-            <p class="safe small">
-              <ShieldCheck />
-              {t(
-                '只在本机处理，刷新会清空草稿。请避开付款、验证码和身份信息。',
-                'Local only. Refreshing clears your draft. Avoid payments, codes or identity details.',
-              )}
-            </p>
-            {error && (
-              <p role="alert" class="warning">
-                {error}
+            <div class="intake-body">
+              <h1>{t('做一张练习图', 'Make a practice card')}</h1>
+              <p>
+                {t(
+                  '每一步选一张截图，圈出要按的位置，再写一句提示。最多可以做 5 步。',
+                  'Choose one screenshot for each tap. Mark a spot and write a short instruction. Up to 5 steps.',
+                )}
               </p>
-            )}
+              <button class="btn primary full" disabled={busy} onClick={() => add()}>
+                <ImagePlus />
+                {busy ? t('正在读取…', 'Reading…') : t('选择手机截图', 'Choose screenshots')}
+              </button>
+              <button class="btn soft full" onClick={sample}>
+                {t('没有截图？用示例试做', 'Try with sample pictures')}
+              </button>
+              <span class="small">
+                {t(
+                  '支持粘贴、拖放或多选。PNG、JPG、WebP',
+                  'Paste, drop or select PNG, JPG or WebP pictures.',
+                )}
+              </span>
+              <p class="safe small">
+                <ShieldCheck />
+                {t(
+                  '只在本机处理，刷新会清空草稿。请避开付款、验证码和身份信息。',
+                  'Local only. Refreshing clears your draft. Avoid payments, codes or identity details.',
+                )}
+              </p>
+              {error && (
+                <p role="alert" class="warning">
+                  {error}
+                </p>
+              )}
+            </div>
           </section>
         </div>
       ) : (
@@ -447,7 +453,7 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
           <Markup key={idx + '-' + revision} s={s} change={setStep} />
           <div class="edit-form">
             <div class="step-move">
-              <h2>{t('第 ' + (idx + 1) + ' 步', 'Step ' + (idx + 1))}</h2>
+              <h1>{t('第 ' + (idx + 1) + ' 步', 'Step ' + (idx + 1))}</h1>
               <div>
                 <button
                   class="round"

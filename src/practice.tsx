@@ -18,9 +18,9 @@ import {
 import type { JSX } from 'preact'
 import { clamp, relativePoint } from './model.ts'
 import { accepts, wrongSpot } from './targets.ts'
-import type { Lang, Lesson, Step } from './model.ts'
+import type { Lang, Lesson, Step, Topic } from './model.ts'
 import { Dialog, useWords } from './ui.tsx'
-import { Badge } from './home.tsx'
+import { Badge } from './artwork.tsx'
 
 function speech(phrase: string, lang: Lang, fallback: () => void) {
   try {
@@ -51,9 +51,12 @@ function magnifier(s: Step) {
     scale = Math.max(w / (s.w * 0.55), h / (s.h * 0.63))
   const x = clamp(s.point.x * s.w * scale - w / 2, 0, s.w * scale - w)
   const y = clamp(s.point.y * s.h * scale - h / 2, 0, s.h * scale - h)
+  // Keep the crop and its marker in sync when a narrow dialog scales the lens.
+  const across = (px: number) => (px / w) * 100 + '%'
+  const down = (px: number) => (px / h) * 100 + '%'
   return {
-    img: { width: s.w * scale, height: s.h * scale, left: -x, top: -y },
-    cursor: { left: s.point.x * s.w * scale - x, top: s.point.y * s.h * scale - y },
+    img: { width: across(s.w * scale), height: down(s.h * scale), left: across(-x), top: down(-y) },
+    cursor: { left: across(s.point.x * s.w * scale - x), top: down(s.point.y * s.h * scale - y) },
   }
 }
 
@@ -119,9 +122,10 @@ interface Props {
   home: () => void
   remix: () => void
   preview: boolean
+  onFinish: (topic: Topic) => void
 }
 
-export function Practice({ lesson, share, home, remix, preview }: Props) {
+export function Practice({ lesson, share, home, remix, preview, onFinish }: Props) {
   const t = useWords()
   const all = lesson.steps.map((_, i) => i)
   const [order, setOrder] = useState(all),
@@ -157,6 +161,7 @@ export function Practice({ lesson, share, home, remix, preview }: Props) {
   function reset(index: number) {
     clearTimeout(timer.current)
     window.speechSynthesis?.cancel()
+    if (index === order.length && lesson.topic) onFinish(lesson.topic)
     move(index)
     setMiss(0)
     explain('')
@@ -265,13 +270,16 @@ export function Practice({ lesson, share, home, remix, preview }: Props) {
     : miss
       ? context || t('没关系，看看', 'Try the ') + t(spot + hint, hint + spot) + t('。', '.')
       : guided
-        ? t('试着点图片里圈出的位置。', 'Tap the circled spot in the picture.')
+        ? t('点一下图片里圈出的位置。', 'Tap the circled spot in the picture.')
         : t('自己找一找，随时可以看提示。', 'Find it yourself. You can ask for a hint.')
   return (
-    <section class="practice">
+    <section class="practice" data-topic={lesson.topic} data-step={n}>
       <div class="practice-copy">
         <div class="practice-label">
-          <span dir="auto">{lesson.title}</span>
+          <span class="practice-title">
+            {lesson.topic && <Badge id={lesson.topic} />}
+            <span dir="auto">{lesson.title}</span>
+          </span>
           <span class="count">
             {t('第 ', 'Step ')}
             {at + 1} / {order.length}
@@ -280,7 +288,7 @@ export function Practice({ lesson, share, home, remix, preview }: Props) {
         </div>
         <div class="track" aria-hidden="true">
           {order.map((num, i) => (
-            <span key={num} class={i <= at ? 'filled' : ''} />
+            <span key={num} class={i < at ? 'completed' : i === at ? 'filled' : ''} />
           ))}
         </div>
         <div class="instruction">
@@ -297,7 +305,12 @@ export function Practice({ lesson, share, home, remix, preview }: Props) {
           </button>
         </div>
         <p class={'feedback ' + (miss ? 'try ' : '') + (success ? 'good' : '')} role="status">
-          {feedback}
+          {(success || guided) && (
+            <span class="feedback-mark" aria-hidden="true">
+              {success ? <Check /> : null}
+            </span>
+          )}
+          <span>{feedback}</span>
         </p>
         {spoken && (
           <p role="alert" class="speech-note">

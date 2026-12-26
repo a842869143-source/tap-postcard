@@ -14,8 +14,25 @@ import {
 } from './format.ts'
 import { BLUE, FONT, INK, box, frame, fromFile, image, label, rounded, surface } from './images.ts'
 import type { Brush } from './images.ts'
-import { clamp, publicLink } from './model.ts'
+import { clamp, publicLink, topics } from './model.ts'
+import icon from '../art/icon.svg'
+import patches from '../art/patches.webp'
 import type { Lesson, Point } from './model.ts'
+
+// Keep the same row-major order in the app, printable sheet and exported picture.
+export const paperTints = ['#e5efff', '#def5ec', '#fff0cc', '#ffe6de'] as const
+
+export function drawBadge(
+  c: Brush,
+  sprite: HTMLImageElement,
+  i: number,
+  x: number,
+  y: number,
+  size: number,
+) {
+  const unit = sprite.naturalWidth / 2
+  c.drawImage(sprite, (i % 2) * unit, Math.floor(i / 2) * unit, unit, unit, x, y, size, size)
+}
 
 export function qrMatrix(link: string) {
   return encodeQR(link, 'raw', { ecc: 'medium', border: 4 })
@@ -96,9 +113,14 @@ export async function makeCard(lesson: Lesson): Promise<Blob> {
   const c = surface(PAPER, H)
   const zh = lesson.lang === 'zh'
   const sample = !!lesson.topic
-  box(c, 0, 0, PAPER, HEADER, 0, '#e7efff')
-  label(c, zh ? '放心点   /   手机练习图' : 'TapPostcard   /   Phone practice', 52, 63, 36, BLUE, 700)
-  lines(c, lesson.title, 48, 178, 803, 174, 70)
+  const theme = lesson.topic ? topics.indexOf(lesson.topic) : 0
+  const tint = paperTints[theme]!
+  const logo = await image(icon)
+  box(c, 0, 0, PAPER, HEADER, 0, tint)
+  c.drawImage(logo, 48, 28, 68, 68)
+  label(c, zh ? '放心点  ·  手机练习图' : 'TapPostcard  ·  Phone practice', 134, 63, 35, INK, 700)
+  if (sample) drawBadge(c, await image(patches), theme, 647, 76, 202)
+  lines(c, lesson.title, 48, 180, sample ? 585 : 803, 174, 70)
   label(
     c,
     zh ? '在图片上练习，不会操作真实手机。' : 'Practice picture only. No real actions.',
@@ -124,7 +146,13 @@ export async function makeCard(lesson: Lesson): Promise<Blob> {
     const top = HEADER + ROW * i
     const img = await image(s.src)
     const b = screenBox(s, i)
-    box(c, 0, top, PAPER, ROW, 0, i % 2 ? '#f0f5ff' : '#f9faff')
+    // Keep the original screen rectangle clear so the v1 reader can reuse it.
+    box(c, 0, top, PAPER, ROW, 0, '#fcfbf7')
+    box(c, 20, top + 20, 580, ROW - 40, 36, tint)
+    if (i) {
+      c.fillStyle = '#cbd3df'
+      for (let x = 34; x < PAPER - 34; x += 32) c.fillRect(x, top, 18, 3)
+    }
     box(c, b.x - 10, b.y - 10, b.w + 20, b.h + 20, 17, INK)
     c.drawImage(img, b.x, b.y, b.w, b.h)
     box(c, 630, top + 70, 158, 72, 36, BLUE)
@@ -138,6 +166,9 @@ export async function makeCard(lesson: Lesson): Promise<Blob> {
       700,
       'center',
     )
+    for (let j = 0; j < lesson.steps.length; j++) {
+      box(c, 826 + j * 63, top + 99, 52, 14, 7, j <= i ? BLUE : '#d9dfeb')
+    }
     lines(c, s.text, 630, top + 275, 515, 236, 50)
     label(c, zh ? '看这里，点圈里的位置' : 'Tap the circled spot', 630, top + 443, 33, BLUE, 700)
     closeUp(c, img, s.point, 630, top + 492)

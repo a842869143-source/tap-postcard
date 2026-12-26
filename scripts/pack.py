@@ -8,6 +8,7 @@ FILES = {
     "START-HERE.txt": ROOT / "notes" / "start-here.txt",
     "TapPostcard.html": DIST / "TapPostcard.html",
     "LICENSE": ROOT / "LICENSE",
+    "OFL.txt": ROOT / "art" / "OFL.txt",
 }
 for lang in ("zh", "en"):
     FILES[f"{lang}/classroom.pdf"] = DIST / "kit" / f"classroom-{lang}.pdf"

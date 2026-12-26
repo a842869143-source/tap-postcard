@@ -13,7 +13,7 @@ classroom 是练习入口单，四个二维码第一次打开需要网络。
 课堂练习单仅供扫描入口，不是单项练习图。
 
 想教家人
-选「做一张练习图」。一张截图对应一步。先遮隐私，再标位置、写提示。
+在首页选「开始制作」。一张截图对应一步。先遮隐私，再标位置、写提示。
 检查每张画面和放大的局部，保存原图。发图时一并复制打开方法。
 不提供云端存储。刷新会清空当前草稿。请避开付款、密码、验证码和身份资料。
 
@@ -27,10 +27,11 @@ Try the illustrated tasks. No real action occurs. Hide the circles on the next a
 To open a picture, select Open a card, then choose photo, call, type or alarm from the en folder.
 The classroom sheet is a set of QR links, not an importable task. The links need a first online visit.
 
-Make a card from one to five screenshots. Cover private pixels before marking each tap.
+Select Get started and choose one to five screenshots. Cover private pixels before marking each tap.
 Check the close-ups and text, then send the original picture and the opening instructions.
 The draft is in memory only. Avoid passwords, codes, payments or identity details.
 
 Source & license
 https://github.com/a842869143-source/tap-postcard
 MIT. The portable app includes its third-party license notices.
+The two bundled font subsets are licensed under the SIL Open Font License (OFL.txt).

@@ -5,7 +5,7 @@ export type Brush = CanvasRenderingContext2D
 export const INK = '#18274b'
 export const BLUE = '#214edc'
 export const FONT =
-  '"Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif'
+  '"Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif'
 
 export function surface(w: number, h: number, read = false) {
   const canvas = document.createElement('canvas')

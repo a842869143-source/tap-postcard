@@ -1,6 +1,6 @@
 {
   "name": "tap-postcard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "A phone practice postcard for family tech support. Turn screenshots into a picture you can tap.",
   "license": "MIT",

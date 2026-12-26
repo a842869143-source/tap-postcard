@@ -43,7 +43,7 @@ try {
       await recipient.close()
       console.log('Saved and re-opened ' + path)
     }
-    await page.locator('footer button').first().click()
+    await page.locator('.collection-head button').click()
     await saveClick(page, '.handout a[download]', 'examples/' + lang + '/classroom.png')
     await page.pdf({
       path: 'dist/kit/classroom-' + lang + '.pdf',

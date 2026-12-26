@@ -8,7 +8,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches
       .open(cacheKey)
-      .then(cache => cache.addAll(assets))
+      .then(cache => cache.addAll(assets.map(url => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   )
 })

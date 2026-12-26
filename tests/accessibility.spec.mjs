@@ -6,12 +6,15 @@ test('Axe review of home, reader, editor, guided practice, zoom and share contro
   await page.addInitScript({ path: 'node_modules/axe-core/axe.min.js' })
   const problems = []
   async function audit(view) {
-    const issues = await page.evaluate(async () => {
-      const { violations } = await window.axe.run(document, {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
-      })
-      return violations.map(v => [v.id, v.nodes.slice(0, 5).map(n => n.target.join(' '))])
-    })
+    const issues = await test.step(view, () =>
+      page.evaluate(async () => {
+        await document.fonts.ready
+        const { violations } = await window.axe.run(document, {
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+        })
+        return violations.map(v => [v.id, v.nodes.slice(0, 5).map(n => n.target.join(' '))])
+      }),
+    )
     if (issues.length) problems.push({ view, issues })
   }
   await page.goto('/#zh')
@@ -19,8 +22,11 @@ test('Axe review of home, reader, editor, guided practice, zoom and share contro
   await page.locator('.hero-actions .primary').click()
   await audit('practice')
   await page.locator('.controls .soft').click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page.locator('.lens img')).toBeVisible()
   await audit('zoom')
   await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.locator('.back').click()
   await page.locator('.hero-actions .white').click()
   await audit('reader')

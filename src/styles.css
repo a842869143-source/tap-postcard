@@ -1,4 +1,6 @@
 @import './base.css';
+@import './home.css';
+@import './studio.css';
 @import './practice.css';
 @import './sheet.css';
 @import './responsive.css';

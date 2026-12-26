@@ -15,7 +15,10 @@ const file = pathToFileURL(resolve('dist/TapPostcard.html')).href
 const data = async (path, mime = 'image/png') =>
   'data:' + mime + ';base64,' + (await readFile(path)).toString('base64')
 const logo = await data('art/icon.svg', 'image/svg+xml')
-const people = await data('art/hello.svg', 'image/svg+xml')
+const people = await data('art/family.webp', 'image/webp')
+const rounded = await data('art/card-latin.woff', 'font/woff')
+const display = await data('art/card-sc.woff', 'font/woff')
+const wordmark = await data('art/wordmark.svg', 'image/svg+xml')
 
 async function film(lang) {
   const dir = resolve('dist/qa', 'film-' + lang)
@@ -32,37 +35,41 @@ async function film(lang) {
   await stage.context().setOffline(true)
   await phone.goto(file + '#' + lang + '/open')
   await phone.waitForSelector('.reader')
-  await stage.setContent(
-    '<!doctype html><html><head><style>' +
-      '*{box-sizing:border-box}body{margin:0;background:#e2edff;color:#132859;font-family:"Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}' +
-      '.name{position:absolute;left:42px;top:54px;display:flex;align-items:center;font-size:28px;font-weight:800;gap:13px;letter-spacing:-1px}' +
-      '.name img{width:50px}.small{font-size:18px;color:#35578c;margin-left:-3px}' +
-      'h1{position:absolute;left:42px;top:144px;font-weight:800;margin:0;font-size:' +
-      (zh ? 43 : 42) +
-      'px;line-height:1.3;letter-spacing:-1.6px}' +
-      '.tag{position:absolute;left:42px;top:300px;max-width:305px;font-size:23px;font-weight:650;line-height:1.42;color:#214ed4}' +
-      '.people{width:366px;position:absolute;bottom:0;left:3px}' +
-      '.pic{position:absolute;left:385px;top:52px;overflow:hidden;width:295px;height:544px;border:6px solid white;border-radius:18px;background:white;box-shadow:0 8px 26px #13285929}' +
-      '.pic img{width:100%;display:block}.arrow{position:absolute;left:692px;top:295px;width:55px;height:55px;border-radius:50%;background:#214ed4;display:grid;place-items:center}' +
-      '.device{position:absolute;left:760px;top:20px;width:282px;height:607px;border-radius:23px;overflow:hidden;border:7px solid #112955;box-shadow:0 8px 25px #13285929;background:#f7f9ff}' +
-      '.device img{width:100%}</style></head>' +
-      '<body><div class="name"><img src="' +
-      logo +
-      '">' +
-      (zh ? '放心点<span class="small">TapPostcard</span>' : 'TapPostcard') +
-      '</div>' +
-      '<h1>' +
-      (zh ? '发给家人的图<br>也能点着练' : 'A picture you<br>can practice on') +
-      '</h1>' +
-      '<div class="tag"></div><img class="people" src="' +
-      people +
-      '">' +
-      '<div class="pic"><img src="' +
-      (await data(card)) +
-      '"></div>' +
-      '<div class="arrow"><svg viewBox="0 0 40 40" width="38" height="38"><path d="M6 20H33M21 8 33 20 21 32" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></div>' +
-      '<div class="device"><img id="screen"></div></body></html>',
-  )
+  await stage.setContent(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
+    <style>
+      @font-face{font-family:Rounded;src:url("${rounded}")}
+      @font-face{font-family:DisplaySC;src:url("${display}")}
+      *{box-sizing:border-box}
+      body{margin:0;background:#fcfbf7;color:#192d52;font-family:Rounded,DisplaySC,"Noto Sans SC","Microsoft YaHei",sans-serif;overflow:hidden}
+      .name{position:absolute;display:flex;align-items:center;gap:11px;left:44px;top:42px;font-size:31px}
+      .name img{width:54px}
+      .name .word{width:107px}
+      .name span{font-size:21px;color:#53627a;align-self:flex-end;margin-bottom:8px}
+      .badge{position:absolute;left:22px;top:117px;width:333px;height:509px;border-radius:30px;background:radial-gradient(ellipse at 91% 62%,#648cf0 0%,#325ed9 50%,#2449c5 81%);overflow:hidden}
+      .badge:before{content:'';position:absolute;inset:10px;border-radius:22px;border:1.6px dashed #b7d2ffb0}
+      h1{position:absolute;left:29px;top:39px;font-size:${zh ? 43 : 37}px;font-weight:normal;margin:0;line-height:1.22;letter-spacing:-.018em;color:#fff}
+      .tag{position:absolute;left:30px;top:182px;max-width:283px;font-size:${zh ? 23 : 22}px;line-height:1.35;color:#ffdf78}
+      .people{width:297px;position:absolute;bottom:-7px;left:23px}
+      .stars{width:270px;position:absolute;bottom:148px;left:16px}
+      .pic{position:absolute;left:390px;top:52px;overflow:hidden;width:292px;height:544px;border:6px solid white;border-radius:18px;background:white;box-shadow:0 0 0 1px #e5e6e1,0 8px 26px #17366216}
+      .pic img{width:100%;display:block}
+      .arrow{position:absolute;left:696px;top:298px;width:50px;height:50px;border-radius:50%;background:#ffda61;display:grid;place-items:center}
+      .device{position:absolute;left:760px;top:23px;width:284px;height:602px;border-radius:25px;overflow:hidden;border:8px solid #17263f;box-shadow:0 0 0 2px #42516a,0 9px 24px #13285926;background:#fcfbf7}
+      .device img{width:100%}
+    </style></head>
+    <body>
+      <div class="name"><img src="${logo}" alt="">${zh ? '<img class="word" alt="放心点" src="' + wordmark + '"><span>TapPostcard</span>' : 'TapPostcard'}</div>
+      <div class="badge">
+        <h1>${zh ? '发给家人的图<br>也能点着练' : 'A picture you<br>can practice on'}</h1>
+        <div class="tag"></div>
+        <svg class="stars" viewBox="0 0 260 103"><path d="M31 20Q32 37 47 38Q32 39 31 56Q30 39 15 38Q30 37 31 20" fill="#ffda61"/><path d="M53 9Q54 19 63 20Q54 21 53 31Q52 21 43 20Q52 19 53 9" fill="white"/></svg>
+        <img class="people" src="${people}" alt="">
+      </div>
+      <div class="pic"><img src="${await data(card)}" alt=""></div>
+      <div class="arrow"><svg viewBox="0 0 40 40" width="36" height="36"><path d="M6 20H33M21 8 33 20 21 32" fill="none" stroke="#142645" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+      <div class="device"><img id="screen" alt=""></div>
+    </body></html>`)
+  await phone.evaluate(() => document.fonts.ready)
   const frames = []
   async function snapshot(duration, n, text) {
     const img = 'data:image/png;base64,' + (await phone.screenshot()).toString('base64')
@@ -73,7 +80,7 @@ async function film(lang) {
         s.src = img
         await s.decode()
         document.querySelector('.tag').textContent = text
-        document.querySelector('.pic').scrollTop = Math.max(0, n * 196 - 67)
+        document.querySelector('.pic').scrollTop = Math.max(0, n * 194 - 55)
         await document.fonts.ready
       },
       { text, img, n },
@@ -87,7 +94,7 @@ async function film(lang) {
         '点错了？没关系',
         '看一遍，跟着点',
         '放心按下「发送」',
-        '没发照片，练会了步骤',
+        '练完了，照片没发出',
         '关掉提示，再试一遍',
       ]
     : [
