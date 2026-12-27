@@ -1,91 +1,102 @@
 <p align="center">
   <a href="https://a842869143-source.github.io/tap-postcard/#en/photo">
     <picture>
-      <source media="(max-width: 600px)" srcset="media/post/cover-en-small.webp">
-      <img width="100%" src="media/post/cover-en.webp" alt="TapPostcard. Teach phone skills with a picture. Try sending a photo.">
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="media/post/cover-en-small.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/post/cover-en.webp">
+      <source media="(max-width: 600px)" srcset="media/post/park-en-small.webp">
+      <img width="100%" src="media/post/park-en.webp" alt="TapPostcard turns screenshots into tappable lessons. Try sending a photo. Tap plus, open the album, pick the sunflower and tap Send.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <strong>A picture you can practice on.</strong><br>No sign-up or image upload.
+  <a href="https://a842869143-source.github.io/tap-postcard/#en"><strong>App</strong></a> · <a href="https://a842869143-source.github.io/tap-postcard/#en/create">Make</a> · <a href="https://a842869143-source.github.io/tap-postcard/#en/open">Open</a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard.html">Offline</a> · <a href="README.md">中文</a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#en">Open app</a> · <a href="https://a842869143-source.github.io/tap-postcard/#en/create">Create</a> · <a href="https://a842869143-source.github.io/tap-postcard/#en/open">Open</a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard.html">Offline</a> · <a href="README.md">中文</a>
+  <a href="https://a842869143-source.github.io/tap-postcard/#en/photo"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/photo-en.webp"><img width="24.8%" src="media/post/photo-en.webp" alt="Send a photo in 4 steps"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/call"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/call-en.webp"><img width="24.8%" src="media/post/call-en.webp" alt="Try a video call in 3 steps"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/type"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/type-en.webp"><img width="24.8%" src="media/post/type-en.webp" alt="Make text larger in 4 steps"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/alarm"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/alarm-en.webp"><img width="24.8%" src="media/post/alarm-en.webp" alt="Set a 7 am alarm in 3 steps"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#en/photo"><picture><source media="(max-width: 535px), (min-width: 768px) and (max-width: 900px)" width="44%" srcset="media/post/photo-en.webp"><img width="24%" src="media/post/photo-en.webp" alt="Send a photo in four steps"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/call"><picture><source media="(max-width: 535px), (min-width: 768px) and (max-width: 900px)" width="44%" srcset="media/post/call-en.webp"><img width="24%" src="media/post/call-en.webp" alt="Start a video call in three steps"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/type"><picture><source media="(max-width: 535px), (min-width: 768px) and (max-width: 900px)" width="44%" srcset="media/post/type-en.webp"><img width="24%" src="media/post/type-en.webp" alt="Enlarge text in four steps"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/alarm"><picture><source media="(max-width: 535px), (min-width: 768px) and (max-width: 900px)" width="44%" srcset="media/post/alarm-en.webp"><img width="24%" src="media/post/alarm-en.webp" alt="Set a 7 am alarm in three steps"></picture></a>
+  <strong>Try a lesson, one tap at a time.</strong><br>
+  Nothing on your phone changes.
 </p>
 
-<p align="center">Pick a stamp to try a lesson.</p>
+## “Mine looks different.”
 
-## Send Alex a sunflower
-
-[Start the lesson](https://a842869143-source.github.io/tap-postcard/#en/photo) and follow the circles all the way to **Send**. Alex won’t receive a photo. Try again with the circles off, or repeat just the steps that gave you trouble.
+Turn a familiar screenshot into a practice card. Your family can read it as a picture or open it in TapPostcard to try the steps. No account needed. Screenshots stay on your device.
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#en/photo">
+  <a href="https://raw.githubusercontent.com/a842869143-source/tap-postcard/main/media/post/sunflower-en.png">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="media/post/practice-en.webp">
-      <img width="100%" src="media/post/practice-en.gif" alt="Four taps with close-ups. Tap plus, open the album, pick the sunflower, then tap Send.">
+      <source media="(max-width: 600px)" srcset="media/post/make-en-small.webp">
+      <img width="100%" src="media/post/make-en.webp" alt="Mark the sunflower on a screenshot, then export a card. Open the original PNG and keep the strip of squares along the bottom.">
     </picture>
   </a>
 </p>
 
-These are simulated screens. No calls go out and no settings change. Zoom in for a closer look, or copy a question that tells someone exactly which step you’re on.
+**Try one.** Save [Find the sunflower](https://raw.githubusercontent.com/a842869143-source/tap-postcard/main/media/post/sunflower-en.png), then [open the PNG in the reader](https://a842869143-source.github.io/tap-postcard/#en/open). Tap the sunflower in the top row to finish.
 
-## Match the phone they use
+### Make a card for your family
 
-When someone says “My screen doesn’t look like that,” start with the buttons they actually see.
+1. **[Choose screenshots](https://a842869143-source.github.io/tap-postcard/#en/create).** Take a screenshot before each tap, up to five per card.
+2. **Mark the spot.** Use **Cover details** to hide names, numbers and messages. Tap the button and write a short instruction.
+3. **Send the original.** Select **Review & share**. Check every screen, close-up and caption. Send the **original PNG** along with the text from **Copy instructions**.
 
-1. **[Pick screenshots](https://a842869143-source.github.io/tap-postcard/#en/create).** Use one picture before each tap, up to five per card. You can start with an example.
-2. **Mark the spot.** Cover private details like names, notifications and messages. Tap the button to highlight it and write one short instruction.
-3. **Try the taps.** Review every screen, close-up and caption. Send the **original PNG** with the text from **Copy instructions**.
+The QR code on a custom card opens the reader. The lesson travels with the picture, so keep the strip of squares along the bottom.
 
-Your family can read the picture as it is. To practice, they save the whole picture, then [choose it in the reader](https://a842869143-source.github.io/tap-postcard/#en/open). The QR on a custom card opens the reader. The link alone carries none of the lesson.
+**Anyone with the picture can see anything left uncovered.** Skip payments, passwords, one-time codes, IDs and remote access.
 
-[![The squares along the bottom store the tap positions. Open the full example card.](media/post/strip-en.webp)](examples/en/photo.png)
+## Teaching a group?
 
-[See the full example card](examples/en/photo.png). Keep the strip of squares along the bottom. Cropping, stickers or heavy compression can make it unreadable. The picture still works as a guide. Ask for the original file to practice again.
+<p align="center">
+  <a href="media/post/lesson-cards-en.pdf">
+    <picture>
+      <source media="(max-width: 600px)" srcset="media/post/class-en-small.webp">
+      <img width="100%" src="media/post/class-en.webp" alt="Open the A4 PDF. Cut out four take-home cards, each with a code for its own lesson.">
+    </picture>
+  </a>
+</p>
 
-## Teach a group
+[Print the cards](media/post/lesson-cards-en.pdf) on one sheet of A4 paper. Let everyone take a card home and scan the code to practice again. You can also click a card in the downloaded PDF.
 
-[Print four take-home cards on one A4 sheet](media/post/lesson-cards-en.pdf). Cut them apart so each person can take the lesson they want to practice. Scan the code to return to that lesson, or tap a card in the downloaded PDF.
+The first visit needs internet access. If the classroom has patchy Wi-Fi, bring the [offline kit](https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard-kit.zip).
 
-[Print one sheet with four lessons](https://a842869143-source.github.io/tap-postcard/#en/sheet) or [save the four codes together](examples/en/classroom.png). First visits need internet. For a room with patchy Wi-Fi, bring the [offline kit](https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard-kit.zip).
-
-Individual cards &nbsp; [Photos](examples/en/photo.png) · [Video calls](examples/en/call.png) · [Text size](examples/en/type.png) · [Alarms](examples/en/alarm.png)
-
-## Check what you share
-
-Draw the masks yourself. They’re painted into both the full picture and the close-ups before export. **Anyone with the image can see everything left uncovered.** Only practice with cards from people you trust. Skip payments, passwords, one-time codes, ID documents and remote access.
+[Open the lesson sheet](https://a842869143-source.github.io/tap-postcard/#en/sheet) · [Save all four codes](examples/en/classroom.png)
 
 <details>
-<summary><strong>How can a PNG become an interactive lesson?</strong></summary>
+<summary><strong>Cards and close-ups</strong></summary>
 
-Each step pairs an unmarked screen with a separate, circled close-up. The visible strip along the bottom holds the title, captions, image sizes and tap coordinates. The reader takes the screen from the visible pixels and draws the hint only when you need it. It needs no PNG metadata or server copy.
+[Photos](examples/en/photo.png) · [Video calls](examples/en/call.png) · [Text size](examples/en/type.png) · [Alarms](examples/en/alarm.png)
 
-The strip is readable and unencrypted. Review the instructions before you share a card.
+[Watch the four steps](media/post/practice-en.gif) · [See a still of the Send button](media/post/practice-en.webp)
+
+</details>
+
+<details>
+<summary><strong>How does a PNG work?</strong></summary>
+
+Each step pairs an unmarked screen with a separate, circled close-up. [The strip of squares](media/post/strip-en.webp) stores the title, captions, image sizes and tap coordinates. The reader takes the screen from the visible pixels and draws the hint when you need it. Turn hints off to find the button on your own.
+
+The strip is unencrypted. Cropping, stickers and heavy compression can make it unreadable. The picture still works as a guide. Ask for the original file to practice again.
 
 [Picture format](notes/format.md) · [Tests and compression limits](notes/testing.md) · [Design research in Chinese](notes/design.zh-CN.md)
 
 </details>
 
 <details>
-<summary><strong>What stays on my device? What can I practice?</strong></summary>
+<summary><strong>Privacy and practice limits</strong></summary>
 
 Screenshots and drafts stay in browser memory. Refreshing or closing the tab discards the draft. The app has no account system, analytics or third-party speech service. Read-aloud only uses voices the browser identifies as local. GitHub Pages receives ordinary page requests.
 
-You can practice one tap at a time. The examples may differ from real screens. Gestures, long presses and typing are outside the current scope. The app cannot control your phone. Sharing and saving pictures or opening offline HTML depend on your browser and messaging app.
+Only open cards from people you trust. No calls go out, no photos get sent and no settings change. Follow the circles, try again without them or repeat just the tricky steps. The examples may differ from real screens. The app cannot control your phone or simulate swipes, long presses or typing. Sharing and saving pictures or opening offline HTML depend on your browser and messaging app.
 
 [Safety and privacy](SECURITY.md)
 
 </details>
 
 <details>
-<summary><strong>Local development and contributions</strong></summary>
+<summary><strong>Develop and contribute</strong></summary>
 
 Use Node.js 22.18+ and npm. A static build is included. Run `npm start` to [preview locally](http://127.0.0.1:4186). To edit the app, run these commands.
 
@@ -103,5 +114,5 @@ npm run dev
 ---
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#en"><strong>TapPostcard</strong></a> &nbsp;·&nbsp; <a href="https://github.com/a842869143-source/tap-postcard/releases/latest">Downloads</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">Contribute</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
+  <a href="https://a842869143-source.github.io/tap-postcard/#en"><strong>App</strong></a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest">Releases</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="LICENSE">MIT</a>
 </p>

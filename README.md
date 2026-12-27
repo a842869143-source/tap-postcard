@@ -1,84 +1,95 @@
 <p align="center">
   <a href="https://a842869143-source.github.io/tap-postcard/#zh/photo">
     <picture>
-      <source media="(max-width: 600px)" srcset="media/post/cover-zh-small.webp">
-      <img width="100%" src="media/post/cover-zh.webp" alt="放心点 · TapPostcard。教家人用手机，先在图上练一遍。点这里试发一张照片。">
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 600px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 920px)" srcset="media/post/cover-zh-small.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/post/cover-zh.webp">
+      <source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" srcset="media/post/park-zh-small.webp">
+      <img width="100%" src="media/post/park-zh.webp" alt="放心点 · TapPostcard。把截图做成家人能点的教程。点这里试发照片，依次点加号、相册、向日葵和发送。">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <strong>把手机截图变成能点的教程。</strong><br>无需注册，截图只在本机处理。
+  <a href="https://a842869143-source.github.io/tap-postcard/#zh"><strong>在线版</strong></a> · <a href="https://a842869143-source.github.io/tap-postcard/#zh/create">制作</a> · <a href="https://a842869143-source.github.io/tap-postcard/#zh/open">读图</a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard.html">离线</a> · <a href="README.en.md">English</a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#zh">打开首页</a> · <a href="https://a842869143-source.github.io/tap-postcard/#zh/create">制作练习</a> · <a href="https://a842869143-source.github.io/tap-postcard/#zh/open">打开练习</a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard.html">离线</a> · <a href="README.en.md">English</a>
+  <a href="https://a842869143-source.github.io/tap-postcard/#zh/photo"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" width="49%" srcset="media/post/photo-zh.webp"><img width="24.8%" src="media/post/photo-zh.webp" alt="试发照片，4 步"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#zh/call"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" width="49%" srcset="media/post/call-zh.webp"><img width="24.8%" src="media/post/call-zh.webp" alt="试打视频电话，3 步"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#zh/type"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" width="49%" srcset="media/post/type-zh.webp"><img width="24.8%" src="media/post/type-zh.webp" alt="试着放大字号，4 步"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#zh/alarm"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" width="49%" srcset="media/post/alarm-zh.webp"><img width="24.8%" src="media/post/alarm-zh.webp" alt="试设早上七点的闹钟，3 步"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#zh/photo"><picture><source media="(max-width: 535px), (min-width: 768px) and (max-width: 900px)" width="44%" srcset="media/post/photo-zh.webp"><img width="24%" src="media/post/photo-zh.webp" alt="发照片，四步练习"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#zh/call"><picture><source media="(max-width: 535px), (min-width: 768px) and (max-width: 900px)" width="44%" srcset="media/post/call-zh.webp"><img width="24%" src="media/post/call-zh.webp" alt="打视频电话，三步练习"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#zh/type"><picture><source media="(max-width: 535px), (min-width: 768px) and (max-width: 900px)" width="44%" srcset="media/post/type-zh.webp"><img width="24%" src="media/post/type-zh.webp" alt="调大手机字号，四步练习"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#zh/alarm"><picture><source media="(max-width: 535px), (min-width: 768px) and (max-width: 900px)" width="44%" srcset="media/post/alarm-zh.webp"><img width="24%" src="media/post/alarm-zh.webp" alt="设早上七点的闹钟，三步练习"></picture></a>
+  <strong>跟着提示点，再自己试一遍。</strong><br>
+  不发照片，不拨号，也不改设置。
 </p>
 
-<p align="center">点一枚邮票，开始模拟练习。</p>
+## 「我的屏幕不一样」
 
-## 试着把向日葵发给小林
-
-[打开练习](https://a842869143-source.github.io/tap-postcard/#zh/photo)，跟着提示点到最后一步。放心按下「发送」，小林不会收到照片。再关掉提示，自己试一遍。
+用家人自己的手机截图做练习。发过去一张图，家人能看图解，也能动手点。无需注册，截图只在本机处理。
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#zh/photo">
+  <a href="https://raw.githubusercontent.com/a842869143-source/tap-postcard/main/media/post/sunflower-zh.png">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="media/post/practice-zh.webp">
-      <img width="100%" src="media/post/practice-zh.gif" alt="发照片的四步示范。点加号，打开相册，选向日葵，按发送。每一步都有局部放大图。">
+      <source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" srcset="media/post/make-zh-small.webp">
+      <img width="100%" src="media/post/make-zh.webp" alt="在截图上标出向日葵，导出一张练习图。点此打开可保存的 PNG 原图，保留底部小方格。">
     </picture>
   </a>
 </p>
 
-示例界面只供练习，不会拨电话或改设置。看不清就放大，卡在哪一步就单练哪一步。想请人帮忙，还能复制一句带步骤的提问。
+**先试一张。** 保存[「找到向日葵」原图](https://raw.githubusercontent.com/a842869143-source/tap-postcard/main/media/post/sunflower-zh.png)，再到[读图页](https://a842869143-source.github.io/tap-postcard/#zh/open)选中它，点一下第一排的向日葵。
 
-## 给家人做一张专属练习图
+### 给家人做一张
 
-如果家人说「我的手机上没有这个按钮」，可以换成他们熟悉的画面。
+1. **[选截图](https://a842869143-source.github.io/tap-postcard/#zh/create)**　每次点按前截一张图，一次可做 1 到 5 步。
+2. **标位置**　先用「遮隐私」盖住姓名、号码和消息，再点出按钮，写一句提示。
+3. **发原图**　点「检查并分享」，核对整图、放大图和文字。把 **PNG 原图** 和「复制打开方法」里的说明一起发出。
 
-1. **[选截图](https://a842869143-source.github.io/tap-postcard/#zh/create)**　每次点按前截一张图，一次可做 1 到 5 步。手边没有截图，可以先用示例。
-2. **圈位置**　先用「遮隐私」盖住姓名、通知和聊天内容，再点出按钮，写一句提示。
-3. **试一遍**　检查能否点到最后，核对整图、放大的局部和文字。导出后把 **PNG 原图** 和「复制打开方法」里的说明一起发给家人。
+自制图上的二维码只打开读图页。练习内容在图片里，请保留底部的小方格。
 
-收到的人可以直接看图。想自己点一遍，先把整张图存进相册，再[打开读图页](https://a842869143-source.github.io/tap-postcard/#zh/open)，选中刚才的图片。自制图上的二维码只打开读图页，单独转发链接拿不到练习内容。
-
-[![发完整原图，保留底部记录点按位置的小方格。点击查看完整的发照片示例。](media/post/strip-zh.webp)](examples/zh/photo.png)
-
-[看看完整的练习图](examples/zh/photo.png)。请保留底部的小方格。裁剪、贴纸或过度压缩会影响识别。如果图片读不回来，仍可看图解，也可以请对方补发原图。
+**收图的人能看见所有没遮住的内容。** 请避开付款、密码、验证码、证件和远程控制。
 
 ## 带一堂手机课
 
-想让大家回家接着练？[打印四张可剪开的入口卡](media/post/lesson-cards-zh.pdf)，一张 A4 纸就够。每人带走想练的那一张，扫码就能回到同一个示例。下载 PDF 后也可以直接点卡片。
+<p align="center">
+  <a href="media/post/lesson-cards-zh.pdf">
+    <picture>
+      <source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" srcset="media/post/class-zh-small.webp">
+      <img width="100%" src="media/post/class-zh.webp" alt="打开 A4 练习卡 PDF。四张卡可剪开带回家，扫码进入对应的练习。">
+    </picture>
+  </a>
+</p>
 
-[打开四项练习单](https://a842869143-source.github.io/tap-postcard/#zh/sheet)或[保存入口图](examples/zh/classroom.png)。第一次访问网页需要联网，教室信号不好时可以提前准备[离线工具包](https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard-kit.zip)。
+[打开练习卡 PDF](media/post/lesson-cards-zh.pdf)，打印后剪成四张。每人选一张带走，回家扫码接着练。下载后也能直接点卡片。
 
-单项练习原图　[发照片](examples/zh/photo.png)　[打视频电话](examples/zh/call.png)　[调大字号](examples/zh/type.png)　[设闹钟](examples/zh/alarm.png)
+首次访问需要联网。教室信号不好，可以提前带上[离线工具包](https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard-kit.zip)。
 
-## 分享前，记得检查隐私
-
-遮挡需要自己画。导出时会把遮挡画实，再生成整图和放大图。**收到图片的人能看到所有没遮住的内容。** 只用可信的人发来的练习图，避开付款、密码、验证码、证件和远程控制。
+[打开四项练习单](https://a842869143-source.github.io/tap-postcard/#zh/sheet) · [保存整页入口图](examples/zh/classroom.png)
 
 <details>
-<summary><strong>一张 PNG 怎么变回可以点的练习？</strong></summary>
+<summary><strong>单项练习原图与放大演示</strong></summary>
 
-每一步都保留一张没有提示圈的画面，旁边另放带圈的局部放大图。底部点阵记录标题、步骤文字、画面尺寸和点击坐标。读图时，浏览器根据点阵取出每一步的画面，提示圈可以随时关掉。整个过程不依赖 PNG 元数据，也不从服务器取回截图。
+[发照片](examples/zh/photo.png) · [打视频电话](examples/zh/call.png) · [放大字号](examples/zh/type.png) · [设闹钟](examples/zh/alarm.png)
 
-点阵可以读取，没有加密。分享前请检查自己写的内容。
-
-[图片格式](notes/format.md) · [测试与压缩实验](notes/testing.md) · [设计调研与试用计划](notes/design.zh-CN.md)
+[看四步放大演示](media/post/practice-zh.gif) · [查看发送步骤的静态图](media/post/practice-zh.webp)
 
 </details>
 
 <details>
-<summary><strong>哪些数据留在本机？哪些操作能练？</strong></summary>
+<summary><strong>一张 PNG 为什么能点？</strong></summary>
 
-截图和草稿只在浏览器内存中处理，关闭或刷新页面会丢失草稿。项目没有账号系统、分析脚本或外部语音接口。朗读需要浏览器提供本机语音。GitHub Pages 会收到网页访问请求。
+每一步都有一张没有提示圈的画面和一张带圈的放大图。[底部的小方格](media/post/strip-zh.webp)记录标题、提示文字、画面尺寸和点按坐标。浏览器从图片里读出这些信息，再把提示圈画在对应位置。关掉提示，就能自己找按钮。
 
-目前支持逐步点按。示例画面和真实设备会有区别，无法模拟滑动、长按或打字，也不会控制设备。保存、分享图片和打开离线 HTML 的方式取决于浏览器和聊天软件。
+小方格没有加密。裁剪、贴纸或过度压缩可能使图片无法识别。这时仍能看图解，想练习可以请对方补发原图。
+
+[图片格式](notes/format.md) · [测试与压缩实验](notes/testing.md) · [设计调研](notes/design.zh-CN.md)
+
+</details>
+
+<details>
+<summary><strong>隐私与练习范围</strong></summary>
+
+截图和草稿在浏览器内存中处理，刷新或关闭页面会清空草稿。没有账号系统、分析脚本或外部语音接口。朗读需要浏览器提供本机语音。访问在线版时，GitHub Pages 会收到网页请求。
+
+只打开可信的人发来的练习图。可以跟着圆圈点，关掉提示自己找，也可以放大查看或单练卡住的步骤。示例和实际手机画面可能有差异，无法模拟滑动、长按或打字，也不会控制设备。保存、分享图片和打开离线 HTML 的方式取决于浏览器和聊天软件。
 
 [隐私与安全](SECURITY.md)
 
@@ -103,5 +114,5 @@ npm run dev
 ---
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#zh"><strong>放心点 · TapPostcard</strong></a> &nbsp;·&nbsp; <a href="https://github.com/a842869143-source/tap-postcard/releases/latest">下载</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">参与贡献</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
+  <a href="https://a842869143-source.github.io/tap-postcard/#zh"><strong>放心点</strong></a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest">下载</a> · <a href="CONTRIBUTING.md">贡献</a> · <a href="LICENSE">MIT</a>
 </p>

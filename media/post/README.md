@@ -1,16 +1,19 @@
 # README artwork
 
-These assets belong to the [Chinese](../../README.md) and [English](../../README.en.md) repository pages. The offline app does not depend on them.
+These files support the [Chinese](../../README.md) and [English](../../README.en.md) repository pages. The offline app does not load them.
 
 | Files | Source and purpose |
 | --- | --- |
-| `cover-*.webp` | A felt portrait of a mother and daughter, paired with the project’s envelope, a hand-drawn Chinese wordmark and a separate narrow layout. |
-| `photo-*`, `call-*`, `type-*`, `alarm-*` | Four independently linked stamps. Keep the task names in the image alternatives and retain both the wide and narrow sizes. |
-| `practice-*.gif` | The four steps of the built-in photo lesson, captured offline. The magnifying glass enlarges the selected detail. Text and framing are specific to the animation. |
-| `practice-*.webp` | The final Send step, used as a still for reduced motion. |
-| `strip-*.webp` | A detail from each [sample postcard](../../examples), showing why its bottom edge matters. To try an import, use the complete example PNG. |
-| `lesson-cards-*.pdf` | Four cut-out invitations per A4 page. Each QR code and PDF link opens the same public demo. Check both the language and the task after changing a route. These cards contain no personal lesson data. |
+| `park-*.webp` | A four-tap photo lesson in a felt sunflower garden. Each animation uses nine frames from the actual practice flow, with a separate layout for narrow screens. Only the phone and its caption change. |
+| `cover-*.webp` | A still of the Send step for readers who prefer reduced motion. Place the narrow, reduced-motion source first in each picture. |
+| `photo-*`, `call-*`, `type-*`, `alarm-*` | Four linked tickets, one per task. Check that the step counts in the artwork and alternative text match the lessons. |
+| `make-*.webp` | The editor with a marked sunflower and the PNG it exported. These are illustrations of the workflow. Link them to the full PNG below. |
+| `sunflower-*.png` | One-step cards exported by the app using the fictional photo album. Open each PNG in the reader and tap the sunflower in the top row. The QR code opens the reader in the corresponding language. Preserve the entire card, including the strip of squares. |
+| `class-*.webp` | A preview of the cut-out cards in the printable PDF. |
+| `lesson-cards-*.pdf` | Four take-home cards per A4 page. Each QR code and PDF link opens the same built-in lesson. Check both the language and task after changing a route. |
+| `practice-*.gif`, `practice-*.webp` | Optional close-ups of the photo lesson and a still of the final step. |
+| `strip-*.webp` | A detail from each [sample postcard](../../examples) showing why its bottom edge matters. Import the complete example PNG to practice. |
 
-The felt portrait and four object illustrations were made with OpenAI image generation for this project. All phone screens come from the fictional tasks in [lessons.ts](../../src/lessons.ts). Display lettering uses [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc). The app ships its own [small copies and font subsets](../../art/README.md) for offline use.
+The felt characters, objects and garden backgrounds were made for TapPostcard with OpenAI image generation. The screens and exported cards use only fictional content from [lessons.ts](../../src/lessons.ts). Display lettering uses [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc). The app ships its own [illustrations and font subsets](../../art/README.md) for offline use.
 
-When changing a lesson, check both READMEs on GitHub with a narrow and wide window, light and dark themes, and reduced motion. Tap each stamp and confirm the matching language and task. Keep private phone screenshots out of these files.
+When updating the artwork, check the repository home and the English file view separately. The sidebar leaves different amounts of room for the two pages. Test narrow and wide windows, light and dark themes, and reduced motion. Open each ticket and confirm the language and lesson. Keep private screenshots out of the repository.
