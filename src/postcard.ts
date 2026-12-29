@@ -51,7 +51,16 @@ function printQr(c: Brush, link: string) {
     })
 }
 
-function lines(c: Brush, s: string, x: number, center: number, w: number, h: number, max: number) {
+export function lines(
+  c: Brush,
+  s: string,
+  x: number,
+  center: number,
+  w: number,
+  h: number,
+  max: number,
+  align: CanvasTextAlign = 'left',
+) {
   for (let size = max; size >= 16; size -= 2) {
     c.font = '700 ' + size + 'px ' + FONT
     const rows: string[] = []
@@ -70,7 +79,7 @@ function lines(c: Brush, s: string, x: number, center: number, w: number, h: num
     const gap = Math.round(size * 1.35)
     if (gap * rows.length <= h || size === 16) {
       rows.forEach((row, i) =>
-        label(c, row, x, center + (i - (rows.length - 1) / 2) * gap, size, INK, 700),
+        label(c, row, x, center + (i - (rows.length - 1) / 2) * gap, size, INK, 700, align),
       )
       return
     }

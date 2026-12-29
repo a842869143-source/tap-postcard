@@ -1,37 +1,45 @@
-放心点 · TapPostcard
+放心点 · TapPostcard 1.2.0
 
-打开 TapPostcard.html，选择「试试发照片」。所有操作只发生在练习图片里。
-如果在压缩包预览里打不开，先解压，再选浏览器。手机文件管理器可能只允许预览，
-可以先在电脑上使用，或在手机浏览器访问 https://a842869143-source.github.io/tap-postcard/#zh
+先解压，再用浏览器打开 TapPostcard.html。点「先看演示」看一遍，再点「轮到我练」。
+所有点按都在练习图片里。不会真的发照片、打电话或修改设置。
+如果手机文件管理器只允许预览 HTML，可以用电脑浏览器，或用手机浏览器访问
+https://a842869143-source.github.io/tap-postcard/#zh
 
-想看图解
-打开 zh 文件夹。photo 是发照片，call 是视频电话，type 是调大字体，alarm 是设闹钟。
-classroom 是练习入口单，四个二维码第一次打开需要网络。
+给家人挑一份
+打开 zh 文件夹。photo 是发照片，call 是视频电话，type 是放大字体，alarm 是设闹钟。
+直接看　打开 .gif 动图。播放器需要支持 GIF。
+动手练　选择「打开练习图」，选中对应的 .png 原图。sunflower.png 只有一步。
+再练几步　练完点「挑几步复习」，选中想再试的步骤。也可以把它们另存成复习图。
+带去上课　classroom.pdf 和 classroom.png 是整页入口，lesson-cards.pdf 可剪成四张。
+这些课堂材料用来扫码。第一次打开链接需要网络。离线时可在 HTML 首页直接选练习。
 
-想动手练
-打开工具，选「打开练习图」，再选一张完整的练习图片。按圈点一遍，随后关掉提示试试。
-课堂练习单仅供扫描入口，不是单项练习图。
-
-想教家人
-在首页选「开始制作」。一张截图对应一步。先遮隐私，再标位置、写提示。
-检查每张画面和放大的局部，保存原图。发图时一并复制打开方法。
-不提供云端存储。刷新会清空当前草稿。请避开付款、密码、验证码和身份资料。
+做给家人
+在首页选「开始制作」。每步选一张截图，先遮隐私，再标位置、写提示。
+检查每张图、放大的局部和文字。发 PNG 时请选择原图，别裁掉下方的小方格。
+把「复制打开方法」里的说明一起发给家人。只想让对方看时，另存演示动图 GIF。
+只练熟人发来的内容。刷新会清空草稿。请避开付款、密码、验证码和身份资料。
 
 English
 
 Extract the kit, open TapPostcard.html in a modern browser and select EN.
+Choose Watch demo, then Let me try. The pictures never control your phone.
 If your phone only previews HTML, use a desktop browser or visit
 https://a842869143-source.github.io/tap-postcard/#en
 
-Try the illustrated tasks. No real action occurs. Hide the circles on the next attempt.
-To open a picture, select Open a card, then choose photo, call, type or alarm from the en folder.
-The classroom sheet is a set of QR links, not an importable task. The links need a first online visit.
+Inside the en folder
+Open a GIF to watch. For practice, select Open a card and choose photo.png,
+call.png, type.png or alarm.png. For one quick tap, choose sunflower.png.
+After practice, choose steps to repeat or save them as a separate review PNG.
+Print classroom.pdf or classroom.png as a sheet, or cut lesson-cards.pdf into four cards.
+Scan these classroom links while online. Offline, use the tasks in the HTML file.
 
-Select Get started and choose one to five screenshots. Cover private pixels before marking each tap.
-Check the close-ups and text, then send the original picture and the opening instructions.
-The draft is in memory only. Avoid passwords, codes, payments or identity details.
+Select Get started and choose one to five screenshots. Cover private details before marking taps.
+Check every screen, close-up and caption. Send the original PNG and the opening instructions.
+Keep the strip along the bottom. Choose Make a demo GIF for a viewing copy.
+Only use cards from people you trust. Refreshing clears drafts. Avoid payments, passwords,
+one-time codes and identity documents.
 
 Source & license
 https://github.com/a842869143-source/tap-postcard
 MIT. The portable app includes its third-party license notices.
-The two bundled font subsets are licensed under the SIL Open Font License (OFL.txt).
+The bundled font subsets are licensed under the SIL Open Font License (OFL.txt).

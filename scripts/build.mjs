@@ -41,6 +41,7 @@ async function generate() {
         'node_modules/preact/LICENSE',
         'node_modules/lucide-preact/LICENSE',
         'node_modules/qr/LICENSE-MIT',
+        'node_modules/gifenc/LICENSE.md',
       ].map(async path => path + '\n\n' + (await read(path)).trim()),
     )
   )

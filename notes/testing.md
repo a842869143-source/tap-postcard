@@ -17,7 +17,18 @@ $env:TEST_ENGINE = 'webkit'
 npm run e2e
 ```
 
-Run `npm run examples` after a build to export the included fictional cards, re-open them in isolated offline tabs and render the classroom PDFs. This step uses Chromium. Run `npm run demo` to capture the current release walkthrough from those example cards. The [README images](../media/post/README.md) are separate editorial exports. The animation step additionally needs ffmpeg with GIF and H.264 output. `python scripts/pack.py` uses Python 3's standard library to bundle the offline HTML, exercise images, instructions and PDFs. None of these steps publishes anything.
+Run `npm run examples` after a build to export the included fictional cards, re-open them in isolated offline tabs and render the classroom PDFs. This step uses Chromium. Run `npm run demo` to capture the current release walkthrough from those example cards. Run `npm run showcase` to render the bilingual Watch and Review panels from the offline app. The other [README images](../media/post/README.md) are separate editorial exports. The animation step additionally needs ffmpeg with GIF and H.264 output. `python scripts/pack.py` uses Python 3's standard library to bundle the offline HTML, exercise images, instructions and PDFs. None of these steps publishes anything.
+
+## Version 1.2 test notes
+
+All nine unit tests passed. The 34 browser tests passed in both Chrome and Playwright WebKit on Windows. These were isolated test profiles, with simulated phone viewports. No physical iPhone or Android device or messaging service was tested.
+
+- [Demo and review tests](../tests/rehearsal.spec.mjs) check the return step, hidden circles, reduced motion, pause, replay, clipboard paste, selected steps in an exported PNG and GIF-only fallback. Sharing and clipboard writes are intercepted without sending files to anyone.
+- [Sharing codes](../tests/sheet.spec.mjs) are rasterized and read back for both languages, four tasks and two destinations. Keeping the preview height stable prevented the mode selector from moving under a pointer during loading.
+- [Layout tests](../tests/appearance.spec.mjs) cover small, large-text and landscape screens. A separate sweep checked all 14 built-in steps at 16 viewport sizes, in two languages and both text sizes. The final 896 states had no horizontal overflow, blocked targets or undersized player buttons under those checks. Automated accessibility checks are a starting point for hands-on testing.
+- In Chrome, the isolated offline GIF test decoded both frames of a one-step synthetic card. The colored test patch was absent after masking. This checks a known rectangle. Users must verify their own covers, titles and instructions.
+- An offline check opened all ten included single-task PNGs in both the 1.1 and 1.2 readers, comparing first instructions and step counts. The 1.1 reader also opened a new two-step review PNG in the intended order. All eight exported GIFs decoded at 640 × 936 with two frames per step.
+- The five-step JPEG transport test below again read 24 of 27 copies in each engine. The three copies with a **720 px long edge** were only 176 px wide and failed. Share the original complete PNG.
 
 ## Version 1.1 test notes
 

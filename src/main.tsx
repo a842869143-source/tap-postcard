@@ -12,13 +12,13 @@ import { isTopic, remix } from './model.ts'
 import type { Lang, Lesson, Topic, Draft } from './model.ts'
 
 type Page = 'home' | 'sheet' | 'open' | 'create' | 'practice' | 'preview'
-type Route = { page: Page; lang: Lang; lesson?: Lesson }
+type Route = { page: Page; lang: Lang; lesson?: Lesson; watching?: boolean }
 const fresh = (lang: Lang): Draft => ({ title: '', steps: [], lang })
 
 function current(): Route {
-  const [prefix = '', id = ''] = location.hash.slice(1).split('/')
+  const [prefix = '', id = '', mode = ''] = location.hash.slice(1).split('/')
   const lang = prefix === 'en' ? 'en' : 'zh'
-  if (isTopic(id)) return { lang, page: 'practice', lesson: demo(id, lang) }
+  if (isTopic(id)) return { lang, page: 'practice', lesson: demo(id, lang), watching: mode === 'watch' }
   return { lang, page: id === 'create' || id === 'open' || id === 'sheet' ? id : 'home' }
 }
 
@@ -47,7 +47,11 @@ function App() {
           : next.page === 'practice'
             ? 'open'
             : next.page)
-    const hash = '#' + next.lang + (section ? '/' + section : '')
+    const hash =
+      '#' +
+      next.lang +
+      (section ? '/' + section : '') +
+      (next.watching && next.lesson?.topic ? '/watch' : '')
     // Only public route names go into browser history, never user text or images.
     try {
       if (location.hash !== hash) history[replace ? 'replaceState' : 'pushState'](null, '', hash)
@@ -64,8 +68,8 @@ function App() {
     if (!hasDraft) update(fresh(lang))
     navigate({ page: 'create', lang })
   }
-  function practice(id: Topic) {
-    navigate({ page: 'practice', lesson: demo(id, lang), lang })
+  function practice(id: Topic, watching = false) {
+    navigate({ page: 'practice', lesson: demo(id, lang), lang, watching })
   }
   function adapt(l: Lesson) {
     if (
@@ -132,7 +136,7 @@ function App() {
               </Back>
               <strong class="simulation">
                 <ShieldCheck />
-                {t('模拟练习', 'Practice only')}
+                {route.watching ? t('模拟演示', 'Demo only') : t('模拟练习', 'Practice only')}
               </strong>
               <div class="tools">
                 <button
@@ -192,6 +196,7 @@ function App() {
           {page === 'sheet' && <Sheet lang={lang} home={home} start={practice} />}
           {page === 'open' && (
             <Reader
+              key={lang}
               lang={lang}
               home={home}
               start={data => navigate({ page: 'practice', lang, lesson: data })}
@@ -211,7 +216,10 @@ function App() {
             <Practice
               key={lesson.topic ?? page}
               lesson={lesson}
-              share={() => send(lesson)}
+              share={(value = lesson) => send(value)}
+              watching={!!route.watching}
+              blocked={!!share || help}
+              watch={watching => navigate({ ...route, watching }, true)}
               home={preview ? create : home}
               remix={() => (preview ? create() : adapt(lesson))}
               preview={preview}
@@ -240,7 +248,9 @@ function App() {
           </footer>
         )}
         {help && <Help close={() => explain(false)} />}
-        {share && <Share lesson={share} close={() => send(null)} edit={edit} />}
+        {share && (
+          <Share preferDemo={!!route.watching} lesson={share} close={() => send(null)} edit={edit} />
+        )}
       </div>
     </Language.Provider>
   )

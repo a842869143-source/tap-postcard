@@ -1,4 +1,4 @@
-import { useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import {
   ArrowRight,
   Check,
@@ -19,7 +19,7 @@ import { Back, useWords } from './ui.tsx'
 import { Badge, Family, Stationery } from './artwork.tsx'
 
 type Actions = {
-  start: (id: Topic) => void
+  start: (id: Topic, watching?: boolean) => void
   create: () => void
   read: () => void
   sheet: () => void
@@ -38,33 +38,24 @@ export function Home({ start, read, create, sheet, share, lang, hasDraft, comple
         <div class="hello-copy">
           <h1>{t('点错也没关系', 'It’s safe to try.')}</h1>
           <p>
-            {lang === 'zh' ? (
-              <>
-                <span>先在图片上练一遍。</span>
-                <span>不会真的发消息、</span>
-                <span>打电话或改设置。</span>
-              </>
-            ) : (
-              <>
-                Practice on pictures. <span>No real calls, messages or changes to your phone.</span>
-              </>
-            )}
+            {t('先在图片上练一遍。', 'Practice on pictures.')}
+            <span>{t('不发照片，不拨号，也不改设置。', 'No real calls, texts or changes.')}</span>
           </p>
         </div>
         <div class="hero-actions">
           <button class="btn primary" onClick={() => start('photo')}>
-            <Play fill="currentColor" />
             {t('试试发照片', 'Try a photo')}
+            <ArrowRight />
           </button>
-          <button class="btn white" onClick={read}>
-            <FolderOpen />
-            {t('打开练习图', 'Open a card')}
+          <button class="btn watch-entry" onClick={() => start('photo', true)}>
+            <Play fill="currentColor" />
+            {t('先看演示', 'Watch demo')}
           </button>
         </div>
       </section>
       <section class="collection" aria-labelledby="lessons">
         <div class="collection-head">
-          <h2 id="lessons">{t('日常练习', 'Everyday practice')}</h2>
+          <h2 id="lessons">{t('日常练习', 'Practice')}</h2>
           <button class="icon-text" onClick={sheet}>
             <Printer />
             {t('打印练习单', 'Practice sheet')}
@@ -73,12 +64,16 @@ export function Home({ start, read, create, sheet, share, lang, hasDraft, comple
         <div class="lesson-row">
           {topics.map(id => {
             const title = titles[id][lang === 'zh' ? 0 : 1]
+            const shortTitle =
+              lang === 'zh'
+                ? { photo: '发照片', call: '视频通话', type: '放大字体', alarm: '设闹钟' }[id]
+                : { photo: 'Photos', call: 'Video call', type: 'Text size', alarm: 'Alarm' }[id]
             return (
               <div key={id} class={'lesson-tile ' + id}>
                 <button class="tile-start" onClick={() => start(id)}>
                   <Badge id={id} />
                   <span class="tile-label">
-                    <strong>{title}</strong>
+                    <strong>{shortTitle}</strong>
                     <span class="length">
                       {totals[id]} {t('步', 'steps')}
                       {completed.includes(id) && (
@@ -105,29 +100,39 @@ export function Home({ start, read, create, sheet, share, lang, hasDraft, comple
           })}
         </div>
       </section>
-      <section class="make-banner section-line">
-        <Stationery kind="create" />
-        <div class="make-copy">
-          <h2>
-            {hasDraft ? t('接着做你的练习图', 'Pick up your card') : t('给家人做练习图', 'Make a card')}
-          </h2>
-          <p>
-            {hasDraft
-              ? t(
-                  '草稿还在这个页面里，刷新前记得保存。',
-                  'Your draft is in this tab. Save the picture before reloading.',
-                )
-              : t(
-                  '用手机截图，圈出每一步要点的位置。',
-                  'Use your own screenshots to show where to tap, one step at a time.',
-                )}
-          </p>
-        </div>
-        <button class="btn primary" onClick={create}>
-          {hasDraft ? t('继续制作', 'Resume draft') : t('开始制作', 'Get started')}
-          <ArrowRight />
-        </button>
-      </section>
+      <div class="card-shelf">
+        <section class="make-banner open-banner">
+          <Stationery kind="open" />
+          <div class="make-copy">
+            <h2>{t('家人发来一张图', 'Got a practice card?')}</h2>
+            <p>{t('选原图，看演示或跟着练。', 'Open the original PNG to watch or practice.')}</p>
+          </div>
+          <button class="btn soft" onClick={read}>
+            <FolderOpen />
+            {t('打开练习图', 'Open a card')}
+          </button>
+        </section>
+        <section class="make-banner section-line">
+          <Stationery kind="create" />
+          <div class="make-copy">
+            <h2>
+              {hasDraft ? t('接着做练习图', 'Pick up your card') : t('给家人做练习图', 'Make a card')}
+            </h2>
+            <p>
+              {hasDraft
+                ? t('草稿还在，刷新前记得保存。', 'Save your draft before reloading.')
+                : t(
+                    '用截图做练习，也能导出演示动图。',
+                    'Turn screenshots into a card or an animated guide.',
+                  )}
+            </p>
+          </div>
+          <button class="btn primary" onClick={create}>
+            {hasDraft ? t('继续制作', 'Resume draft') : t('开始制作', 'Get started')}
+            <ArrowRight />
+          </button>
+        </section>
+      </div>
     </>
   )
 }
@@ -146,12 +151,30 @@ export function Reader({
   const [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
     [drag, dragging] = useState(false)
+  // A large PNG can finish decoding after the user has already left the reader.
+  const active = useRef(true)
+  useLayoutEffect(
+    () => () => {
+      active.current = false
+    },
+    [],
+  )
   async function pick(file: File | undefined) {
     if (!file || busy) return
+    if (file.type === 'image/gif' || /\.gif$/i.test(file.name)) {
+      setError(
+        t(
+          'GIF 动图可以直接看。想自己点，请让家人发带有底部小方格的 PNG 练习图。',
+          'A GIF is for watching. To practice, ask for the original PNG with the strip along the bottom.',
+        ),
+      )
+      return
+    }
     setError('')
     setBusy(true)
     try {
-      start(await openCard(file))
+      const card = await openCard(file)
+      if (active.current) start(card)
     } catch {
       setError(
         t(
@@ -163,13 +186,25 @@ export function Reader({
       setBusy(false)
     }
   }
+  useEffect(() => {
+    function paste(event: ClipboardEvent) {
+      if (busy || document.querySelector('dialog[open]')) return
+      const file = Array.from(event.clipboardData?.files ?? []).find(f => f.type.startsWith('image/'))
+      if (!file) return
+      event.preventDefault()
+      void pick(file)
+    }
+    window.addEventListener('paste', paste)
+    return () => window.removeEventListener('paste', paste)
+  })
   async function tryCard() {
     if (busy) return
     setBusy(true)
     setError('')
     try {
       const blob = await makeCard(demo('photo', lang))
-      start(await openCard(new File([blob], 'Example.png', { type: 'image/png' })))
+      const card = await openCard(new File([blob], 'Example.png', { type: 'image/png' }))
+      if (active.current) start(card)
     } catch {
       setError(
         t('示例图加载失败。请回到首页选择练习。', 'Could not read the sample. Try a home page task.'),
@@ -204,8 +239,8 @@ export function Reader({
           <h1>{t('打开练习图', 'Open a card')}</h1>
           <p>
             {t(
-              '先把家人发来的练习图存到相册，再选中整张原图。记得保留底部的小方格。',
-              'Save the whole picture from someone you trust, including the strip along the bottom. Then open it here.',
+              '选择家人发来的完整练习图，保留底部的小方格。也可以把原图拖进来或粘贴到这里。',
+              'Choose, drop or paste a card from someone you trust. Keep the entire picture, including the strip along the bottom.',
             )}
           </p>
           <input

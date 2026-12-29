@@ -15,7 +15,7 @@ const file = pathToFileURL(resolve('dist/TapPostcard.html')).href
 const data = async (path, mime = 'image/png') =>
   'data:' + mime + ';base64,' + (await readFile(path)).toString('base64')
 const logo = await data('art/icon.svg', 'image/svg+xml')
-const people = await data('art/family.webp', 'image/webp')
+const people = await data('art/garden-small.webp', 'image/webp')
 const rounded = await data('art/card-latin.woff', 'font/woff')
 const display = await data('art/card-sc.woff', 'font/woff')
 const wordmark = await data('art/wordmark.svg', 'image/svg+xml')
@@ -33,8 +33,8 @@ async function film(lang) {
   const stage = await browser.newPage({ viewport: { width: 1080, height: 648 } })
   await phone.context().setOffline(true)
   await stage.context().setOffline(true)
-  await phone.goto(file + '#' + lang + '/open')
-  await phone.waitForSelector('.reader')
+  await phone.goto(file + '#' + lang)
+  await phone.waitForSelector('.hello')
   await stage.setContent(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
     <style>
       @font-face{font-family:Rounded;src:url("${rounded}")}
@@ -45,12 +45,10 @@ async function film(lang) {
       .name img{width:54px}
       .name .word{width:107px}
       .name span{font-size:21px;color:#53627a;align-self:flex-end;margin-bottom:8px}
-      .badge{position:absolute;left:22px;top:117px;width:333px;height:509px;border-radius:30px;background:radial-gradient(ellipse at 91% 62%,#648cf0 0%,#325ed9 50%,#2449c5 81%);overflow:hidden}
-      .badge:before{content:'';position:absolute;inset:10px;border-radius:22px;border:1.6px dashed #b7d2ffb0}
-      h1{position:absolute;left:29px;top:39px;font-size:${zh ? 43 : 37}px;font-weight:normal;margin:0;line-height:1.22;letter-spacing:-.018em;color:#fff}
-      .tag{position:absolute;left:30px;top:182px;max-width:283px;font-size:${zh ? 23 : 22}px;line-height:1.35;color:#ffdf78}
-      .people{width:297px;position:absolute;bottom:-7px;left:23px}
-      .stars{width:270px;position:absolute;bottom:148px;left:16px}
+      .badge{position:absolute;left:22px;top:117px;width:333px;height:509px;border-radius:30px;background:#cae7ff url("${people}") right bottom / cover;overflow:hidden}
+      .badge:before{content:'';position:absolute;inset:10px;border-radius:22px;border:2px dashed #fff9}
+      h1{position:absolute;left:29px;top:39px;font-size:${zh ? 43 : 37}px;font-weight:normal;margin:0;line-height:1.22;letter-spacing:-.018em;color:#122d55}
+      .tag{position:absolute;left:30px;top:156px;max-width:283px;font-size:${zh ? 23 : 22}px;line-height:1.35;color:#1b469c}
       .pic{position:absolute;left:390px;top:52px;overflow:hidden;width:292px;height:544px;border:6px solid white;border-radius:18px;background:white;box-shadow:0 0 0 1px #e5e6e1,0 8px 26px #17366216}
       .pic img{width:100%;display:block}
       .arrow{position:absolute;left:696px;top:298px;width:50px;height:50px;border-radius:50%;background:#ffda61;display:grid;place-items:center}
@@ -60,10 +58,8 @@ async function film(lang) {
     <body>
       <div class="name"><img src="${logo}" alt="">${zh ? '<img class="word" alt="放心点" src="' + wordmark + '"><span>TapPostcard</span>' : 'TapPostcard'}</div>
       <div class="badge">
-        <h1>${zh ? '发给家人的图<br>也能点着练' : 'A picture you<br>can practice on'}</h1>
+        <h1>${zh ? '先看一遍<br>再自己试试' : 'Watch first.<br>Then try a tap.'}</h1>
         <div class="tag"></div>
-        <svg class="stars" viewBox="0 0 260 103"><path d="M31 20Q32 37 47 38Q32 39 31 56Q30 39 15 38Q30 37 31 20" fill="#ffda61"/><path d="M53 9Q54 19 63 20Q54 21 53 31Q52 21 43 20Q52 19 53 9" fill="white"/></svg>
-        <img class="people" src="${people}" alt="">
       </div>
       <div class="pic"><img src="${await data(card)}" alt=""></div>
       <div class="arrow"><svg viewBox="0 0 40 40" width="36" height="36"><path d="M6 20H33M21 8 33 20 21 32" fill="none" stroke="#142645" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
@@ -72,7 +68,12 @@ async function film(lang) {
   await phone.evaluate(() => document.fonts.ready)
   const frames = []
   async function snapshot(duration, n, text) {
-    const img = 'data:image/png;base64,' + (await phone.screenshot()).toString('base64')
+    await phone.evaluate(async () => {
+      await document.fonts.ready
+      await Promise.all([...document.images].map(i => i.decode().catch(() => {})))
+    })
+    const img =
+      'data:image/png;base64,' + (await phone.screenshot({ animations: 'disabled' })).toString('base64')
     const name = 'frame-' + frames.length + '.png'
     await stage.evaluate(
       async ({ text, img, n }) => {
@@ -105,9 +106,19 @@ async function film(lang) {
         'Nothing was sent',
         'Try with the circles off',
       ]
-  await snapshot(1.65, 0, captions[0])
+  await snapshot(1.95, 0, zh ? '从一张练习图开始' : 'Start with a picture')
+  await phone.locator('.open-banner .btn').click()
+  await phone.locator('.reader').waitFor()
+  await snapshot(1.8, 0, captions[0])
   await phone.locator('input[type=file]').setInputFiles(card)
   await phone.locator('.screen img').waitFor()
+  await phone.locator('.see-demo').click()
+  await phone.locator('.guide-screen').waitFor()
+  await snapshot(1.95, 0, zh ? '放大看，要点哪里？' : 'See where to tap')
+  await phone.locator('.chapter').nth(1).click()
+  await snapshot(1.65, 1, zh ? '选一步，慢慢看' : 'Pause at any step')
+  await phone.locator('.try-now').click()
+  await phone.locator('.screen').waitFor()
   const steps = [
     [330, 576],
     [66, 488],
@@ -130,9 +141,39 @@ async function film(lang) {
   }
   await phone.locator('.finish').waitFor()
   await snapshot(1.6, 3, captions[4])
+  await phone.locator('.choose-steps').click()
+  await phone.locator('.pick-step').nth(3).click()
+  await phone.evaluate(() => document.activeElement.blur())
+  await snapshot(2, 0, zh ? '只选想再练的两步' : 'Choose two to revisit')
+  await phone.locator('.picker-actions .soft').click()
+  await phone.locator('.card-preview img').waitFor()
+  // Only the public, fictional sample is used in this recording.
+  // In the middle column, switch to the actual two-step review output.
+  const png = await phone.locator('.card-preview img').evaluate(im => {
+    const cvs = document.createElement('canvas')
+    cvs.width = im.naturalWidth
+    cvs.height = im.naturalHeight
+    cvs.getContext('2d').drawImage(im, 0, 0)
+    return cvs.toDataURL()
+  })
+  const original = await stage.locator('.pic img').getAttribute('src')
+  async function showCard(src) {
+    await stage.locator('.pic img').evaluate(async (im, src) => {
+      im.src = src
+      await im.decode()
+    }, src)
+  }
+  await showCard(png)
+  await phone.getByRole('checkbox').check()
+  await snapshot(1.95, 0, zh ? '检查后，存成复习图' : 'Check the whole card')
+  await phone.locator('.make-gif').click()
+  await phone.locator('.movie-preview img').waitFor()
+  await snapshot(2.2, 0, zh ? '也能发一张演示动图' : 'Or send a GIF to watch')
+  await showCard(original)
+  await phone.keyboard.press('Escape')
   await phone.locator('.finish .outline').first().click()
   await phone.locator('.screen').waitFor()
-  await snapshot(1.75, 0, captions[5])
+  await snapshot(2.1, 0, captions[5])
   await phone.close()
   await stage.close()
   await writeFile(

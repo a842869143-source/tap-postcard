@@ -130,15 +130,22 @@ export function Help({ close }: { close: () => void }) {
         <h3>{t('第一次练', 'Trying it out')}</h3>
         <p>
           {t(
-            '选一个练习，点图片上圈出的位置。这里不会真的发消息、打电话或修改设置。练完可以把提示关掉，自己再找一遍。',
-            'Choose a task and tap the circled spot in each picture. No real messages, calls or settings change. When you finish, try without the circles.',
+            '点「先看演示」看一遍，可以暂停、慢放或选步骤。点「轮到我练」，再点图片上圈出的位置。这里不会真的发消息、打电话或修改设置。',
+            'Choose Watch demo to see where to tap. Pause, slow it down or pick a step. Choose Let me try and tap the circles. No real calls, messages or settings change.',
+          )}
+        </p>
+        <h3>{t('哪步不熟就练哪步', 'Revisiting a few steps')}</h3>
+        <p>
+          {t(
+            '练到一半点「看演示」，看完能回到原来那一步。练完点「挑几步复习」，可以单练，也可以把选中的步骤存成新图。',
+            'Choose Demo during practice to watch, then return to the same step. After practice, select steps to repeat or save on their own card.',
           )}
         </p>
         <h3>{t('家人发来一张练习图', 'Got a picture?')}</h3>
         <p>
           {t(
-            '先把整张图存到手机，再选「打开练习图」。看不清就请家人发原图。只练熟人发来的内容。',
-            'Save the whole picture and choose Open a card. Ask for the original if it is blurry. Only practice with cards from people you trust.',
+            'GIF 动图可以直接看。想跟着点，请保存完整的 PNG 原图，选「打开练习图」，也可以粘贴或拖入原图。只练熟人发来的内容。',
+            'Watch GIFs in your photo viewer. To practice, save the original PNG. Choose Open a card, then select, paste or drop the picture. Only use cards from people you trust.',
           )}
         </p>
         <h3>{t('做给家人', 'Making one for someone')}</h3>

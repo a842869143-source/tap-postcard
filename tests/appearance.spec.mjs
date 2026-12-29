@@ -95,3 +95,54 @@ test('the zoom lens keeps an edge target aligned on a narrow phone', async ({ pa
     await page.keyboard.press('Escape')
   }
 })
+
+test('demo controls and tap positions remain clear in narrow, landscape and large-text views', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const lang of ['zh', 'en']) {
+    await page.goto('/#' + lang + '/type/watch')
+    await page.locator('.walk').waitFor()
+    for (const big of [false, true]) {
+      const size = page.locator('.tools [aria-pressed]')
+      if ((await size.getAttribute('aria-pressed')) !== String(big)) await size.click()
+      for (const [width, height] of [
+        [320, 568],
+        [390, 844],
+        [568, 320],
+        [844, 390],
+        [1366, 768],
+      ]) {
+        await page.setViewportSize({ width, height })
+        const failures = await page.evaluate(async () => {
+          await document.fonts.ready
+          const list = []
+          const rect = q => document.querySelector(q).getBoundingClientRect()
+          const lens = rect('.walk-lens'),
+            hole = rect('.focus-hole')
+          if (
+            hole.right > lens.left &&
+            hole.left < lens.right &&
+            hole.bottom > lens.top &&
+            hole.top < lens.bottom
+          )
+            list.push('magnifier covers tap')
+          if (document.documentElement.scrollWidth > innerWidth + 1) list.push('overflow')
+          for (const el of document.querySelectorAll('.transport button,.chapter,.try-now')) {
+            const r = el.getBoundingClientRect()
+            if (
+              r.width < 43.9 ||
+              r.height < 43.9 ||
+              r.right > innerWidth + 1 ||
+              r.left < 0 ||
+              el.scrollWidth > r.width + 1
+            )
+              list.push(el.className)
+          }
+          return list
+        })
+        expect.soft(failures, lang + ' ' + width + 'x' + height + ' large=' + big).toEqual([])
+      }
+    }
+  }
+})

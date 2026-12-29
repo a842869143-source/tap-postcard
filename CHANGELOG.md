@@ -1,5 +1,14 @@
 # Releases
 
+## 1.2.0
+
+- [Watch a demo](https://a842869143-source.github.io/tap-postcard/#en/photo/watch) with a moving hand, focus ring, close-up and controls for speed, pause and step selection. Return to your original practice step. Reduced motion starts paused. Watching alone never marks a task complete.
+- Choose any steps after practice. Try just those steps with the circles off, or export a separate PNG that opens in the same reader as a full card.
+- Share a demo link or practice link for built-in lessons. Create an animated GIF locally for any reviewed lesson. GIFs play in an image viewer. The original PNG is still required for interactive import.
+- Paste a picture in the reader. A separate message for GIFs explains which file to request.
+- The home screen now uses the garden illustration from the repository. The release kit includes eight GIFs, both one-tap sunflower samples and cut-out lesson cards.
+- The picture format stays at version 1. Cards from previous releases still work.
+
 ## 1.1.0
 
 - [Open the redesigned app](https://a842869143-source.github.io/tap-postcard/#en). Choose a practice stamp, open a picture or make one for a family member. The same illustrated tasks appear on the home screen, print sheet and exported cards.

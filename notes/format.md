@@ -4,6 +4,12 @@ A card is a regular PNG, 1,200 pixels wide. The reader can also open JPEG and We
 
 The source of truth is [format.ts](../src/format.ts) for the wire representation and [postcard.ts](../src/postcard.ts) for drawing and importing. [Example picture](../examples/en/photo.png) · [Round-trip tests](../tests/postcard.spec.mjs)
 
+## Review cards and animated copies
+
+A subset of steps uses the same picture format as any other custom card. Its title and selected captions stay visible. Step rows keep their original order and are renumbered consecutively. The QR opens the reader. Built-in demo URLs end in `/watch` and carry no picture data.
+
+A GIF is a viewing copy assembled from the rendered screens and captions. It has no practice strip. To import a lesson, keep the full original PNG.
+
 ## Layout
 
 Use a top-left origin. All positions below refer to the original 1,200-pixel canvas before resampling.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import {
   Check,
   CheckCircle2,
@@ -6,6 +6,8 @@ import {
   ChevronRight,
   Copy,
   EyeOff,
+  ListChecks,
+  CirclePlay,
   Heart,
   ImagePlus,
   MessageCircle,
@@ -16,11 +18,13 @@ import {
   Volume2,
 } from 'lucide-preact'
 import type { JSX } from 'preact'
-import { clamp, relativePoint } from './model.ts'
+import { relativePoint } from './model.ts'
 import { accepts, wrongSpot } from './targets.ts'
 import type { Lang, Lesson, Step, Topic } from './model.ts'
 import { Dialog, useWords } from './ui.tsx'
 import { Badge } from './artwork.tsx'
+import { Watch } from './watch.tsx'
+import { CloseUp, Review } from './review.tsx'
 
 function speech(phrase: string, lang: Lang, fallback: () => void) {
   try {
@@ -42,21 +46,6 @@ function speech(phrase: string, lang: Lang, fallback: () => void) {
     synth.speak(request)
   } catch {
     fallback()
-  }
-}
-
-function magnifier(s: Step) {
-  const w = 280,
-    h = 164,
-    scale = Math.max(w / (s.w * 0.55), h / (s.h * 0.63))
-  const x = clamp(s.point.x * s.w * scale - w / 2, 0, s.w * scale - w)
-  const y = clamp(s.point.y * s.h * scale - h / 2, 0, s.h * scale - h)
-  // Keep the crop and its marker in sync when a narrow dialog scales the lens.
-  const across = (px: number) => (px / w) * 100 + '%'
-  const down = (px: number) => (px / h) * 100 + '%'
-  return {
-    img: { width: across(s.w * scale), height: down(s.h * scale), left: across(-x), top: down(-y) },
-    cursor: { left: across(s.point.x * s.w * scale - x), top: down(s.point.y * s.h * scale - y) },
   }
 }
 
@@ -118,14 +107,27 @@ function Ask({ step, n, close }: { step?: Step; n: number; close: () => void }) 
 
 interface Props {
   lesson: Lesson
-  share: () => void
+  share: (lesson?: Lesson) => void
+  watching: boolean
+  blocked: boolean
+  watch: (active: boolean) => void
   home: () => void
   remix: () => void
   preview: boolean
   onFinish: (topic: Topic) => void
 }
 
-export function Practice({ lesson, share, home, remix, preview, onFinish }: Props) {
+export function Practice({
+  lesson,
+  share,
+  home,
+  remix,
+  preview,
+  onFinish,
+  watching,
+  watch,
+  blocked,
+}: Props) {
   const t = useWords()
   const all = lesson.steps.map((_, i) => i)
   const [order, setOrder] = useState(all),
@@ -135,6 +137,7 @@ export function Practice({ lesson, share, home, remix, preview, onFinish }: Prop
     [miss, setMiss] = useState(0)
   const [zoom, magnify] = useState(false),
     [ask, setAsk] = useState(false)
+  const [reviewing, review] = useState(false)
   const [spoken, fallback] = useState(false)
   const [success, flash] = useState(false)
   const [revealed, reveal] = useState(false)
@@ -153,15 +156,21 @@ export function Practice({ lesson, share, home, remix, preview, onFinish }: Prop
       clearTimeout(timer.current)
     }
   }, [])
-  useEffect(() => {
-    if (at === 0 || complete) window.scrollTo(0, 0)
+  useLayoutEffect(() => {
+    if (at === 0 || complete || watching) window.scrollTo(0, 0)
     description.current?.focus({ preventScroll: true })
-  }, [at, complete, free])
+  }, [at, complete, free, watching])
+  function openWatch() {
+    if (success) return
+    window.speechSynthesis?.cancel()
+    watch(true)
+  }
 
   function reset(index: number) {
     clearTimeout(timer.current)
     window.speechSynthesis?.cancel()
-    if (index === order.length && lesson.topic) onFinish(lesson.topic)
+    if (index === order.length && order.length === all.length && lesson.topic && !preview)
+      onFinish(lesson.topic)
     move(index)
     setMiss(0)
     explain('')
@@ -171,6 +180,7 @@ export function Practice({ lesson, share, home, remix, preview, onFinish }: Prop
     reveal(false)
   }
   function tryAgain(indices: number[], solo: boolean) {
+    review(false)
     setOrder(indices)
     mark([])
     independent(solo)
@@ -199,9 +209,21 @@ export function Practice({ lesson, share, home, remix, preview, onFinish }: Prop
     }
   }
 
+  if (watching)
+    return (
+      <Watch
+        lesson={lesson}
+        from={n ?? 0}
+        blocked={blocked}
+        practice={() => {
+          if (complete) tryAgain(all, false)
+          watch(false)
+        }}
+      />
+    )
   if (complete || !step)
     return (
-      <section class="narrow finish">
+      <section class="narrow finish" data-topic={lesson.topic}>
         <div class="panel">
           <div class="celebrate">
             {lesson.topic ? <Badge id={lesson.topic} /> : <Heart />}
@@ -235,29 +257,56 @@ export function Practice({ lesson, share, home, remix, preview, onFinish }: Prop
           )}
           <button
             class={'btn full ' + (!tricky.length ? 'primary' : 'outline')}
-            onClick={() => tryAgain(all, !free)}
+            onClick={() => tryAgain(all, order.length === all.length && !free)}
           >
-            {free ? <RotateCcw /> : <EyeOff />}
-            {free ? t('看提示再练一遍', 'Try with hints') : t('关掉提示，自己找', 'Try without circles')}
+            {free || order.length < all.length ? <RotateCcw /> : <EyeOff />}
+            {order.length < all.length
+              ? t('从头练全部步骤', 'Practice all steps')
+              : free
+                ? t('看提示再练一遍', 'Try with hints')
+                : t('关掉提示，自己找', 'Try without circles')}
           </button>
-          <button class="btn outline full" onClick={share}>
+          {lesson.steps.length > 1 && (
+            <button class="btn soft full choose-steps" onClick={() => review(true)}>
+              <ListChecks />
+              {t('挑几步复习', 'Choose steps to review')}
+            </button>
+          )}
+          <button class="btn outline full" onClick={() => share()}>
             <Share2 />
             {preview ? t('检查并分享', 'Review & share') : t('分享这份练习', 'Share practice')}
           </button>
-          <button class="text-btn" onClick={remix}>
-            <ImagePlus />
-            {preview ? t('返回修改', 'Back to editing') : t('用这份练习改一张', 'Adapt this card')}
-          </button>
+          <div class="finish-extras">
+            <button class="text-btn" onClick={openWatch}>
+              <CirclePlay />
+              {t('回看完整演示', 'Watch the full demo')}
+            </button>
+            <button class="text-btn" onClick={remix}>
+              <ImagePlus />
+              {preview ? t('返回修改', 'Back to editing') : t('用这份练习改一张', 'Adapt this card')}
+            </button>
+          </div>
           {!preview && (
-            <button class="text-btn" onClick={home}>
+            <button class="text-btn home-again" onClick={home}>
               {t('回首页换个练习', 'Choose another task')}
             </button>
           )}
         </div>
+        {reviewing && (
+          <Review
+            lesson={lesson}
+            tricky={tricky}
+            close={() => review(false)}
+            practice={indices => tryAgain(indices, true)}
+            card={value => {
+              review(false)
+              share(value)
+            }}
+          />
+        )}
       </section>
     )
 
-  const lens = magnifier(step)
   const hint =
     step.point.y < 0.34
       ? t('上方', 'top')
@@ -336,6 +385,10 @@ export function Practice({ lesson, share, home, remix, preview, onFinish }: Prop
           </button>
         </div>
         <div class="fine-actions">
+          <button class="icon-text see-demo" disabled={success} onClick={openWatch}>
+            <CirclePlay />
+            {t('看演示', 'Demo')}
+          </button>
           <button
             class="icon-text"
             onClick={() => {
@@ -387,10 +440,7 @@ export function Practice({ lesson, share, home, remix, preview, onFinish }: Prop
           <div class="prose zoomed">
             <p dir="auto">{step.text}</p>
             <div class="lens">
-              <div class="lens-inner">
-                <img src={step.src} alt="" style={lens.img} />
-                <span class="ring" style={lens.cursor} />
-              </div>
+              <CloseUp step={step} />
             </div>
             <button class="btn primary full" onClick={() => magnify(false)}>
               {t('看清了，回去点', 'Got it. Let me try')}

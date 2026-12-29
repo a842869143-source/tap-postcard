@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test('Axe review of home, reader, editor, guided practice, zoom and share controls', async ({
+test('Axe review of home, reader, editor, practice, demo, review, zoom and share controls', async ({
   page,
 }) => {
   await page.addInitScript({ path: 'node_modules/axe-core/axe.min.js' })
@@ -28,7 +28,7 @@ test('Axe review of home, reader, editor, guided practice, zoom and share contro
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.locator('.back').click()
-  await page.locator('.hero-actions .white').click()
+  await page.locator('.open-banner .btn').click()
   await audit('reader')
   await page.locator('.back').click()
   await page.locator('.section-line button').click()
@@ -38,5 +38,27 @@ test('Axe review of home, reader, editor, guided practice, zoom and share contro
   await page.locator('.editor-actions .primary').click()
   await expect(page.locator('.card-preview img')).toBeVisible()
   await audit('review')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#zh/photo/watch')
+  await page.reload()
+  await expect(page.locator('.walk')).toBeVisible()
+  await audit('desktop demo')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await audit('phone demo')
+  await page.locator('.page-head .blue').click()
+  await expect(page.locator('.poster-preview img')).toBeVisible()
+  await audit('demo QR')
+  await page.locator('.make-gif').click()
+  await expect(page.locator('.movie-preview img')).toBeVisible()
+  await audit('GIF preview')
+  await page.keyboard.press('Escape')
+  await page.locator('.try-now').click()
+  for (let n = 0; n < 4; n++)
+    await page.locator('.practice[data-step="' + n + '"] .screen').press('Enter')
+  await page.locator('.choose-steps').waitFor()
+  await audit('finish')
+  await page.locator('.choose-steps').click()
+  await page.locator('.pick-step').first().click()
+  await audit('step picker')
   expect(problems).toEqual([])
 })

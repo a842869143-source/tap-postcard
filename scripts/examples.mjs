@@ -1,7 +1,7 @@
 // Run after npm run build. Only fictional built-in data goes into examples/.
 import { chromium } from 'playwright'
 import { existsSync } from 'node:fs'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -29,19 +29,33 @@ try {
     const page = await context.newPage()
     await page.goto(file + '#' + lang)
     await page.waitForSelector('.hello')
-    await page.evaluate(() => document.fonts.ready)
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await Promise.all([...document.images].map(image => image.decode()))
+    })
     await page.screenshot({ path: 'media/home-' + lang + '.png', fullPage: true })
     for (const topic of ['photo', 'call', 'type', 'alarm']) {
       await page.locator('.' + topic + ' .tile-share').click()
       const path = 'examples/' + lang + '/' + topic + '.png'
-      await saveClick(page, 'dialog a[download]', path)
+      await saveClick(page, 'dialog a[download$=".png"]', path)
+      await page.locator('.demo-link').click()
+      await page.locator('.make-gif').click()
+      const motion = 'examples/' + lang + '/' + topic + '.gif'
+      await saveClick(page, 'dialog a[download$=".gif"]', motion)
+      const gif = await readFile(motion)
+      if (
+        gif.subarray(0, 6).toString() !== 'GIF89a' ||
+        gif.readUInt16LE(6) !== 640 ||
+        gif.readUInt16LE(8) !== 936
+      )
+        throw new Error('Unexpected GIF output for ' + motion)
       await page.keyboard.press('Escape')
       const recipient = await context.newPage()
       await recipient.goto(file + '#' + lang + '/open')
       await recipient.locator('input[type=file]').setInputFiles(path)
       await recipient.locator('.screen').waitFor()
       await recipient.close()
-      console.log('Saved and re-opened ' + path)
+      console.log('Saved ' + motion + ' and re-opened ' + path)
     }
     await page.locator('.collection-head button').click()
     await saveClick(page, '.handout a[download]', 'examples/' + lang + '/classroom.png')

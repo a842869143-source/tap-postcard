@@ -12,6 +12,10 @@ FILES = {
 }
 for lang in ("zh", "en"):
     FILES[f"{lang}/classroom.pdf"] = DIST / "kit" / f"classroom-{lang}.pdf"
+    FILES[f"{lang}/lesson-cards.pdf"] = ROOT / "media" / "post" / f"lesson-cards-{lang}.pdf"
+    FILES[f"{lang}/sunflower.png"] = ROOT / "media" / "post" / f"sunflower-{lang}.png"
+    for name in ("photo", "call", "type", "alarm"):
+        FILES[f"{lang}/{name}.gif"] = ROOT / "examples" / lang / f"{name}.gif"
     for name in ("photo", "call", "type", "alarm", "classroom"):
         FILES[f"{lang}/{name}.png"] = ROOT / "examples" / lang / f"{name}.png"
 

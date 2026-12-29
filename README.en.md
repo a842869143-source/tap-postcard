@@ -18,9 +18,24 @@
 </p>
 
 <p align="center">
-  <strong>Try a lesson, one tap at a time.</strong><br>
+  <strong><a href="https://a842869143-source.github.io/tap-postcard/#en/photo/watch">Watch first</a> or try a lesson above.</strong><br>
   Nothing on your phone changes.
 </p>
+
+## “Can I just try the last two steps?”
+
+<p align="center">
+  <a href="https://a842869143-source.github.io/tap-postcard/#en/photo/watch">
+    <picture>
+      <source media="(max-width: 600px)" srcset="media/post/review-en-small.webp">
+      <img width="100%" src="media/post/review-en.webp" alt="Watch the photo demo. See where to tap the sunflower, then choose just the photo and Send steps to review.">
+    </picture>
+  </a>
+</p>
+
+[Watch the demo](https://a842869143-source.github.io/tap-postcard/#en/photo/watch), then choose **Let me try**. You can also watch partway through practice and come back to the same step. Afterward, choose steps 3 and 4 to try again or save as a separate card.
+
+**Sharing with family?** The [photo GIF](examples/en/photo.gif) plays in an image viewer. To practice, send the [interactive link](https://a842869143-source.github.io/tap-postcard/#en/photo) or the [original PNG](examples/en/photo.png).
 
 ## “Mine looks different.”
 
@@ -35,7 +50,7 @@ Turn a familiar screenshot into a practice card. Your family can read it as a pi
   </a>
 </p>
 
-**Try one.** Save [Find the sunflower](https://raw.githubusercontent.com/a842869143-source/tap-postcard/main/media/post/sunflower-en.png), then [open the PNG in the reader](https://a842869143-source.github.io/tap-postcard/#en/open). Tap the sunflower in the top row to finish.
+**Try one.** Save [Find the sunflower](https://raw.githubusercontent.com/a842869143-source/tap-postcard/main/media/post/sunflower-en.png), then [open the PNG in the reader](https://a842869143-source.github.io/tap-postcard/#en/open). You can also paste or drop the original picture into the reader. Tap the sunflower in the top row to finish.
 
 ### Make a card for your family
 
@@ -43,7 +58,7 @@ Turn a familiar screenshot into a practice card. Your family can read it as a pi
 2. **Mark the spot.** Use **Cover details** to hide names, numbers and messages. Tap the button and write a short instruction.
 3. **Send the original.** Select **Review & share**. Check every screen, close-up and caption. Send the **original PNG** along with the text from **Copy instructions**.
 
-The QR code on a custom card opens the reader. The lesson travels with the picture, so keep the strip of squares along the bottom.
+The QR code on a custom card opens the reader. Keep the strip of squares along the bottom. To send a viewing copy, choose **Make a demo GIF** after checking the card.
 
 **Anyone with the picture can see anything left uncovered.** Skip payments, passwords, one-time codes, IDs and remote access.
 
@@ -65,11 +80,16 @@ The first visit needs internet access. If the classroom has patchy Wi-Fi, bring 
 [Open the lesson sheet](https://a842869143-source.github.io/tap-postcard/#en/sheet) · [Save all four codes](examples/en/classroom.png)
 
 <details>
-<summary><strong>Cards and close-ups</strong></summary>
+<summary><strong>All four demos, practice cards and GIFs</strong></summary>
 
-[Photos](examples/en/photo.png) · [Video calls](examples/en/call.png) · [Text size](examples/en/type.png) · [Alarms](examples/en/alarm.png)
+| Task | See the steps | Practice | Share to watch |
+| --- | --- | --- | --- |
+| Send a photo | [Play](https://a842869143-source.github.io/tap-postcard/#en/photo/watch) | [Card PNG](examples/en/photo.png) | [Animation GIF](examples/en/photo.gif) |
+| Video call | [Play](https://a842869143-source.github.io/tap-postcard/#en/call/watch) | [Card PNG](examples/en/call.png) | [Animation GIF](examples/en/call.gif) |
+| Text size | [Play](https://a842869143-source.github.io/tap-postcard/#en/type/watch) | [Card PNG](examples/en/type.png) | [Animation GIF](examples/en/type.gif) |
+| Alarm | [Play](https://a842869143-source.github.io/tap-postcard/#en/alarm/watch) | [Card PNG](examples/en/alarm.png) | [Animation GIF](examples/en/alarm.gif) |
 
-[Watch the four steps](media/post/practice-en.gif) · [See a still of the Send button](media/post/practice-en.webp)
+[Watch the full walkthrough](media/demo-en.gif) · [See all four steps](media/post/practice-en.gif) · [See a still of the Send button](media/post/practice-en.webp)
 
 </details>
 

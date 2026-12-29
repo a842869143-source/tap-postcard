@@ -1,5 +1,6 @@
 import type { Topic } from './model.ts'
-import family from '../art/family.webp'
+import garden from '../art/garden.webp'
+import pocket from '../art/garden-small.webp'
 import patchwork from '../art/patches.webp'
 
 // Both the gallery and the practice screen use the same four fabric appliqués.
@@ -13,47 +14,43 @@ export function Badge({ id }: { id: Topic }) {
 
 export function Family() {
   return (
-    <div class="family-scene" aria-hidden="true">
-      <svg viewBox="0 0 600 310" class="thread" fill="none">
+    <>
+      {['garden-sky', 'family-scene'].map((layer, i) => (
+        <picture class={layer} aria-hidden="true" key={layer}>
+          <source media="(max-width: 620px)" srcset={pocket} />
+          <img
+            class={i === 1 ? 'hello-art' : ''}
+            src={garden}
+            alt=""
+            fetchpriority="high"
+            draggable={false}
+          />
+        </picture>
+      ))}
+      <svg
+        aria-hidden="true"
+        class="airmail"
+        viewBox="0 0 278 141"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path
-          d="M-28 313Q-6 250 49 238C128 221 123 150 94 146C70 142 64 169 93 183Q109 191 126 191C128 178 142 132 118 128C101 124 95 144 114 159Q158 199 228 151M470 87Q520 117 579 81T725 58"
-          stroke="currentColor"
-          stroke-width="2.1"
-          stroke-linecap="round"
-          stroke-dasharray="6 9"
+          d="M6 126C62 116 129 66 102 50C76 34 42 118 149 87Q180 78 213 46"
+          stroke="#46759F"
+          opacity=".78"
+          strokeWidth="2.6"
+          strokeDasharray="4 8"
         />
+        <g strokeWidth="1.4" stroke="#ba701c">
+          <path d="m204 24 64-13-30 53-10-22-14 10 1-15Z" fill="#eba83b" />
+          <path d="m204 24 64-13-47 23Z" fill="#fff1bf" />
+          <path d="m221 34 47-23-41 31-13 10Z" fill="#d8882c" />
+          <path d="m227 42 41-31-30 53Z" fill="#ffcd50" />
+        </g>
+        <path d="m231 43 25-21m-43 4 30-7" stroke="white" strokeWidth="2.2" />
       </svg>
-      <img
-        src={family}
-        alt=""
-        width="860"
-        height="716"
-        class="hello-art"
-        fetchpriority="high"
-        draggable={false}
-      />
-      <svg class="little-thread" viewBox="0 0 138 90" fill="none">
-        <path
-          d="M34 88C74 78 97 27 78 26C62 25 64 45 90 53C103 45 114 29 103 24C85 16 88 78 150 55"
-          stroke="#c8daff"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-dasharray="4 5"
-        />
-        <path fill="#ffe083" d="M27 27Q28 38 38 39Q28 40 27 52Q26 40 16 39Q26 38 27 27" />
-        <path fill="#fff" d="M45 13Q46 19 51 20Q46 21 45 27Q44 21 39 20Q44 19 45 13" />
-      </svg>
-      <svg class="twinkles" viewBox="0 0 600 310">
-        <path
-          fill="#ffdb70"
-          d="M115 46Q116 66 135 68Q116 70 115 91Q113 70 95 68Q113 66 115 46M552 170Q554 182 565 183Q554 185 552 197Q550 185 539 183Q550 182 552 170"
-        />
-        <path
-          fill="#fffdf2"
-          d="M143 26Q144 38 154 39Q144 40 143 52Q142 40 132 39Q142 38 143 26M73 206Q74 219 85 220Q74 221 73 234Q72 221 61 220Q72 219 73 206M525 121Q526 138 541 139Q526 140 525 157Q523 140 509 139Q523 138 525 121"
-        />
-      </svg>
-    </div>
+    </>
   )
 }
 

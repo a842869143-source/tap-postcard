@@ -18,9 +18,24 @@
 </p>
 
 <p align="center">
-  <strong>跟着提示点，再自己试一遍。</strong><br>
+  <strong><a href="https://a842869143-source.github.io/tap-postcard/#zh/photo/watch">先看演示</a>，再自己试一遍。</strong><br>
   不发照片，不拨号，也不改设置。
 </p>
+
+## 「我只想再练最后两步」
+
+<p align="center">
+  <a href="https://a842869143-source.github.io/tap-postcard/#zh/photo/watch">
+    <picture>
+      <source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" srcset="media/post/review-zh-small.webp">
+      <img width="100%" src="media/post/review-zh.webp" alt="看发照片演示。先看清向日葵的位置，练完只勾选「选照片」和「发送」两步复习。">
+    </picture>
+  </a>
+</p>
+
+[先看演示](https://a842869143-source.github.io/tap-postcard/#zh/photo/watch)，看清位置再点「轮到我练」。练到一半也能暂停看演示，回来还是刚才那一步。练完选「挑几步复习」，勾选第 3、4 步，就能单练或另存成一张复习图。
+
+**发给家人看**　[发照片动图](examples/zh/photo.gif)直接在相册里播放。要跟着点，请发[练习链接](https://a842869143-source.github.io/tap-postcard/#zh/photo)或 [PNG 原图](examples/zh/photo.png)。
 
 ## 「我的屏幕不一样」
 
@@ -35,7 +50,7 @@
   </a>
 </p>
 
-**先试一张。** 保存[「找到向日葵」原图](https://raw.githubusercontent.com/a842869143-source/tap-postcard/main/media/post/sunflower-zh.png)，再到[读图页](https://a842869143-source.github.io/tap-postcard/#zh/open)选中它，点一下第一排的向日葵。
+**先试一张。** 保存[「找到向日葵」原图](https://raw.githubusercontent.com/a842869143-source/tap-postcard/main/media/post/sunflower-zh.png)，再到[读图页](https://a842869143-source.github.io/tap-postcard/#zh/open)选中它，点一下第一排的向日葵。电脑上也可以把原图粘贴或拖到读图页。
 
 ### 给家人做一张
 
@@ -43,7 +58,7 @@
 2. **标位置**　先用「遮隐私」盖住姓名、号码和消息，再点出按钮，写一句提示。
 3. **发原图**　点「检查并分享」，核对整图、放大图和文字。把 **PNG 原图** 和「复制打开方法」里的说明一起发出。
 
-自制图上的二维码只打开读图页。练习内容在图片里，请保留底部的小方格。
+自制图上的二维码只打开读图页。练习内容在图片里，请保留底部的小方格。只想让家人看时，也可以在检查后点「生成演示动图 GIF」。
 
 **收图的人能看见所有没遮住的内容。** 请避开付款、密码、验证码、证件和远程控制。
 
@@ -65,11 +80,16 @@
 [打开四项练习单](https://a842869143-source.github.io/tap-postcard/#zh/sheet) · [保存整页入口图](examples/zh/classroom.png)
 
 <details>
-<summary><strong>单项练习原图与放大演示</strong></summary>
+<summary><strong>四项练习的演示、原图和 GIF</strong></summary>
 
-[发照片](examples/zh/photo.png) · [打视频电话](examples/zh/call.png) · [放大字号](examples/zh/type.png) · [设闹钟](examples/zh/alarm.png)
+| 练习 | 先看演示 | 动手练 | 发给家人看 |
+| --- | --- | --- | --- |
+| 发照片 | [播放](https://a842869143-source.github.io/tap-postcard/#zh/photo/watch) | [练习图 PNG](examples/zh/photo.png) | [动图 GIF](examples/zh/photo.gif) |
+| 打视频电话 | [播放](https://a842869143-source.github.io/tap-postcard/#zh/call/watch) | [练习图 PNG](examples/zh/call.png) | [动图 GIF](examples/zh/call.gif) |
+| 放大字号 | [播放](https://a842869143-source.github.io/tap-postcard/#zh/type/watch) | [练习图 PNG](examples/zh/type.png) | [动图 GIF](examples/zh/type.gif) |
+| 设闹钟 | [播放](https://a842869143-source.github.io/tap-postcard/#zh/alarm/watch) | [练习图 PNG](examples/zh/alarm.png) | [动图 GIF](examples/zh/alarm.gif) |
 
-[看四步放大演示](media/post/practice-zh.gif) · [查看发送步骤的静态图](media/post/practice-zh.webp)
+[看完整使用过程](media/demo-zh.gif) · [看四步放大演示](media/post/practice-zh.gif) · [查看发送步骤的静态图](media/post/practice-zh.webp)
 
 </details>
 

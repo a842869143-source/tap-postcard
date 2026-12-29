@@ -7,6 +7,7 @@ These files support the [Chinese](../../README.md) and [English](../../README.en
 | `park-*.webp` | A four-tap photo lesson in a felt sunflower garden. Each animation uses nine frames from the actual practice flow, with a separate layout for narrow screens. Only the phone and its caption change. |
 | `cover-*.webp` | A still of the Send step for readers who prefer reduced motion. Place the narrow, reduced-motion source first in each picture. |
 | `photo-*`, `call-*`, `type-*`, `alarm-*` | Four linked tickets, one per task. Check that the step counts in the artwork and alternative text match the lessons. |
+| `review-*.webp` | The actual third photo demo step and the last two steps selected for review. Run `npm run showcase` after building for the separate wide and narrow panels in both languages. |
 | `make-*.webp` | The editor with a marked sunflower and the PNG it exported. These are illustrations of the workflow. Link them to the full PNG below. |
 | `sunflower-*.png` | One-step cards exported by the app using the fictional photo album. Open each PNG in the reader and tap the sunflower in the top row. The QR code opens the reader in the corresponding language. Preserve the entire card, including the strip of squares. |
 | `class-*.webp` | A preview of the cut-out cards in the printable PDF. |
