@@ -56,6 +56,7 @@ async function generate() {
     const hosted = web
       ? [
           '<link rel="manifest" href="./manifest.webmanifest">',
+          '<link rel="apple-touch-icon" href="./app-192.png">',
           '<meta property="og:type" content="website">',
           '<meta property="og:site_name" content="放心点 · TapPostcard">',
           `<meta property="og:url" content="${site}">`,
@@ -71,7 +72,7 @@ async function generate() {
       : ''
     return (
       '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8">\n' +
-      "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' blob: data:; font-src data:; manifest-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-" +
+      "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' blob: data:; font-src data:; manifest-src 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; script-src 'sha256-" +
       hash(js) +
       '\'">\n' +
       '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fcfbf7">' +
@@ -94,12 +95,22 @@ async function generate() {
   }
   const home = render(true)
   const manifest = await read('art/manifest.webmanifest')
-  const version = hash(home + manifest + svg + (await read('scripts/worker.js'))).slice(0, 16)
+  const icons = JSON.parse(manifest)
+    .icons.filter(icon => icon.type === 'image/png')
+    .map(icon => icon.src)
+  const iconVersion = (
+    await Promise.all(icons.map(async name => hash(await readFile('art/' + name))))
+  ).join('')
+  const version = hash(home + manifest + iconVersion + svg + (await read('scripts/worker.js'))).slice(
+    0,
+    16,
+  )
   await Promise.all([
     writeFile('docs/.nojekyll', ''),
     writeFile('docs/index.html', home),
     copyFile('art/share.jpg', 'docs/share.jpg'),
     writeFile('docs/icon.svg', svg),
+    ...icons.map(name => copyFile('art/' + name, 'docs/' + name)),
     writeFile('docs/manifest.webmanifest', manifest),
     writeFile('docs/sw.js', (await read('scripts/worker.js')).replace('__VERSION__', version)),
     writeFile('dist/TapPostcard.html', render(false)),

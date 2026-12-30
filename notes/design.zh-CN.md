@@ -8,7 +8,7 @@
 
 | 公开依据 | 已经能做的事 | 放心点采用的做法 |
 | --- | --- | --- |
-| [上海市民政局关于手机仿真教学的报道](https://mzj.sh.gov.cn/lnb-xw/20221121/3c04c1628e2444f79f8cde0fefce1f69.html)、[Teach Your Parents Smartphone](https://github.com/Pankajtanwarbanna/teach-your-parents-smartphone) | 预制场景、分步提示和重复模拟都有先例 | 先用四个低风险场景体验最后一步，家人可以换成自己手机上的画面 |
+| [上海市民政局关于手机仿真教学的报道](https://mzj.sh.gov.cn/lnb-xw/20221121/3c04c1628e2444f79f8cde0fefce1f69.html)、[Teach Your Parents Smartphone](https://github.com/Pankajtanwarbanna/teach-your-parents-smartphone) | 预制场景、分步提示和重复模拟都有先例 | 分在家和出门两组，在八个模拟场景里体验最后一步，家人可以换成自己手机上的画面 |
 | [银龄指尖](https://github.com/KratosLee-6/yinling-zhijian)、[爸妈说明书的项目介绍](https://forum.trae.cn/t/topic/70181) | 大字图解、语音、截图标注、点对进入下一步，已有不少探索 | 放大细节和原画面分开，关掉提示后，正确位置不再印在练习画面上 |
 | [Show Me Once](https://devpost.com/software/show-me-once)、[GuideYou](https://guideyou.io/landing/) | 演示录屏生成分步指导、截图亮点、家庭协作和反馈 | 用一张可以检查的图片传递内容，无需把截图交给项目服务器。收图人可以把修订过的图再发给家人 |
 | [Presentation Builder](https://github.com/fatbaby-eng/presentation-builder)、[draw.io 的 PNG 内嵌数据说明](https://www.drawio.com/blog/xml-in-png) | 截图热点、可带走的离线文档、能重新编辑的图片都已有成熟用途 | 练习数据印在可见点阵中，重新编码为 JPEG 后仍有机会读回。图中没有第二份未遮挡截图 |
@@ -16,6 +16,24 @@
 | [松山区社区教学活动记录](https://www.ssq.gov.cn/xwgg/zhxx/202611/t20261109_2844302.html)、[Generations on Line](https://www.generationsonline.org/) | 社区课和家庭辅导中，字号、视频通话、照片等任务和学习者亲手练习都有实际场景 | 一张 A4 纸放四个入口，志愿者少做准备。首访仍需联网，现场也可带离线包 |
 
 没有把任何单项功能当作首创。这里最值得验证的是一条完整路径，制作者在自己的浏览器完成遮挡，收图人即使不打开网页也有图解，导入同一张图就能练，随后还可以去掉提示、只重练卡住的地方。
+
+## v1.3 里，怎样让两个人看到同一步
+
+选功能时，先看它能否少一次来回解释。比如家人卡在「12 路坐哪个方向」，只给演示首页，接电话的人还得猜卡在哪一屏。现在可以把第 3 步的公开链接复制出去，打开就停在「开往公园」。这条路只收录已知的模拟场景，私人练习只生成不带原文的求助句。
+
+| 参考项目与原始资料 | 借鉴的具体做法 | 在放心点里的取舍 |
+| --- | --- | --- |
+| [Excalidraw](https://github.com/excalidraw/excalidraw) | 本地优先，可恢复编辑，图片便于传递 | 截图仅在当前页面处理。撤销历史最多 32 次编辑，另限制引用过的图像数量。离开制作页就清空这段历史。 |
+| [ShareX 的区域工具](https://github.com/ShareX/sharex.github.io/blob/master/docs/region-capture.md) | 区域标记、编号和图像处理 | 用一个位置、一句提示教一步。相同尺寸的截图能复用遮挡，确认前列出受影响步骤，重复的像素框只画一次。 |
+| [PowerToys ZoomIt](https://learn.microsoft.com/en-us/windows/powertoys/zoomit) 和 [OpenSeadragon 的坐标示例](https://openseadragon.github.io/examples/viewport-coordinates/) | 放大细节，在视图和原图之间转换坐标 | 大图可以直接点。点按先换算成原图位置，再用同一套规则判断。放大本身不计为做错。 |
+| [reveal.js 的页码链接](https://revealjs.com/config/)和[纸张导出](https://revealjs.com/pdf-export/) | 链接定位到具体一页，打印时按页组织 | 演示链接可停在具体一步。内置指南每项一页，二维码和超链接都进入对应语言的完整练习。私人纸张不带公开链接。 |
+| [Moodle 的练习反馈](https://docs.moodle.org/en/Question_behaviours) | 学习者可以在下一次尝试前看到反馈 | 对点到语音通话、反方向车站等常见情况给一句具体说明。做完推荐同组下一项，不自动开始。 |
+
+**出门练的范围。** 从查天气到查公交，再到拍照和收藏，四件事可以讲成一次公园出行。位置、站名、天气和照片都来自示例画面。网页不调用定位或摄像头。真实手机上的应用、预报和车次可能不同。两组各记一个中途位置，刷新后重来，教室里换人时不会继承上一人的进度。
+
+**第一次打开。** 把选择限制在四张票上，另一组用明确的文字切换。手机上保留两列，横屏时把近景和操作按钮放在同一侧。为桌面启动提供两种大小的常规图标和独立的可裁切图标，快捷入口不依赖个人数据。参考 [Web App Manifest](https://web.dev/learn/pwa/web-app-manifest/)、[自适应图标](https://web.dev/articles/maskable-icon)和[快捷入口](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/shortcuts)。
+
+这些是设计选择。浏览器测试能证明点按、链接和纸张的对应关系，真实家庭能否少问一次、是否更愿意独立尝试，还需要和使用者一起观察。
 
 ## v1.2 里，从看懂到愿意自己点
 

@@ -1,5 +1,14 @@
 # Releases
 
+## 1.3.0
+
+- [Going out](https://a842869143-source.github.io/tap-postcard/#en/outing) adds four fictional lessons about weather, bus times, the camera and saving favorites. Eight bilingual tasks now cover 28 taps per language. No camera or location permission is requested.
+- Practice directly in the close-up and get more specific hints after a missed tap. Each set remembers one unfinished task in this tab. The finish screen explains what happened in the picture and offers another task without starting it.
+- Built-in help messages point at a [paused step](https://a842869143-source.github.io/tap-postcard/#en/bus/watch/3). Private messages omit the screenshot, caption, title and link.
+- Duplicate steps, undo or redo changes, and apply a cover to matching screenshots in one confirmed action. The editor warns when a cover hides the marked spot. Check every screen and caption before sharing.
+- Print one guide, a set of four or use the eight-page handbook. The public PDF cards and handouts support both taps and scans. The offline kit includes two sets of classroom sheets, guides, editable PNGs and GIFs in both languages.
+- PNG encoding can run in a short-lived worker. Browsers without that support keep the original export path. The picture format is still v1. The web manifest adds launcher artwork and three shortcuts for supporting devices.
+
 ## 1.2.0
 
 - [Watch a demo](https://a842869143-source.github.io/tap-postcard/#en/photo/watch) with a moving hand, focus ring, close-up and controls for speed, pause and step selection. Return to your original practice step. Reduced motion starts paused. Watching alone never marks a task complete.

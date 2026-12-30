@@ -6,7 +6,9 @@ The source of truth is [format.ts](../src/format.ts) for the wire representation
 
 ## Review cards and animated copies
 
-A subset of steps uses the same picture format as any other custom card. Its title and selected captions stay visible. Step rows keep their original order and are renumbered consecutively. The QR opens the reader. Built-in demo URLs end in `/watch` and carry no picture data.
+A subset of steps uses the same picture format as any other custom card. Its title and selected captions stay visible. Step rows keep their original order and are renumbered consecutively. The QR opens the reader. Built-in demo URLs use `/watch` for a full demonstration or `/watch/N` for a paused, one-based step. These public routes carry no picture data. An imported PNG, including a picture exported from a built-in task, is always treated as personal content. Its text cannot promote it to a public lesson.
+
+The v1.3 interface knows the shapes and labels of some built-in controls. These are rendering hints only. A v1 packet still carries one normalized point per step. The reader draws a standard target on an imported card without inferring other regions. Printable guides and GIFs do not change the picture format.
 
 A GIF is a viewing copy assembled from the rendered screens and captions. It has no practice strip. To import a lesson, keep the full original PNG.
 

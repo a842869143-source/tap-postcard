@@ -1,57 +1,35 @@
 // All screens are deliberately fictional. They contain no real account, system
 // controls or platform UI assets. CSS-size coordinates below are doubled on export.
-import { BLUE, INK, FONT, box, frame, label, surface, rounded } from './images.ts'
+import { BLUE, INK, FONT, box, frame, label, surface } from './images.ts'
 import type { Brush } from './images.ts'
 import type { Lang, Lesson, Topic } from './model.ts'
 
-const W = 360,
-  H = 622
+import { H, W, disc, gallery, green, line, top } from './phone-art.ts'
+import { cueFor } from './cues.ts'
+import { addOuting } from './outing.ts'
+
 const gray = '#52617c',
-  tint = '#edf2fb',
-  green = '#117654'
+  tint = '#edf2fb'
 
 export const titles: Record<Topic, [string, string]> = {
   photo: ['发一张照片', 'Send a photo'],
   call: ['打视频电话', 'Make a video call'],
   type: ['放大手机字体', 'Make text bigger'],
   alarm: ['设个闹钟', 'Set an alarm'],
+  weather: ['查明天天气', 'Check the forecast'],
+  bus: ['查公交到站', 'Find the next bus'],
+  camera: ['拍一张照片', 'Take a photo'],
+  favorite: ['收藏照片', 'Save a favorite'],
 }
-export const totals: Record<Topic, number> = { photo: 4, call: 3, type: 4, alarm: 3 }
-
-function disc(c: Brush, x: number, y: number, r: number, color: string) {
-  c.fillStyle = color
-  c.beginPath()
-  c.arc(x, y, r, 0, Math.PI * 2)
-  c.fill()
-}
-
-function line(c: Brush, points: number[], color: string, width = 2) {
-  c.strokeStyle = color
-  c.lineWidth = width
-  c.lineCap = 'round'
-  c.lineJoin = 'round'
-  c.beginPath()
-  for (let i = 0; i < points.length; i += 2) c.lineTo(points[i]!, points[i + 1]!)
-  c.stroke()
-}
-
-function status(c: Brush) {
-  box(c, 0, 0, W, 90, 0, 'white')
-  label(c, '09:41', 19, 19, 14)
-  for (let i = 0; i < 4; i++) box(c, 279 + i * 5, 22 - i * 2.8, 3.5, 3 + i * 2.8, 1, INK)
-  box(c, 308, 13, 27, 13, 3, INK)
-  box(c, 310, 15, 23, 9, 1, 'white')
-  box(c, 312, 17, 18, 5, 1, INK)
-  box(c, 336, 17, 2, 5, 1, INK)
-  line(c, [28, 52, 18, 62, 28, 72], INK, 2.6)
-}
-
-function top(c: Brush, title: string, action?: string) {
-  status(c)
-  label(c, title, 180, 62, 20, INK, 700, 'center')
-  if (action) label(c, action, 334, 62, 18, BLUE, 700, 'right')
-  else for (const x of [307, 315, 323]) disc(c, x, 62, 2.4, INK)
-  box(c, 0, 89, W, 1, 0, '#dbe2ec')
+export const totals: Record<Topic, number> = {
+  photo: 4,
+  call: 3,
+  type: 4,
+  alarm: 3,
+  weather: 3,
+  bus: 4,
+  camera: 3,
+  favorite: 4,
 }
 
 function avatar(c: Brush, x: number, y: number, me = false) {
@@ -68,68 +46,6 @@ function avatar(c: Brush, x: number, y: number, me = false) {
   c.quadraticCurveTo(cx - 4, y + 16, cx - 13, y + 19)
   c.fill()
   line(c, [cx - 3, y + 24, cx, y + 25, cx + 3, y + 24], INK, 1)
-}
-
-function flower(c: Brush, x: number, y: number, r: number, color: string) {
-  c.save()
-  c.translate(x, y)
-  for (let i = 0; i < 12; i++) {
-    c.rotate(Math.PI / 6)
-    c.fillStyle = color
-    c.beginPath()
-    c.ellipse(0, -r * 0.62, r * 0.25, r * 0.47, 0, 0, Math.PI * 2)
-    c.fill()
-  }
-  disc(c, 0, 0, r * 0.47, '#87471c')
-  disc(c, -r * 0.12, -r * 0.12, r * 0.16, '#b3692a')
-  c.restore()
-}
-
-// Small original album printed into the photo lesson and the exported card.
-function gallery(c: Brush, x: number, y: number, size: number, i: number) {
-  c.save()
-  c.translate(x, y)
-  c.scale(size / 100, size / 100)
-  c.beginPath()
-  rounded(c, 0, 0, 100, 100, 6)
-  c.clip()
-  box(c, 0, 0, 100, 100, 0, ['#c0deff', '#86cbf7', '#ffc69d', '#f5dca1', '#bce3dc', '#ddd6f9'][i]!)
-  if (i === 1) {
-    line(c, [50, 100, 52, 40], green, 6)
-    c.fillStyle = green
-    for (const [a, b, d] of [
-      [34, 78, 0.5],
-      [67, 87, -0.5],
-    ] as const) {
-      c.beginPath()
-      c.ellipse(a, b, 18, 8, d, 0, Math.PI * 2)
-      c.fill()
-    }
-    flower(c, 52, 41, 33, '#ffce17')
-  } else if (i === 3) {
-    disc(c, 50, 56, 40, '#fff')
-    disc(c, 50, 56, 33, '#e2edf8')
-    for (const [a, b] of [
-      [32, 54],
-      [50, 40],
-      [52, 69],
-      [70, 48],
-    ] as const) {
-      disc(c, a, b, 13, '#e55227')
-      line(c, [a, b - 10, a + 4, b - 17], green, 3)
-    }
-  } else {
-    disc(c, i % 2 ? 33 : 74, 30, 16, i === 2 ? '#ff7033' : '#fffce4')
-    disc(c, 21, 122, 76, ['#799fdd', '', '#bb707b', '', '#4e9983', '#9186c4'][i]!)
-    disc(c, 94, 118, 67, ['#31755c', '', '#593f73', '', '#456853', '#7967bd'][i]!)
-    if (i === 0 || i === 4) {
-      box(c, 0, 80, 100, 20, 0, '#3383bb')
-      line(c, [14, 88, 33, 88], 'white')
-      line(c, [54, 94, 69, 94], '#a3d9ff')
-    }
-    if (i === 5) for (const a of [20, 40, 65, 85]) flower(c, a, 65 + (a % 15), 10, '#ffdaef')
-  }
-  c.restore()
 }
 
 function chat(c: Brush, zh: boolean, menu: boolean, calling = false) {
@@ -353,7 +269,12 @@ export function demo(topic: Topic, lang: Lang): Lesson {
     c.scale(2, 2)
     paint(c)
     box(c, 126, H - 11, 108, 4, 2, '#778195')
-    lesson.steps.push({ ...frame(c), point: { x: x / W, y: y / H }, text: zh ? text : english })
+    lesson.steps.push({
+      ...frame(c),
+      cue: cueFor(topic, lesson.steps.length, lang),
+      point: { x: x / W, y: y / H },
+      text: zh ? text : english,
+    })
     c.canvas.width = 0
   }
   if (topic === 'call' || topic === 'photo') {
@@ -373,10 +294,10 @@ export function demo(topic: Topic, lang: Lang): Lesson {
     add('点「字体大小」', 'Tap Text size.', 46, 228, c => settings(c, zh, 1))
     add('点右边的「大」', 'Choose L for large.', 291, 421, c => settings(c, zh, 2))
     add('点右上角的「完成」', 'Tap Done at the top right.', 315, 62, c => settings(c, zh, 3))
-  } else {
+  } else if (topic === 'alarm') {
     add('点右上角的「＋」', 'Tap the + at the top right.', 316, 60, c => alarm(c, zh, 0))
     add('选择早上「07:00」', 'Choose 07:00.', 180, 341, c => alarm(c, zh, 1))
     add('点右上角的「保存」', 'Tap Save at the top right.', 315, 62, c => alarm(c, zh, 2))
-  }
+  } else addOuting(topic, zh, add)
   return lesson
 }

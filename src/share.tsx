@@ -2,6 +2,7 @@ import {
   ChevronLeft,
   Film,
   Pointer,
+  Printer,
   Play,
   Square,
   Check,
@@ -13,9 +14,11 @@ import {
   LoaderCircle,
 } from 'lucide-preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { Guide } from './guide.tsx'
 import { Dialog, useWords } from './ui.tsx'
 import { makeClip, demoPoster } from './clip.ts'
-import { makeCard, qrMatrix } from './postcard.ts'
+import { Code } from './qrcode.tsx'
+import { makeCard } from './postcard.ts'
 import { publicLink } from './model.ts'
 import type { Lesson } from './model.ts'
 
@@ -25,28 +28,6 @@ function shareable(file: File) {
   } catch {
     return false
   }
-}
-
-function Code({ url }: { url: string }) {
-  const matrix = qrMatrix(url)
-  let path = ''
-  matrix.forEach((row, y) =>
-    row.forEach((dot, x) => {
-      if (dot) path += 'M' + x + ' ' + y + 'h1v1h-1Z'
-    }),
-  )
-  return (
-    <svg
-      viewBox={'0 0 ' + matrix.length + ' ' + matrix.length}
-      width="168"
-      height="168"
-      class="qr"
-      aria-hidden="true"
-    >
-      <rect width="100%" height="100%" fill="white" />
-      <path fill="#18274b" shape-rendering="crispEdges" d={path} />
-    </svg>
-  )
 }
 
 function Movie({ lesson, back }: { lesson: Lesson; back: () => void }) {
@@ -196,6 +177,8 @@ export function Share({
   const [image, setImage] = useState<{ file: File; url: string } | null>(null)
   const [manual, showManual] = useState('')
   const [movie, openMovie] = useState(false)
+  const [guide, openGuide] = useState(false)
+  const guideButton = useRef<HTMLButtonElement>(null)
   const gifButton = useRef<HTMLButtonElement>(null)
   const manualBox = useRef<HTMLTextAreaElement>(null)
   const [a, again] = useState(0)
@@ -281,6 +264,20 @@ export function Share({
         )
     }
   }
+  // The guide consumes the same flattened pictures as PNG and GIF. Private
+  // previews must pass the same explicit check before opening a print view.
+  const canExport = ok && (!custom || !!image)
+  if (guide && canExport)
+    return (
+      <Guide
+        lesson={lesson}
+        close={close}
+        back={() => {
+          openGuide(false)
+          requestAnimationFrame(() => guideButton.current?.focus())
+        }}
+      />
+    )
   const supportsShare = typeof navigator.share === 'function'
   const canSend = image && shareable(image.file)
   return (
@@ -466,7 +463,7 @@ export function Share({
               <button
                 ref={gifButton}
                 class="btn soft full make-gif"
-                disabled={!ok || (custom && !image)}
+                disabled={!canExport}
                 onClick={() => openMovie(true)}
               >
                 <Film />
@@ -481,6 +478,16 @@ export function Share({
                 )}
               </p>
             )}
+            <button
+              ref={guideButton}
+              class="btn outline full open-guide"
+              data-testid="guide-open"
+              disabled={!canExport}
+              onClick={() => openGuide(true)}
+            >
+              <Printer />
+              {t('打印步骤图 / 存 PDF', 'Print steps / Save PDF')}
+            </button>
             {!custom && edit && (
               <button class="text-btn" onClick={edit}>
                 {t('改成自己的练习图', 'Adapt this card')}

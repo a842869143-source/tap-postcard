@@ -514,3 +514,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* A long instruction in large type must not push the tap target below the
+   fold. Keep the phone in sight while scrolling the adjacent controls. */
+@media (max-height: 520px) and (min-width: 530px) {
+  .practice,
+  .app.large .practice {
+    --display-height: clamp(176px, calc(100svh - 103px - env(safe-area-inset-bottom)), 410px);
+    align-items: start;
+    margin-top: 0.36em;
+  }
+  .practice .practice-phone {
+    position: sticky;
+    top: 5px;
+    margin-block: 0;
+    min-height: 0;
+    padding: 12px;
+  }
+  .practice-copy {
+    min-width: 0;
+  }
+  .practice-copy .practice-label {
+    margin-top: 0;
+  }
+}

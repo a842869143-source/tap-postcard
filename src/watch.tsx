@@ -1,3 +1,4 @@
+import { cueStyle } from './cues.ts'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import {
   ArrowRight,
@@ -19,17 +20,18 @@ import { useWords } from './ui.tsx'
 interface WatchProps {
   lesson: Lesson
   from: number
+  paused: boolean
   blocked: boolean
   practice: () => void
 }
 
 // Watching and tapping have separate state. A demo never calls a practice
 // handler or marks a step complete, even when the viewer reaches the end.
-export function Watch({ lesson, from, blocked, practice }: WatchProps) {
+export function Watch({ lesson, from, paused, blocked, practice }: WatchProps) {
   const t = useWords()
   const [at, move] = useState(from)
   const [running, play] = useState(
-    () => !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () => !paused && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
   const [slow, setSlow] = useState(false)
   const [ended, end] = useState(false)
@@ -203,10 +205,15 @@ export function Watch({ lesson, from, blocked, practice }: WatchProps) {
           <ArrowRight />
         </button>
         <p class="walk-note">
-          {t(
-            '只演示图片上的操作，不会替你点手机。',
-            'This demo only plays on pictures. Your phone stays as it is.',
-          )}
+          {paused && at === from && !active && !ended
+            ? t(
+                '已停在家人提到的这一步。可以播放，也可以前后翻看。',
+                'Paused at the shared step. Press Play or move through the steps.',
+              )
+            : t(
+                '只演示图片上的操作，不会替你点手机。',
+                'This demo only plays on pictures. Your phone stays as it is.',
+              )}
         </p>
       </div>
       <div class="walk-visual" style={{ '--ratio': String(step.w / step.h) }}>
@@ -215,7 +222,11 @@ export function Watch({ lesson, from, blocked, practice }: WatchProps) {
           <div class="spotlight" aria-hidden="true">
             <span
               class="focus-hole"
-              style={{ left: step.point.x * 100 + '%', top: step.point.y * 100 + '%' }}
+              style={{
+                ...cueStyle(step),
+                left: step.point.x * 100 + '%',
+                top: step.point.y * 100 + '%',
+              }}
             />
           </div>
           <span

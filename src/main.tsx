@@ -1,5 +1,5 @@
 import { render } from 'preact'
-import { useEffect, useState } from 'preact/hooks'
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks'
 import { Share2, Trash2, ShieldCheck, ExternalLink, Type } from 'lucide-preact'
 import { Back, Help, Language, Logo, Tools } from './ui.tsx'
 import { Home, Reader } from './home.tsx'
@@ -8,26 +8,62 @@ import { Editor } from './editor.tsx'
 import { Practice } from './practice.tsx'
 import { Share } from './share.tsx'
 import { Sheet } from './sheet.tsx'
-import { isTopic, remix } from './model.ts'
-import type { Lang, Lesson, Topic, Draft } from './model.ts'
+import { Guide } from './guide.tsx'
+import { groups, groupOf, isTopic, nextTopic, remix } from './model.ts'
+import type { Lang, Lesson, Topic, Draft, Group, Bookmark } from './model.ts'
 
 type Page = 'home' | 'sheet' | 'open' | 'create' | 'practice' | 'preview'
-type Route = { page: Page; lang: Lang; lesson?: Lesson; watching?: boolean }
+type Route = {
+  page: Page
+  lang: Lang
+  lesson?: Lesson
+  watching?: boolean
+  watchAt?: number
+  group?: Group
+  resume?: Bookmark
+}
 const fresh = (lang: Lang): Draft => ({ title: '', steps: [], lang })
 
 function current(): Route {
-  const [prefix = '', id = '', mode = ''] = location.hash.slice(1).split('/')
+  const [prefix = '', id = '', mode = '', chapter = '', ...extra] = location.hash.slice(1).split('/')
   const lang = prefix === 'en' ? 'en' : 'zh'
-  if (isTopic(id)) return { lang, page: 'practice', lesson: demo(id, lang), watching: mode === 'watch' }
-  return { lang, page: id === 'create' || id === 'open' || id === 'sheet' ? id : 'home' }
+  if (isTopic(id)) {
+    const lesson = demo(id, lang)
+    const watching = mode === 'watch'
+    // A family help link points at a single paused demo chapter. It must never
+    // skip a practice step or write progress. Ignore malformed chapter numbers.
+    const watchAt =
+      watching && !extra.length && /^[1-5]$/.test(chapter) && Number(chapter) <= lesson.steps.length
+        ? Number(chapter) - 1
+        : undefined
+    return { lang, page: 'practice', lesson, watching, watchAt }
+  }
+  const group =
+    id === 'outing' || (['sheet', 'open', 'create'].includes(id) && mode === 'outing')
+      ? 'outing'
+      : 'daily'
+  return { lang, group, page: id === 'create' || id === 'open' || id === 'sheet' ? id : 'home' }
 }
 
 function App() {
   const [route, set] = useState<Route>(current)
   const { lang, page, lesson } = route
+  const group = lesson?.topic ? groupOf(lesson.topic) : (route.group ?? 'daily')
+  const marks = useRef<Partial<Record<Group, Bookmark>>>({})
+  const savePosition = useCallback((mark: Bookmark) => {
+    const key = groupOf(mark.topic)
+    if (mark.at > 0) marks.current[key] = mark
+    else if (marks.current[key]?.topic === mark.topic) delete marks.current[key]
+  }, [])
   const [draft, update] = useState<Draft>(() => fresh(lang))
   // This visit only. No profile, storage or tracking across visits.
   const [completed, record] = useState<Topic[]>([])
+  const [book, showBook] = useState<Lesson[] | null>(null)
+  const finish = useCallback((topic: Topic) => {
+    record(current => (current.includes(topic) ? current : [...current, topic]))
+    const key = groupOf(topic)
+    if (marks.current[key]?.topic === topic) delete marks.current[key]
+  }, [])
   const [share, send] = useState<Lesson | null>(null)
   const [big, zoom] = useState(false),
     [help, explain] = useState(false)
@@ -38,15 +74,17 @@ function App() {
   const working = page === 'create'
   const hasDraft = !!(draft.steps.length || draft.title)
   function navigate(next: Route, replace = false) {
-    const section =
-      next.lesson?.topic ||
-      (next.page === 'home'
-        ? ''
-        : next.page === 'preview'
-          ? 'create'
-          : next.page === 'practice'
-            ? 'open'
-            : next.page)
+    const collection = next.group ?? group
+    const suffix = collection === 'outing' ? '/outing' : ''
+    const publicPages = {
+      home: collection === 'outing' ? 'outing' : '',
+      sheet: 'sheet' + suffix,
+      preview: 'create' + suffix,
+      practice: 'open' + suffix,
+      create: 'create' + suffix,
+      open: 'open' + suffix,
+    }
+    const section = next.lesson?.topic || publicPages[next.page]
     const hash =
       '#' +
       next.lang +
@@ -59,7 +97,8 @@ function App() {
       /* Some local file viewers do not implement History. */
     }
     send(null)
-    set(next)
+    showBook(null)
+    set({ ...next, group: collection })
   }
   function home() {
     navigate({ page: 'home', lang })
@@ -68,8 +107,11 @@ function App() {
     if (!hasDraft) update(fresh(lang))
     navigate({ page: 'create', lang })
   }
-  function practice(id: Topic, watching = false) {
-    navigate({ page: 'practice', lesson: demo(id, lang), lang, watching })
+  function choose(collection: Group) {
+    if (group !== collection) navigate({ ...route, group: collection }, true)
+  }
+  function practice(id: Topic, watching = false, resume?: Bookmark) {
+    navigate({ page: 'practice', lesson: demo(id, lang), lang, watching, resume })
   }
   function adapt(l: Lesson) {
     if (
@@ -103,8 +145,14 @@ function App() {
   useEffect(() => {
     function sync() {
       send(null)
+      showBook(null)
       explain(false)
-      set(current())
+      const next = current()
+      if (next.lesson?.topic) {
+        const mark = marks.current[groupOf(next.lesson.topic)]
+        if (mark?.topic === next.lesson.topic) next.resume = mark
+      }
+      set(next)
     }
     window.addEventListener('popstate', sync)
     return () => window.removeEventListener('popstate', sync)
@@ -117,9 +165,17 @@ function App() {
     window.scrollTo(0, 0)
   }, [lang, page, lesson?.topic])
 
+  function closeShare() {
+    send(null)
+    if (working) {
+      requestAnimationFrame(() =>
+        document.querySelector<HTMLButtonElement>('.editor-actions .primary')?.focus(),
+      )
+    }
+  }
   const edit = share
     ? () => {
-        send(null)
+        closeShare()
         if (working) return
         if (preview) create()
         else adapt(share)
@@ -184,6 +240,9 @@ function App() {
           {page === 'home' && (
             <Home
               start={practice}
+              group={group}
+              choose={choose}
+              bookmark={marks.current[group]}
               completed={completed}
               sheet={() => navigate({ page: 'sheet', lang })}
               read={() => navigate({ page: 'open', lang })}
@@ -193,7 +252,16 @@ function App() {
               hasDraft={hasDraft}
             />
           )}
-          {page === 'sheet' && <Sheet lang={lang} home={home} start={practice} />}
+          {page === 'sheet' && (
+            <Sheet
+              book={() => showBook(groups[group].map(id => demo(id, lang)))}
+              group={group}
+              choose={choose}
+              lang={lang}
+              home={home}
+              start={practice}
+            />
+          )}
           {page === 'open' && (
             <Reader
               key={lang}
@@ -219,12 +287,21 @@ function App() {
               share={(value = lesson) => send(value)}
               watching={!!route.watching}
               blocked={!!share || help}
-              watch={watching => navigate({ ...route, watching }, true)}
+              watchAt={route.watchAt}
+              watch={watching => navigate({ ...route, watching, watchAt: undefined }, true)}
               home={preview ? create : home}
               remix={() => (preview ? create() : adapt(lesson))}
               preview={preview}
-              onFinish={topic =>
-                record(current => (current.includes(topic) ? current : [...current, topic]))
+              resume={route.resume}
+              onPosition={savePosition}
+              onFinish={finish}
+              next={lesson.topic ? nextTopic(lesson.topic, completed) : undefined}
+              start={id =>
+                practice(
+                  id,
+                  false,
+                  marks.current[group]?.topic === id ? marks.current[group] : undefined,
+                )
               }
             />
           )}
@@ -248,9 +325,8 @@ function App() {
           </footer>
         )}
         {help && <Help close={() => explain(false)} />}
-        {share && (
-          <Share preferDemo={!!route.watching} lesson={share} close={() => send(null)} edit={edit} />
-        )}
+        {book && <Guide lesson={book} close={() => showBook(null)} back={() => showBook(null)} />}
+        {share && <Share preferDemo={!!route.watching} lesson={share} close={closeShare} edit={edit} />}
       </div>
     </Language.Provider>
   )

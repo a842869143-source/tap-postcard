@@ -12,6 +12,40 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "./app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./app-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "description": "在图片上练习手机操作，也能用自己的截图给家人做练习图。",
+  "shortcuts": [
+    {
+      "name": "打开练习图",
+      "url": "./#zh/open"
+    },
+    {
+      "name": "出门练",
+      "url": "./#zh/outing"
+    },
+    {
+      "name": "制作练习图",
+      "url": "./#zh/create"
     }
   ]
 }

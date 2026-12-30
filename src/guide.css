@@ -1,0 +1,426 @@
+/* A single scrolling preview keeps both navigation and printing within reach. */
+.guide-active .dialog-body {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+.guide-preview {
+  overflow: auto;
+  outline-offset: -4px;
+  background: #eff3fa;
+  padding: 1.2em;
+}
+.guide-controls {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.6em;
+  padding: 0.85em 1.35em;
+  border-top: 1px solid var(--line);
+}
+.guide-controls p {
+  grid-area: 1 / 2;
+  text-align: center;
+  text-wrap: balance;
+}
+.guide-controls .icon-text {
+  padding: 0;
+}
+.guide-controls .btn {
+  transition: transform 0.15s;
+}
+.guide-paper {
+  --thumb-height: 155px;
+  --number: 2.65em;
+  --box: 46px;
+  --accent: var(--blue);
+  --rule: #bdc9da;
+  margin: auto;
+  max-width: 790px;
+  background: white;
+  border-radius: 7px;
+  box-shadow: 0 3px 12px #20376519;
+  padding: 1.55em;
+}
+.guide-brand,
+.guide-reminder {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font: 650 1em/1.4 var(--strong);
+  color: var(--accent);
+}
+.guide-brand span {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.guide-heading h3 {
+  font-size: 1.95em;
+  margin: 0.25em 0 0.12em;
+}
+.guide-heading p {
+  font-size: 1.04em;
+  color: var(--muted);
+}
+.guide-list {
+  margin: 1.05em 0;
+  padding: 0;
+  list-style: none;
+  border-block: 2px solid var(--accent);
+}
+.guide-list li {
+  display: grid;
+  grid-template-columns: var(--number) minmax(0, 1fr) 50% var(--box);
+  align-items: center;
+  gap: 1.75%;
+  padding: 1.15em 0;
+}
+.guide-list li + li {
+  border-top: 1px dashed var(--rule);
+}
+.guide-number {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font: 750 1.5em/1 var(--heading);
+  color: var(--accent);
+  background: var(--ice);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.guide-list strong {
+  text-wrap: balance;
+  line-break: strict;
+  font: 700 1.4em/1.38 var(--strong);
+  overflow-wrap: anywhere;
+}
+.guide-screens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 65%;
+  gap: 4.5%;
+  align-items: center;
+}
+.guide-whole,
+.guide-detail {
+  position: relative;
+  border: 1px solid #8697b1;
+}
+.guide-whole {
+  justify-self: center;
+  width: min(100%, calc(var(--thumb-height) * var(--ratio)));
+}
+.guide-whole img {
+  width: 100%;
+  height: auto;
+}
+.guide-detail {
+  aspect-ratio: 10 / 7;
+  overflow: hidden;
+  border-radius: 0.5em;
+}
+.guide-detail img {
+  position: absolute;
+  max-width: none;
+}
+.guide-spot {
+  position: absolute;
+  width: clamp(17px, 29%, 28px);
+  transform: translate(-50%, -50%);
+  color: #bd3810;
+}
+.guide-detail .guide-spot:not(.control-spot) {
+  width: 39%;
+  /* Leave the baseline clear when a button label crosses the target. */
+  stroke-dasharray: 86 49;
+  stroke-dashoffset: -24.5;
+  stroke-linecap: round;
+}
+.guide-check {
+  width: var(--box);
+  height: var(--box);
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.guide-check input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.guide-check span {
+  display: grid;
+  place-items: center;
+  width: 68%;
+  height: 68%;
+  border: 2px solid var(--muted);
+  border-radius: 0.3em;
+}
+.guide-check svg.lucide {
+  width: 92%;
+  height: 92%;
+  stroke-width: 3;
+}
+.guide-check input:not(:checked) + span svg {
+  visibility: hidden;
+}
+.guide-check input:checked + span {
+  color: var(--green);
+  border-color: currentColor;
+  background: #e1f8eb;
+}
+.guide-check input:focus-visible + span {
+  outline: 3px solid #ae4904;
+  outline-offset: 3px;
+}
+.guide-short {
+  --thumb-height: 250px;
+}
+.guide-short li {
+  grid-template-columns: var(--number) minmax(0, 1fr) var(--box);
+  row-gap: 1em;
+}
+.guide-short .guide-screens {
+  grid-area: 2 / 1 / auto / -1;
+}
+.guide-short .guide-whole .guide-spot {
+  width: clamp(17px, 27%, 46px);
+}
+.guide-notes {
+  display: none;
+}
+.guide-reminder {
+  color: var(--green);
+}
+@media screen and (max-width: 760px) {
+  .guide-paper {
+    --thumb-height: 200px;
+    --number: 2.2em;
+    --box: 44px;
+    padding: 1em 0.85em;
+  }
+  .guide-preview {
+    padding: 0.62em;
+  }
+  .guide-brand {
+    font-size: 0.91em;
+  }
+  .guide-brand img {
+    width: 1.6em;
+    height: auto;
+  }
+  .guide-heading h3 {
+    font-size: 1.5em;
+  }
+  .guide-list li {
+    grid-template-columns: var(--number) minmax(0, 1fr) var(--box);
+    gap: 0.8em 0.48em;
+    padding: 0.9em 0;
+  }
+  .guide-list strong {
+    font-size: 1.18em;
+  }
+  .guide-number {
+    font-size: 1.25em;
+  }
+  .guide-screens {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .guide-controls {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 0.38em 0.62em;
+    padding: 0.64em 0.8em;
+  }
+  .guide-controls .btn {
+    padding: 0.55em 0.75em;
+    font-size: 1em;
+  }
+  .guide-controls p {
+    grid-area: 2 / 1 / auto / -1;
+    font-size: 0.88em;
+    line-height: 1.4;
+  }
+}
+@media screen and (max-height: 440px) {
+  .guide-active .dialog-body {
+    max-height: none;
+  }
+  .guide-active .dialog-head {
+    order: -2;
+  }
+  .guide-controls {
+    order: -1;
+  }
+}
+
+/* sheet.css sets A4 with 9 mm margins and normally hides the app in print.
+   Restore just the open guide, including when launched from the editor. */
+@media print {
+  html body.guide-active,
+  .guide-active .app,
+  .guide-active dialog,
+  .guide-active .dialog-body,
+  .guide-preview {
+    display: block;
+    position: static;
+    overflow: visible;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: white;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .guide-active .app > :not(dialog),
+  .guide-active dialog::backdrop,
+  .guide-active .dialog-head,
+  .guide-controls {
+    display: none;
+  }
+  .guide-paper {
+    --number: 11mm;
+    --box: 10mm;
+    --thumb-height: 52mm;
+    --accent: #111;
+    --muted: #333;
+    --green: #222;
+    --rule: #777;
+    --ice: transparent;
+    display: flex;
+    flex-direction: column;
+    width: 191mm;
+    height: 276mm;
+    max-width: none;
+    padding: 0;
+    color: #111;
+    font-size: 12pt;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .guide-brand img {
+    width: 7mm;
+    height: 7mm;
+  }
+  .guide-heading h3 {
+    font-size: 22pt;
+    line-height: 1.2;
+  }
+  .guide-heading p {
+    font-size: 12pt;
+    line-height: 1.35;
+  }
+  .guide-list {
+    flex: 1;
+    display: grid;
+    grid-auto-rows: 1fr;
+    margin: 3mm 0;
+  }
+  .guide-list li {
+    padding: 1mm 0;
+    break-inside: avoid;
+  }
+  .guide-list strong {
+    font-size: 17pt;
+    line-height: 1.32;
+  }
+  .guide-list strong.guide-long {
+    font-size: 15pt;
+  }
+  .guide-paper[data-steps='5'] {
+    --thumb-height: 40mm;
+  }
+  .guide-paper[data-steps='5'] .guide-screens {
+    grid-template-columns: minmax(0, 1fr) 60%;
+  }
+  .guide-short {
+    --thumb-height: 72mm;
+  }
+  .guide-short li {
+    row-gap: 1mm;
+    grid-template-rows: auto 1fr;
+    padding: 3mm 0;
+  }
+  .guide-short .guide-screens {
+    grid-template-columns: minmax(0, 1fr) 58%;
+  }
+  .guide-paper[data-steps='1'] {
+    --thumb-height: 143mm;
+  }
+  .guide-short strong {
+    font-size: 20pt;
+  }
+  .guide-notes {
+    display: block;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 6mm;
+    margin-bottom: 3mm;
+    font-weight: 650;
+  }
+  .guide-paper[data-steps='1'] .guide-notes {
+    padding-bottom: 15mm;
+  }
+  .guide-spot {
+    color: black;
+  }
+  .guide-check span {
+    width: 8mm;
+    height: 8mm;
+    border-color: black;
+  }
+}
+
+.guide-link {
+  display: inline-grid;
+  flex: none;
+  width: 112px;
+  font: 650 0.82em/1.28 var(--strong);
+  color: var(--blue);
+  text-align: center;
+}
+.guide-link .qr {
+  width: 100%;
+  height: auto;
+}
+.guide-heading.with-code {
+  display: flow-root;
+}
+.guide-link {
+  float: right;
+  margin-left: 1.3em;
+}
+@media screen {
+  .guide-paper + .guide-paper {
+    margin-top: 1.25em;
+  }
+  .guide-link:hover span {
+    text-decoration: underline;
+  }
+}
+@media screen and (max-width: 640px) {
+  .guide-link {
+    display: none;
+  }
+}
+@media print {
+  .guide-paper + .guide-paper {
+    break-before: page;
+  }
+  .guide-link {
+    width: 28mm;
+    color: black;
+    font-size: 9pt;
+    margin-left: 5mm;
+  }
+  .guide-link .qr {
+    width: 28mm;
+  }
+}

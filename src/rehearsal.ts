@@ -1,5 +1,5 @@
 import { clamp, MAX_TITLE } from './model.ts'
-import type { Lesson, Step } from './model.ts'
+import type { Lesson, Step, Point, Size } from './model.ts'
 
 // A review may have gaps. Keep the original order, but never the public URL
 // of a full lesson. Its QR needs to open the reader, like any other custom PNG.
@@ -23,11 +23,19 @@ export function stepDuration(text: string, slow = false): number {
 // Shared crop for the zoom dialog, step picker, demo and GIF. Edge targets
 // keep their actual positions when the crop hits a screen boundary.
 export function detailCrop(step: Step, width = 280, height = 164) {
-  const scale = Math.max(width / (step.w * 0.55), height / (step.h * 0.63))
+  // Icons need their caption beneath them, and text buttons may be wider
+  // than a centered 55% crop. Fit both while keeping the target point fixed.
+  const cue = step.cue
+  const minHeight = cue?.labelBelow ? step.h * 0.228 : 0
+  const fraction = Math.min(
+    1,
+    Math.max(0.55, (cue?.w ?? 0) * 1.15, (minHeight * width) / height / step.w),
+  )
+  const scale = Math.max(width / (step.w * fraction), height / (step.h * 0.63))
   const w = width / scale
   const h = height / scale
   const x = clamp(step.point.x * step.w - w / 2, 0, step.w - w)
-  const y = clamp(step.point.y * step.h - h / 2, 0, step.h - h)
+  const y = clamp(step.point.y * step.h - h * (cue?.labelBelow ? 0.39 : 0.5), 0, step.h - h)
   return {
     x,
     y,
@@ -35,5 +43,16 @@ export function detailCrop(step: Step, width = 280, height = 164) {
     h,
     atX: (step.point.x * step.w - x) / w,
     atY: (step.point.y * step.h - y) / h,
+  }
+}
+
+// Map a click in the visible crop back into normalized original coordinates.
+// The minimum tap size is in CSS pixels, so scale the hit test to the full
+// image as displayed inside the lens, not the smaller picture underneath.
+export function fromDetail(step: Step, point: Point, size: Size) {
+  const crop = detailCrop(step)
+  return {
+    p: { x: (crop.x + point.x * crop.w) / step.w, y: (crop.y + point.y * crop.h) / step.h },
+    display: { w: (size.w * step.w) / crop.w, h: (size.h * step.h) / crop.h },
   }
 }

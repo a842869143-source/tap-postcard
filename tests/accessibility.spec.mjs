@@ -1,9 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test('Axe review of home, reader, editor, practice, demo, review, zoom and share controls', async ({
-  page,
-}) => {
-  await page.addInitScript({ path: 'node_modules/axe-core/axe.min.js' })
+function auditPage(page) {
   const problems = []
   async function audit(view) {
     const issues = await test.step(view, () =>
@@ -17,6 +14,14 @@ test('Axe review of home, reader, editor, practice, demo, review, zoom and share
     )
     if (issues.length) problems.push({ view, issues })
   }
+  return { audit, problems }
+}
+
+test('Axe review of home, reader, editor, practice, demo, review, zoom and share controls', async ({
+  page,
+}) => {
+  await page.addInitScript({ path: 'node_modules/axe-core/axe.min.js' })
+  const { audit, problems } = auditPage(page)
   await page.goto('/#zh')
   await audit('home')
   await page.locator('.hero-actions .primary').click()
@@ -60,5 +65,30 @@ test('Axe review of home, reader, editor, practice, demo, review, zoom and share
   await page.locator('.choose-steps').click()
   await page.locator('.pick-step').first().click()
   await audit('step picker')
+  expect(problems).toEqual([])
+})
+test('Axe review of Going out, paper guides and the step help dialog at large text', async ({
+  page,
+}) => {
+  await page.addInitScript({ path: 'node_modules/axe-core/axe.min.js' })
+  const { audit, problems } = auditPage(page)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/#en/outing')
+  await page.locator('.tools [aria-pressed]').click()
+  await audit('large Going out')
+  await page.locator('.open-sheet').click()
+  await page.locator('.paper-image').waitFor()
+  await audit('QR handout')
+  await page.locator('.open-book').click()
+  await page.waitForSelector('[data-testid="guide-print"]:enabled')
+  await audit('phone handbook')
+  await page.setViewportSize({ width: 1360, height: 940 })
+  await audit('desktop handbook')
+  await page.getByTestId('guide-back').click()
+  await page.locator('.paper-target').nth(1).click()
+  await page.getByRole('button', { name: 'Ask for help' }).click()
+  await audit('family question')
   expect(problems).toEqual([])
 })

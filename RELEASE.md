@@ -1,37 +1,33 @@
-# 放心点 · TapPostcard 1.2.0
+[打开出门练](https://a842869143-source.github.io/tap-postcard/#zh/outing) · [看查公交演示](https://a842869143-source.github.io/tap-postcard/#zh/bus/watch) · [下载中文手册](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/handbook-zh.pdf) · [Try it in English](https://a842869143-source.github.io/tap-postcard/#en/outing)
 
-[看发照片演示](https://a842869143-source.github.io/tap-postcard/#zh/photo/watch) · [自己练一遍](https://a842869143-source.github.io/tap-postcard/#zh/photo) · [做给家人](https://a842869143-source.github.io/tap-postcard/#zh/create) · [English demo](https://a842869143-source.github.io/tap-postcard/#en/photo/watch)
+[![纸上看，手机练。每项一页，点此下载八页中文图解。](https://raw.githubusercontent.com/a842869143-source/tap-postcard/v1.3.0/media/post/handbook-zh.webp)](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/handbook-zh.pdf)
 
-[![先看清向日葵在哪里，练完只挑选照片和发送两步复习](https://raw.githubusercontent.com/a842869143-source/tap-postcard/v1.2.0/media/post/review-zh.webp)](https://a842869143-source.github.io/tap-postcard/#zh/photo/watch)
+## 出门前，陪家人练一遍
 
-## 先看一遍，再自己练
+明天去公园，先看看会不会下雨，再查 12 路往哪边坐。到了公园，拍一张向日葵，收进相册里的「我的收藏」。这一趟都在图片上练，不打开手机相机，也不读取位置。
 
-如果家人只在最后一步犹豫，可以先让他们看看「发送」在哪里，自己按一遍，再单练这一步。所有点按都发生在图片里。
+- **两组八项练习**　新增查天气、查公交、拍照和收藏照片。每组都能接着练，刷新或关闭页面后清空进度。
+- **看不清就放大点**　放大图里也能直接操作。点错公交方向，会提示再看看哪一边。内置练习点「问家人」，复制的链接能停在[你卡住的这一步](https://a842869143-source.github.io/tap-postcard/#zh/bus/watch/3)。
+- **给家人做一张**　可以复制步骤、撤销、重做，或把遮挡加到同尺寸截图。截图里的内容可能移动，发出前请逐张检查。
+- **纸上也能练**　内置练习每项一页，有全图、放大按钮和打勾框。自制图核对后也能打印或存 PDF。私人求助文字不带链接、标题或提示。
 
-- **分步演示**　看手指、提示圈和局部放大。能暂停、慢放、选步骤。练到一半去看演示，回来仍是原来的进度。启用「减少动态效果」时，点播放才开始。
-- **挑几步复习**　练完后可选任意步骤，只练所选内容，或做一张更短的复习图。旧版练习图仍然能打开。
-- **两种分享方式**　内置练习可分别分享演示和练习链接。GIF 能直接看，PNG 原图能重新打开练。自制内容不写进链接。请逐张检查隐私遮挡和文字。
-- **新版首页和读图页**　首页沿用向日葵花园，读图页支持粘贴或拖入完整的练习图。
+## 下载
 
-## 选一个文件下载
+| 用途 | 中文 | English |
+| --- | --- | --- |
+| 独立网页 · Offline app | [浏览器打开](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/TapPostcard.html) | [Open the HTML, choose EN](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/TapPostcard.html) |
+| 双语离线包 · Full kit | [解压后看 START-HERE.txt](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/TapPostcard-kit.zip) | [Extract the ZIP](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/TapPostcard-kit.zip) |
+| 八页图解 · Handbook | [中文 PDF](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/handbook-zh.pdf) | [English PDF](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/handbook-en.pdf) |
+| 在家练 · At home | [一页四码](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/classroom-zh.pdf) | [A4 sheet](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/classroom-en.pdf) |
+| 出门练 · Going out | [一页四码](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/outing-zh.pdf) | [A4 sheet](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/outing-en.pdf) |
+| 使用演示 · Walkthrough | [中文 MP4](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/TapPostcard-demo-zh.mp4) | [English MP4](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/TapPostcard-demo-en.mp4) |
 
-| 想做的事 | 文件 |
-| --- | --- |
-| 断网也能练 | [TapPostcard.html](https://github.com/a842869143-source/tap-postcard/releases/download/v1.2.0/TapPostcard.html)，保存后用浏览器打开 |
-| 把练习带去上课 | [TapPostcard-kit.zip](https://github.com/a842869143-source/tap-postcard/releases/download/v1.2.0/TapPostcard-kit.zip)，含中英文练习原图、动图、可剪开的 A4 卡片和离线程序 |
-| 打印整页入口 | [中文 PDF](https://github.com/a842869143-source/tap-postcard/releases/download/v1.2.0/classroom-zh.pdf) · [English PDF](https://github.com/a842869143-source/tap-postcard/releases/download/v1.2.0/classroom-en.pdf) |
-| 看一遍使用过程 | [中文 MP4](https://github.com/a842869143-source/tap-postcard/releases/download/v1.2.0/TapPostcard-demo-zh.mp4) · [English MP4](https://github.com/a842869143-source/tap-postcard/releases/download/v1.2.0/TapPostcard-demo-en.mp4) |
-
-压缩、裁剪或加贴纸可能让练习图无法读回。尽量发送 PNG 原图，保留底部的小方格。二维码首次打开需要联网。部分手机的文件预览器无法运行 HTML，可改用浏览器访问[在线版](https://a842869143-source.github.io/tap-postcard/#zh)。
+离线包含中英文练习原图、演示动图、手册、扫码单和可剪小卡。扫码或点开 PDF 里的链接，首次访问需要网络。断网时可直接从 HTML 里选练习。旧的 v1 练习原图仍可用，请保留底部的小方格。天气和公交都用示例数据，实际出门前请另行核实。
 
 ## English
 
-[Watch a demo](https://a842869143-source.github.io/tap-postcard/#en/photo/watch) · [Try the lesson](https://a842869143-source.github.io/tap-postcard/#en/photo) · [Make a card](https://a842869143-source.github.io/tap-postcard/#en/create)
+Try [Going out](https://a842869143-source.github.io/tap-postcard/#en/outing) to practice reading a forecast, choosing a bus direction, taking a photo and saving a favorite. These are simulated screens. Tap inside a close-up, resume an unfinished task in the same tab or copy a help message that [pauses on one step](https://a842869143-source.github.io/tap-postcard/#en/bus/watch/3). Personal cards leave identifying details and the link out of the message.
 
-Watch the pointer, pause on a close-up, then practice from the same step. Afterward, choose just the steps you want to repeat and save them as a shorter card. Watching never marks a lesson complete.
+The editor now supports undo, redo, step duplication and reusable covers on matching images. Check each screenshot and caption before printing or sharing. For a paper copy, print one guide, four guides or use the eight-page PDF. Open the full kit offline in a browser. Public links need a connection on first use.
 
-Use a GIF for viewing and the original PNG for hands-on practice. You can now paste a card into the reader. Check every screen and caption before sharing. Custom pictures stay out of links.
-
-Open the standalone HTML in a browser or extract the kit for both languages, eight animated guides, practice pictures, printable classroom sheets and cut-out cards. A first visit to a web link requires internet access.
-
-[Release history](https://github.com/a842869143-source/tap-postcard/blob/v1.2.0/CHANGELOG.md) · [Tests and limits](https://github.com/a842869143-source/tap-postcard/blob/v1.2.0/notes/testing.md) · [Privacy](https://github.com/a842869143-source/tap-postcard/blob/v1.2.0/SECURITY.md)
+[SHA-256 checksums](https://github.com/a842869143-source/tap-postcard/releases/download/v1.3.0/SHA256SUMS.txt) · [Testing and limits](https://github.com/a842869143-source/tap-postcard/blob/v1.3.0/notes/testing.md) · [Privacy](https://github.com/a842869143-source/tap-postcard/blob/v1.3.0/SECURITY.md)

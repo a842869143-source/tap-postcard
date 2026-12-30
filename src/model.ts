@@ -1,6 +1,36 @@
 export type Lang = 'zh' | 'en'
-export const topics = ['photo', 'call', 'type', 'alarm'] as const
+// Groups fit the four tickets on a single A4 handout. Their order matches
+// the quadrants of each group's fabric illustration.
+export const groups = {
+  daily: ['photo', 'call', 'type', 'alarm'],
+  outing: ['weather', 'bus', 'camera', 'favorite'],
+} as const
+export type Group = keyof typeof groups
+export const topics = [...groups.daily, ...groups.outing] as const
 export type Topic = (typeof topics)[number]
+export type Outing = (typeof groups.outing)[number]
+
+export function groupOf(topic: Topic): Group {
+  return (groups.outing as readonly Topic[]).includes(topic) ? 'outing' : 'daily'
+}
+
+export function slotOf(topic: Topic) {
+  return (groups[groupOf(topic)] as readonly Topic[]).indexOf(topic)
+}
+// Continue within this set, wrapping once so a deep link can be the starting point.
+export function nextTopic(current: Topic, completed: readonly Topic[]): Topic | undefined {
+  const pack = groups[groupOf(current)]
+  const at = slotOf(current)
+  return [...pack.slice(at + 1), ...pack.slice(0, at)].find(id => !completed.includes(id))
+}
+
+// Only a built-in lesson can leave a bookmark. Never store the lesson itself.
+export interface Bookmark {
+  topic: Topic
+  at: number
+  free: boolean
+  tricky: number[]
+}
 export interface Point {
   x: number
   y: number
@@ -17,7 +47,10 @@ export interface Instruction {
   text: string
   point: Point
 }
-export type Step = Frame & Instruction
+// Optional artwork geometry for fictional controls only. It is not part of
+// the postcard format, and is discarded when a user remixes a lesson.
+export type Cue = Size & { labelBelow?: boolean }
+export type Step = Frame & Instruction & { cue?: Cue }
 export interface Lesson {
   lang: Lang
   title: string

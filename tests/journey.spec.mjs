@@ -148,7 +148,14 @@ test('offline app shell serves a fresh navigation without caching user data', as
       ),
     ),
   )
-  expect(urls.flat().sort()).toEqual(['/icon.svg', '/index.html', '/manifest.webmanifest'])
+  expect(urls.flat().sort()).toEqual([
+    '/app-192.png',
+    '/app-512.png',
+    '/app-maskable.png',
+    '/icon.svg',
+    '/index.html',
+    '/manifest.webmanifest',
+  ])
 })
 
 test('corrupt/non-card image remains local, with actionable fallback', async ({ page }) => {
@@ -248,4 +255,37 @@ test('edit, redact, review, download, re-open, retry, remix, no upload', async (
   await recipient.getByRole('button', { name: '用这份练习改一张' }).click()
   await expect(recipient.locator('.edit-form textarea')).toHaveValue('请点下方绿色按钮')
   await expect(recipient.getByRole('button', { name: '撤销遮挡' })).toBeDisabled()
+})
+
+test('launcher PNGs and every shortcut are available from the offline shell', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/#zh')
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
+  await context.setOffline(true)
+  const spec = await page.evaluate(async () => {
+    // CacheStorage avoids connecting to a server. The page CSP deliberately
+    // does not allow arbitrary fetch even for an installed copy.
+    const manifest = await (await caches.match(new URL('./manifest.webmanifest', location.href))).json()
+    const pngs = []
+    for (const icon of manifest.icons.filter(i => i.type === 'image/png')) {
+      const image = new Image()
+      image.src = icon.src
+      await image.decode()
+      pngs.push([image.naturalWidth, image.naturalHeight, icon.purpose])
+    }
+    return { pngs, targets: manifest.shortcuts.map(s => s.url) }
+  })
+  expect(spec.pngs).toEqual([
+    [192, 192, 'any'],
+    [512, 512, 'any'],
+    [512, 512, 'maskable'],
+  ])
+  expect(spec.targets).toEqual(['./#zh/open', './#zh/outing', './#zh/create'])
+  for (const [i, selector] of ['.reader', '.hello.outing', '.creator'].entries()) {
+    await page.goto('/' + spec.targets[i].slice(2))
+    await page.reload()
+    await expect(page.locator(selector)).toBeVisible()
+  }
 })

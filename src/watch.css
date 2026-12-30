@@ -1160,3 +1160,100 @@
     min-height: 0;
   }
 }
+
+/* The felt ticket colors also frame the matching phone and handout. */
+:is(.practice, .walk, .finish)[data-topic='weather'] {
+  --mat: #dff0fd;
+  --wash: var(--mat);
+  --accent: #18538c;
+}
+:is(.practice, .walk, .finish)[data-topic='bus'] {
+  --mat: #dcf3e5;
+  --wash: var(--mat);
+  --accent: #10634f;
+}
+:is(.practice, .walk, .finish)[data-topic='camera'] {
+  --mat: #e9e6fc;
+  --wash: var(--mat);
+  --accent: #4f389b;
+}
+:is(.practice, .walk, .finish)[data-topic='favorite'] {
+  --mat: #ffe4e9;
+  --wash: var(--mat);
+  --accent: #8b2c4f;
+}
+
+/* Keep the share action visible beside the picture on a short landscape
+   screen, with the same QR target above it for both modes. */
+@media (max-height: 520px) and (min-width: 530px) {
+  dialog:has(.public-card) {
+    width: min(96vw, 865px);
+    max-height: 96dvh;
+  }
+  dialog:has(.public-card) .dialog-head {
+    font-size: 0.89em;
+    padding: 0.15em 1em;
+  }
+  .review-grid.public-card {
+    padding: 0.5em 0.86em 1em;
+    gap: 0.85em;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+  .public-card .poster-preview,
+  .public-card .card-preview {
+    --preview-height: min(69svh, 315px);
+    min-height: 0;
+  }
+  .public-card .share-options {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.94em;
+  }
+  .public-card .share-options h3 {
+    margin: 0;
+    line-height: 1.28;
+  }
+  .public-card .share-switch {
+    margin: 0.34em 0 0.24em;
+    padding: 3px;
+  }
+  .public-card .share-switch button {
+    font-size: 0.98em;
+    min-height: 44px;
+    padding: 0.27em 0.2em;
+  }
+  .public-card .share-switch button svg.lucide {
+    display: none;
+  }
+  .public-card .qr-line {
+    margin: 0;
+    gap: 0.5em;
+  }
+  .public-card .qr-line p {
+    line-height: 1.3;
+    font-size: 0.97em;
+  }
+  .public-card .qr {
+    width: min(35%, 94px);
+  }
+  .public-card .share-options > .btn {
+    margin: 0.4em 0;
+    min-height: 44px;
+    padding: 0.44em 0.7em;
+    font-size: 1em;
+  }
+}
+@media (max-height: 350px) and (min-width: 530px) {
+  .review-grid.public-card {
+    padding-top: 0.26em;
+  }
+  .public-card .qr {
+    width: 84px;
+  }
+  .public-card .share-options h3 {
+    font-size: 1.05em;
+  }
+  .public-card .share-switch {
+    margin: 0.25em 0 0.18em;
+  }
+}

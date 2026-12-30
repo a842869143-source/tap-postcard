@@ -3,6 +3,7 @@
 import { GIFEncoder, quantize, applyPalette } from 'gifenc'
 import { BLUE, INK, box, label, image, rounded, surface } from './images.ts'
 import { lines, paperTints } from './postcard.ts'
+import { outline } from './cues.ts'
 import { detailCrop, stepDuration } from './rehearsal.ts'
 import { topics } from './model.ts'
 import type { Brush } from './images.ts'
@@ -11,19 +12,6 @@ import icon from '../art/icon.svg'
 
 const W = 640,
   H = 936
-const ORANGE = '#d84a14'
-
-function target(c: Brush, x: number, y: number, r: number) {
-  c.beginPath()
-  c.arc(x, y, r, 0, 2 * Math.PI)
-  c.strokeStyle = 'white'
-  c.lineWidth = 13
-  c.stroke()
-  c.strokeStyle = ORANGE
-  c.lineWidth = 7
-  c.stroke()
-}
-
 function paintStep(
   c: Brush,
   lesson: Lesson,
@@ -63,7 +51,7 @@ function paintStep(
     ty = y + h * step.point.y
   box(c, x - 7, y - 7, w + 14, h + 14, 13, INK)
   c.drawImage(screen, x, y, w, h)
-  target(c, tx, ty, 32)
+  outline(c, step, tx, ty, scale, 32, 7)
   if (zoom) {
     const width = 380,
       height = 192
@@ -91,7 +79,7 @@ function paintStep(
     c.clip()
     c.drawImage(screen, crop.x, crop.y, crop.w, crop.h, left, top, width, height)
     c.restore()
-    target(c, cx, cy, 38)
+    outline(c, step, cx, cy, width / crop.w, 38, 7)
   }
   label(c, zh ? '放心点  ·  操作演示' : 'TapPostcard  ·  Demo', 32, 893, 24, INK, 700)
   label(c, zh ? '只看图，不会操作手机' : 'Pictures only', W - 32, 893, 21, '#485b78', 500, 'right')

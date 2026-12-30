@@ -12,14 +12,17 @@ import {
   X,
 } from 'lucide-preact'
 import { demo, titles, totals } from './lessons.ts'
-import { topics } from './model.ts'
-import type { Lesson, Topic, Lang } from './model.ts'
+import { groups } from './model.ts'
+import { Collection } from './collection.tsx'
+import type { CollectionProps } from './collection.tsx'
+import type { Lesson, Topic, Lang, Bookmark } from './model.ts'
 import { makeCard, openCard } from './postcard.ts'
 import { Back, useWords } from './ui.tsx'
 import { Badge, Family, Stationery } from './artwork.tsx'
 
-type Actions = {
-  start: (id: Topic, watching?: boolean) => void
+type Actions = CollectionProps & {
+  bookmark?: Bookmark
+  start: (id: Topic, watching?: boolean, resume?: Bookmark) => void
   create: () => void
   read: () => void
   sheet: () => void
@@ -29,25 +32,68 @@ type Actions = {
   completed: readonly Topic[]
 }
 
-export function Home({ start, read, create, sheet, share, lang, hasDraft, completed }: Actions) {
+const shortTitles: Record<Topic, [string, string]> = {
+  photo: ['发照片', 'Photos'],
+  call: ['视频通话', 'Video call'],
+  type: ['放大字体', 'Text size'],
+  alarm: ['设闹钟', 'Alarm'],
+  weather: ['查天气', 'Weather'],
+  bus: ['查公交', 'Bus times'],
+  camera: ['拍照片', 'Camera'],
+  favorite: ['收藏照片', 'Favorites'],
+}
+
+export function Home({
+  start,
+  read,
+  create,
+  sheet,
+  share,
+  lang,
+  hasDraft,
+  completed,
+  group,
+  choose,
+  bookmark,
+}: Actions) {
   const t = useWords()
+  const outing = group === 'outing'
+  const first = bookmark?.topic ?? groups[group][0]
+  const caption = shortTitles[first][lang === 'zh' ? 0 : 1]
+  const done = groups[group].filter(id => completed.includes(id)).length
   return (
     <>
-      <section class="hello">
-        <Family />
+      <section class={'hello ' + group}>
+        <Family outing={outing} />
         <div class="hello-copy">
-          <h1>{t('点错也没关系', 'It’s safe to try.')}</h1>
+          <h1>{outing ? t('一起去公园', 'A day out.') : t('点错也没关系', 'It’s safe to try.')}</h1>
           <p>
-            {t('先在图片上练一遍。', 'Practice on pictures.')}
-            <span>{t('不发照片，不拨号，也不改设置。', 'No real calls, texts or changes.')}</span>
+            {bookmark
+              ? t('接着练「' + caption + '」。', 'Continue with ' + caption + '.')
+              : outing
+                ? t('查天气，坐公交，拍张照。', 'Check the forecast or bus times.')
+                : t('先在图片上练一遍。', 'Practice on pictures.')}
+            <span>
+              {outing
+                ? t('只在图片上练，不用定位或相机。', 'No GPS or camera needed.')
+                : t('不发照片，不拨号，也不改设置。', 'No real calls, texts or changes.')}
+            </span>
           </p>
         </div>
         <div class="hero-actions">
-          <button class="btn primary" onClick={() => start('photo')}>
-            {t('试试发照片', 'Try a photo')}
+          <button
+            class="btn primary"
+            onClick={() => start(first, false, bookmark)}
+            data-resume={bookmark ? first : undefined}
+          >
+            {bookmark
+              ? t('继续第 ' + (bookmark.at + 1) + ' 步', 'Step ' + (bookmark.at + 1))
+              : outing
+                ? t('试试查天气', 'Weather')
+                : t('试试发照片', 'Try a photo')}
             <ArrowRight />
           </button>
-          <button class="btn watch-entry" onClick={() => start('photo', true)}>
+          <button class="btn watch-entry" onClick={() => start(first, true, bookmark)}>
             <Play fill="currentColor" />
             {t('先看演示', 'Watch demo')}
           </button>
@@ -55,19 +101,29 @@ export function Home({ start, read, create, sheet, share, lang, hasDraft, comple
       </section>
       <section class="collection" aria-labelledby="lessons">
         <div class="collection-head">
-          <h2 id="lessons">{t('日常练习', 'Practice')}</h2>
-          <button class="icon-text" onClick={sheet}>
+          <h2 id="lessons">{t('选一项练练', 'Practice')}</h2>
+          <Collection group={group} choose={choose} />
+          {done > 0 && (
+            <span role="status" class="group-count">
+              <Check />
+              {t('本次已练 ', 'Done ')}
+              {done} / 4
+            </span>
+          )}
+          <button
+            class="icon-text open-sheet"
+            onClick={sheet}
+            aria-label={t('打印练习单', 'Print sheet')}
+          >
             <Printer />
-            {t('打印练习单', 'Practice sheet')}
+            <span class="sheet-long">{t('打印练习单', 'Print sheet')}</span>
+            <span class="sheet-short">{t('打印', 'Print')}</span>
           </button>
         </div>
         <div class="lesson-row">
-          {topics.map(id => {
+          {groups[group].map(id => {
             const title = titles[id][lang === 'zh' ? 0 : 1]
-            const shortTitle =
-              lang === 'zh'
-                ? { photo: '发照片', call: '视频通话', type: '放大字体', alarm: '设闹钟' }[id]
-                : { photo: 'Photos', call: 'Video call', type: 'Text size', alarm: 'Alarm' }[id]
+            const shortTitle = shortTitles[id][lang === 'zh' ? 0 : 1]
             return (
               <div key={id} class={'lesson-tile ' + id}>
                 <button class="tile-start" onClick={() => start(id)}>
@@ -121,10 +177,7 @@ export function Home({ start, read, create, sheet, share, lang, hasDraft, comple
             <p>
               {hasDraft
                 ? t('草稿还在，刷新前记得保存。', 'Save your draft before reloading.')
-                : t(
-                    '用截图做练习，也能导出演示动图。',
-                    'Turn screenshots into a card or an animated guide.',
-                  )}
+                : t('把截图变成练习、动图或纸上步骤。', 'Make a practice card, GIF or printed guide.')}
             </p>
           </div>
           <button class="btn primary" onClick={create}>

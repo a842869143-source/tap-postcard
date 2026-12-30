@@ -1,3 +1,4 @@
+import { cueStyle } from './cues.ts'
 import { useState } from 'preact/hooks'
 import { Check, ImageDown, Play, RotateCcw } from 'lucide-preact'
 import { Dialog, useWords } from './ui.tsx'
@@ -19,7 +20,10 @@ export function CloseUp({ step }: { step: Step }) {
           top: (-c.y / c.h) * 100 + '%',
         }}
       />
-      <span class="ring" style={{ left: c.atX * 100 + '%', top: c.atY * 100 + '%' }} />
+      <span
+        class="ring"
+        style={{ ...cueStyle(step, c), left: c.atX * 100 + '%', top: c.atY * 100 + '%' }}
+      />
     </span>
   )
 }
@@ -44,10 +48,7 @@ export function Review({ lesson, tricky, close, practice, card }: Props) {
         <div class="picker-summary">
           <p>
             {tricky.length
-              ? t(
-                  '已勾选点错、放大或问过家人的步骤。',
-                  'Steps with a missed tap, zoom or help request are selected.',
-                )
+              ? t('已勾选点错、请人帮忙或代点的步骤。', 'Missed steps and steps with help are selected.')
               : t('选想再练的步骤，可以跳着选。', 'Pick any steps to try again.')}
           </p>
           <button type="button" class="text-btn" onClick={() => setPicked(picked.map(() => !all))}>

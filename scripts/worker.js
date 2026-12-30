@@ -3,7 +3,14 @@
 const scope = self.registration.scope
 const prefix = 'tappostcard:' + scope + ':'
 const cacheKey = prefix + '__VERSION__'
-const assets = ['index.html', 'manifest.webmanifest', 'icon.svg'].map(name => new URL(name, scope).href)
+const assets = [
+  'index.html',
+  'manifest.webmanifest',
+  'icon.svg',
+  'app-192.png',
+  'app-512.png',
+  'app-maskable.png',
+].map(name => new URL(name, scope).href)
 self.addEventListener('install', event => {
   event.waitUntil(
     caches

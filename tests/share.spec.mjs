@@ -56,7 +56,7 @@ test('share sample as URL and personal card as reviewed picture only', async ({ 
   await expect(page.locator('.instruction h1')).toHaveText('<b>这是纯文字</b>')
   await expect(page.locator('.instruction b')).toHaveCount(0)
   await page.getByRole('button', { name: '问家人' }).click()
-  await expect(page.locator('dialog textarea')).not.toHaveValue(/纯文字/)
+  await expect(page.locator('dialog textarea')).not.toHaveValue(/纯文字|私人练习|https?:|\/watch\//)
 })
 
 test('sample lets a recipient try the actual image reader with no files', async ({ page }) => {
@@ -64,4 +64,54 @@ test('sample lets a recipient try the actual image reader with no files', async 
   await page.getByRole('button', { name: 'No picture? Try a sample card' }).click()
   await expect(page.locator('.instruction h1')).toContainText('message box')
   await expect(page.locator('.count')).toContainText('1 / 4')
+})
+
+test('ask for help with an exact, paused step without giving practice credit', async ({
+  page,
+  context,
+}) => {
+  await page.addInitScript(() => {
+    window.copies = []
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async text => window.copies.push(text) },
+    })
+  })
+  await page.goto('/?name=omit#zh/bus')
+  for (let i = 0; i < 2; i++)
+    await page.locator('.practice[data-step="' + i + '"] .screen').press('Enter')
+  await expect(page.locator('.practice')).toHaveAttribute('data-step', '2')
+  await page.getByRole('button', { name: '问家人' }).click()
+  expect(await page.evaluate(() => window.copies)).toHaveLength(0)
+  await page.getByRole('button', { name: '复制这句话' }).click()
+  const [message] = await page.evaluate(() => window.copies)
+  expect(message).toContain('第 3 步')
+  expect(message).not.toMatch(/omit|name=|file:/)
+  const link = new URL(message.split('\n').at(-1))
+  expect(link.href).toBe('https://a842869143-source.github.io/tap-postcard/#zh/bus/watch/3')
+  const receiver = await context.newPage()
+  await receiver.emulateMedia({ reducedMotion: 'no-preference' })
+  await receiver.goto('/' + link.hash)
+  await expect(receiver.locator('.walk')).toHaveAttribute('data-step', '2')
+  await expect(receiver.locator('.walk')).not.toHaveClass(/is-playing/)
+  await expect(receiver.locator('.walk h1')).toContainText('开往公园')
+  await receiver.locator('.try-now').click()
+  await expect(receiver.locator('.practice')).toHaveAttribute('data-step', '0')
+  await receiver.locator('.back').click()
+  await expect(receiver.locator('.seal,.group-count,[data-resume]')).toHaveCount(0)
+  await receiver.close()
+})
+
+test('malformed chapter links start at the beginning and valid links also work in the same tab', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#en/camera/watch/3')
+  await expect(page.locator('.walk')).toHaveAttribute('data-step', '2')
+  await page.goto('/#en/camera/watch/2')
+  await expect(page.locator('.walk')).toHaveAttribute('data-step', '1')
+  for (const bad of ['0', '4', '-1', '02', '2/x', 'untrusted']) {
+    await page.goto('/#en/camera/watch/' + bad)
+    await expect(page.locator('.walk')).toHaveAttribute('data-step', '0')
+  }
 })

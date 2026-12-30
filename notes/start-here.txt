@@ -1,43 +1,63 @@
-放心点 · TapPostcard 1.2.0
+放心点 · TapPostcard 1.3.0
 
-先解压，再用浏览器打开 TapPostcard.html。点「先看演示」看一遍，再点「轮到我练」。
-所有点按都在练习图片里。不会真的发照片、打电话或修改设置。
-如果手机文件管理器只允许预览 HTML，可以用电脑浏览器，或用手机浏览器访问
+先解压，再用浏览器打开 TapPostcard.html。内置练习不需要网络或账号。
+如果手机文件管理器只能预览 HTML，可以用电脑浏览器，或联网打开
 https://a842869143-source.github.io/tap-postcard/#zh
 
-给家人挑一份
-打开 zh 文件夹。photo 是发照片，call 是视频电话，type 是放大字体，alarm 是设闹钟。
-直接看　打开 .gif 动图。播放器需要支持 GIF。
-动手练　选择「打开练习图」，选中对应的 .png 原图。sunflower.png 只有一步。
-再练几步　练完点「挑几步复习」，选中想再试的步骤。也可以把它们另存成复习图。
-带去上课　classroom.pdf 和 classroom.png 是整页入口，lesson-cards.pdf 可剪成四张。
-这些课堂材料用来扫码。第一次打开链接需要网络。离线时可在 HTML 首页直接选练习。
+先试一遍
+在家练　photo 发照片，call 视频通话，type 放大字体，alarm 设闹钟。
+出门练　weather 查天气，bus 查公交，camera 拍照，favorite 收藏照片。
+先看演示，再点「轮到我练」。看不清就按「放大看」，大图里也能直接点。
+练到一半回首页，下次在同一页面点「继续」。刷新或关闭页面会清空进度。
+练完可关掉提示自己试、挑几步复习，或接着练下一项。
+所有任务都在图片上模拟。不会操作手机，也不会打开相机或读取位置。
+天气、车次和站名是示例。出门前请查实际信息。
 
-做给家人
-在首页选「开始制作」。每步选一张截图，先遮隐私，再标位置、写提示。
-检查每张图、放大的局部和文字。发 PNG 时请选择原图，别裁掉下方的小方格。
-把「复制打开方法」里的说明一起发给家人。只想让对方看时，另存演示动图 GIF。
-只练熟人发来的内容。刷新会清空草稿。请避开付款、密码、验证码和身份资料。
+选一份材料
+中文在 zh 文件夹，英文在 en 文件夹。
+直接看　打开对应的 .gif 动图。播放器需要支持 GIF。
+动手练　点「打开练习图」，选对应的 .png 原图。sunflower.png 只有一步。
+跟着纸练　handbook.pdf 是八页 A4 大字图解。可以只印需要的一页。
+扫码或点击　classroom.pdf 是在家练，outing.pdf 是出门练。同名 PNG 是扫码图。
+剪开带走　lesson-cards.pdf 是在家练的四张小卡片。
+扫码或点击 PDF 的网页链接，首次访问需要网络。断网时请从 HTML 直接选任务。
+
+给家人做一张
+点「开始制作」。每步选一张截图，先遮隐私，再标位置、写提示，最多五步。
+可以复制一步或复用同尺寸截图上的遮挡。图里内容可能移动，务必逐张检查。
+核对整图、放大部分和文字后，可保存 PNG 原图、演示 GIF，或用可信设备打印。
+保留 PNG 底部的小方格。读图失败时，先看图解，或请对方用「原图」或「文件」重发 PNG。
+把「复制打开方法」里的说明一起发给家人。
+离开制作页会清空撤销记录。刷新会清空草稿。请保管好已导出的副本。
+只练熟人发来的内容，避开付款、密码、验证码、身份证件和远程控制。
 
 English
 
-Extract the kit, open TapPostcard.html in a modern browser and select EN.
-Choose Watch demo, then Let me try. The pictures never control your phone.
-If your phone only previews HTML, use a desktop browser or visit
+Extract the kit, open TapPostcard.html in a browser and select EN.
+If a mobile file viewer only shows a preview, use a desktop browser or visit
 https://a842869143-source.github.io/tap-postcard/#en
 
-Inside the en folder
-Open a GIF to watch. For practice, select Open a card and choose photo.png,
-call.png, type.png or alarm.png. For one quick tap, choose sunflower.png.
-After practice, choose steps to repeat or save them as a separate review PNG.
-Print classroom.pdf or classroom.png as a sheet, or cut lesson-cards.pdf into four cards.
-Scan these classroom links while online. Offline, use the tasks in the HTML file.
+At home    photo, call, type (text size), alarm.
+Going out  weather, bus, camera, favorite.
+Choose Watch demo, then Let me try. Zoom in to tap a larger picture.
+Go home to take a break. Each set remembers one spot until you close or reload the tab.
+Pick steps to repeat, try without hints or move on to the next lesson.
+All tasks use pictures. No camera or location access. Check real forecasts and buses separately.
 
-Select Get started and choose one to five screenshots. Cover private details before marking taps.
-Check every screen, close-up and caption. Send the original PNG and the opening instructions.
-Keep the strip along the bottom. Choose Make a demo GIF for a viewing copy.
-Only use cards from people you trust. Refreshing clears drafts. Avoid payments, passwords,
-one-time codes and identity documents.
+Inside the en folder
+Watch a GIF in a viewer. For practice, select Open a card and choose the original PNG.
+Try sunflower.png for a single tap. Use handbook.pdf for eight A4 illustrated guides.
+Print classroom.pdf for At home or outing.pdf for Going out. Scan or tap a card in the PDF.
+The matching PNG files are QR sheets. Cut lesson-cards.pdf into four take-home cards.
+Opening public links for the first time needs internet. Offline, use the tasks in the HTML file.
+
+Choose Get started to make a card with one to five screenshots. Cover private details
+before marking taps. Review every screen, close-up and caption, including repeated covers.
+Keep the strip along the bottom. If a compressed copy will not open, use the picture as a guide
+and ask for the original PNG as a file. Include instructions with the PNG. You can also
+make a demo GIF or print to a trusted destination. Leaving the editor clears undo history.
+Reloading discards the draft. Keep saved copies safe. Only use cards from people you trust.
+Avoid payments, passwords, codes, identity documents and remote access.
 
 Source & license
 https://github.com/a842869143-source/tap-postcard

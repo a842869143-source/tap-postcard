@@ -36,7 +36,24 @@
   justify-content: flex-start;
   padding-inline: 0;
 }
+.paper-board {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+.paper-target {
+  position: absolute;
+  border-radius: 5.5%;
+}
+@media screen {
+  .paper-target:hover,
+  .paper-target:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: -2px;
+  }
+}
 .paper-image {
+  display: block;
   box-shadow: 0 5px 30px #17294c1a;
   border-radius: 8px;
   width: 100%;
@@ -78,6 +95,9 @@
   .paper-copy,
   .sheet-page > .page-head {
     display: none;
+  }
+  .paper-board {
+    width: 190mm;
   }
   .paper-image {
     box-shadow: none;

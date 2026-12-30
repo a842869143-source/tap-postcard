@@ -1,3 +1,5 @@
+import { titles } from './lessons.ts'
+import { cueStyle } from './cues.ts'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import {
   Check,
@@ -18,9 +20,10 @@ import {
   Volume2,
 } from 'lucide-preact'
 import type { JSX } from 'preact'
-import { relativePoint } from './model.ts'
+import { publicLink, relativePoint } from './model.ts'
 import { accepts, wrongSpot } from './targets.ts'
-import type { Lang, Lesson, Step, Topic } from './model.ts'
+import { fromDetail } from './rehearsal.ts'
+import type { Lang, Lesson, Topic, Bookmark } from './model.ts'
 import { Dialog, useWords } from './ui.tsx'
 import { Badge } from './artwork.tsx'
 import { Watch } from './watch.tsx'
@@ -49,28 +52,34 @@ function speech(phrase: string, lang: Lang, fallback: () => void) {
   }
 }
 
-function Ask({ step, n, close }: { step?: Step; n: number; close: () => void }) {
+function Ask({ lesson, n, close }: { lesson: Lesson; n: number; close: () => void }) {
   const t = useWords()
   const [copied, setCopied] = useState(false)
   const input = useRef<HTMLTextAreaElement>(null)
   // Do not quote untrusted or private captions in outgoing help requests.
-  const text = step
-    ? t(
-        '我练到第 ' +
-          n +
-          ' 步了。「' +
-          step.text +
-          '」这一步，我手机上的画面不一样。方便时能帮我看看吗？',
-        'I reached step ' +
-          n +
-          ' (“' +
-          step.text +
-          '”). My screen looks different. Can we try it together sometime?',
-      )
-    : t(
-        '我练到第 ' + n + ' 步了。我的手机看起来不一样，方便时能帮我看看吗？',
-        'My screen looks different at step ' + n + '. Can we try it together sometime?',
-      )
+  const step = lesson.topic && lesson.steps[n - 1]
+  const text =
+    step && lesson.topic
+      ? t(
+          '我练到第 ' +
+            n +
+            ' 步了。「' +
+            step.text +
+            '」这一步，我手机上的画面不一样。方便时能帮我看看吗？',
+          'I reached step ' +
+            n +
+            ' (“' +
+            step.text +
+            '”). My screen looks different. Can we try it together sometime?',
+        ) +
+        '\n' +
+        publicLink(lesson.topic, lesson.lang, location) +
+        '/watch/' +
+        n
+      : t(
+          '我练到第 ' + n + ' 步了。我的手机看起来不一样，方便时能帮我看看吗？',
+          'My screen looks different at step ' + n + '. Can we try it together sometime?',
+        )
   async function copy() {
     try {
       await navigator.clipboard.writeText(text)
@@ -83,16 +92,21 @@ function Ask({ step, n, close }: { step?: Step; n: number; close: () => void }) 
     <Dialog title={t('问问家人', 'Ask someone')} close={close}>
       <div class="prose">
         <p>
-          {t(
-            '把下面这句话发给家人就好，不用发手机截图。',
-            'Send this message to someone you trust. No screenshot needed.',
-          )}
+          {step
+            ? t(
+                '复制后发给家人。链接会停在这一步，不需要发截图。',
+                'Copy this message for someone you trust. The link pauses at this step. No screenshot needed.',
+              )
+            : t(
+                '把下面这句话发给家人就好，不用发手机截图。',
+                'Send this message to someone you trust. No screenshot needed.',
+              )}
         </p>
         <textarea
           class="manual"
           ref={input}
           readOnly
-          rows={5}
+          rows={step ? 6 : 4}
           aria-label={t('求助内容', 'Message')}
           value={text}
         />
@@ -105,35 +119,74 @@ function Ask({ step, n, close }: { step?: Step; n: number; close: () => void }) 
   )
 }
 
+const outcomes: Record<Topic, [string, string]> = {
+  photo: ['你找到了「发送」。照片还在原处，没有发给任何人。', 'You found Send. No photo was shared.'],
+  call: ['你找到了「发起视频」。没有拨出电话。', 'You found Start video. No call was made.'],
+  type: [
+    '你练会了怎样选大字。手机的字号没有改变。',
+    'You picked large text in the picture. Your phone’s text size is unchanged.',
+  ],
+  alarm: [
+    '练习里选的是早上 7 点。手机上没有新闹钟。',
+    'You chose 7 am in the picture. No alarm was set.',
+  ],
+  weather: [
+    '图中的预报是明天下午有雨。出门前记得再查当地天气。',
+    'The example shows rain tomorrow afternoon. Check your local forecast before you go.',
+  ],
+  bus: [
+    '图里的 12 路车还有 2 站到书店站。练习没有使用你的位置。',
+    'In the picture, Bus 12 is two stops from Bookshop. Your location stayed private.',
+  ],
+  camera: [
+    '你找到了刚拍的照片。练习没有打开手机相机。',
+    'You found the photo preview. Your camera stayed off.',
+  ],
+  favorite: [
+    '你找到了「我的收藏」。手机相册没有改变。',
+    'You found Favorites. Nothing changed in your photo library.',
+  ],
+}
+
 interface Props {
+  next?: Topic
+  start: (id: Topic) => void
   lesson: Lesson
   share: (lesson?: Lesson) => void
   watching: boolean
+  watchAt?: number
   blocked: boolean
   watch: (active: boolean) => void
   home: () => void
   remix: () => void
   preview: boolean
   onFinish: (topic: Topic) => void
+  resume?: Bookmark
+  onPosition: (bookmark: Bookmark) => void
 }
 
 export function Practice({
+  next,
+  start,
   lesson,
   share,
   home,
   remix,
   preview,
   onFinish,
+  onPosition,
+  resume,
   watching,
+  watchAt,
   watch,
   blocked,
 }: Props) {
   const t = useWords()
   const all = lesson.steps.map((_, i) => i)
   const [order, setOrder] = useState(all),
-    [at, move] = useState(0),
-    [free, independent] = useState(false)
-  const [tricky, mark] = useState<number[]>([]),
+    [at, move] = useState(resume?.at ?? 0),
+    [free, independent] = useState(resume?.free ?? false)
+  const [tricky, mark] = useState<number[]>(resume?.tricky ?? []),
     [miss, setMiss] = useState(0)
   const [zoom, magnify] = useState(false),
     [ask, setAsk] = useState(false)
@@ -149,6 +202,28 @@ export function Practice({
   const complete = at >= order.length
   const description = useRef<HTMLHeadingElement>(null)
 
+  // A demo or a filtered review must never advance or replace a full run.
+  useLayoutEffect(() => {
+    if (watching || complete || preview || !lesson.topic || order.length !== all.length) return
+    // Credit a correct tap synchronously. The short confirmation animation
+    // must not lose progress if the learner goes home right away.
+    const next = at + (success ? 1 : 0)
+    if (next === order.length) onFinish(lesson.topic)
+    else onPosition({ topic: lesson.topic, at: next, free, tricky })
+  }, [
+    lesson.topic,
+    watching,
+    complete,
+    preview,
+    order.length,
+    all.length,
+    at,
+    free,
+    tricky,
+    success,
+    onPosition,
+    onFinish,
+  ])
   useEffect(() => {
     window.speechSynthesis?.getVoices()
     return () => {
@@ -169,8 +244,6 @@ export function Practice({
   function reset(index: number) {
     clearTimeout(timer.current)
     window.speechSynthesis?.cancel()
-    if (index === order.length && order.length === all.length && lesson.topic && !preview)
-      onFinish(lesson.topic)
     move(index)
     setMiss(0)
     explain('')
@@ -195,11 +268,14 @@ export function Practice({
     flash(true)
     timer.current = window.setTimeout(() => reset(at + 1), 360)
   }
-  function tap(e: JSX.TargetedMouseEvent<HTMLButtonElement>) {
+  function tap(e: JSX.TargetedMouseEvent<HTMLButtonElement>, enlarged = false) {
     if (!step || success) return
-    const r = e.currentTarget.getBoundingClientRect()
-    const p = relativePoint(e.clientX, e.clientY, r)
-    if (e.detail === 0 || accepts(lesson, n!, p, { w: r.width, h: r.height })) yes()
+    const surface = enlarged ? e.currentTarget.querySelector('.lens-inner')! : e.currentTarget
+    const r = surface.getBoundingClientRect()
+    const point = relativePoint(e.clientX, e.clientY, r)
+    const size = { w: r.width, h: r.height }
+    const { p, display } = enlarged ? fromDetail(step, point, size) : { p: point, display: size }
+    if (e.detail === 0 || accepts(lesson, n!, p, display)) yes()
     else {
       const detail = wrongSpot(lesson, n!, p)
       explain(detail ? t(detail[0]!, detail[1]!) : '')
@@ -212,8 +288,10 @@ export function Practice({
   if (watching)
     return (
       <Watch
+        key={watchAt ?? 'all'}
         lesson={lesson}
-        from={n ?? 0}
+        from={watchAt ?? n ?? 0}
+        paused={watchAt !== undefined}
         blocked={blocked}
         practice={() => {
           if (complete) tryAgain(all, false)
@@ -233,10 +311,12 @@ export function Practice({
             {t('这一遍练完了！', 'You did it!')}
           </h1>
           <p>
-            {t(
-              '刚才只在图片上练习，手机里没有发生任何操作。',
-              'That was practice. No real actions were taken on your phone.',
-            )}
+            {lesson.topic && order.length === all.length
+              ? t(...outcomes[lesson.topic])
+              : t(
+                  '刚才只在图片上练习，手机里没有发生任何操作。',
+                  'That was practice. No real actions were taken on your phone.',
+                )}
           </p>
           {tricky.length > 0 && (
             <button
@@ -286,11 +366,21 @@ export function Practice({
               {preview ? t('返回修改', 'Back to editing') : t('用这份练习改一张', 'Adapt this card')}
             </button>
           </div>
-          {!preview && (
-            <button class="text-btn home-again" onClick={home}>
-              {t('回首页换个练习', 'Choose another task')}
-            </button>
-          )}
+          {!preview &&
+            (next && order.length === all.length ? (
+              <button class="next-topic" onClick={() => start(next)}>
+                <Badge id={next} />
+                <span>
+                  <small>{t('接着练', 'Up next')}</small>
+                  {t(...titles[next])}
+                </span>
+                <ChevronRight />
+              </button>
+            ) : (
+              <button class="text-btn home-again" onClick={home}>
+                {t('回首页换个练习', 'Choose another task')}
+              </button>
+            ))}
         </div>
         {reviewing && (
           <Review
@@ -321,6 +411,13 @@ export function Practice({
       : guided
         ? t('点一下图片里圈出的位置。', 'Tap the circled spot in the picture.')
         : t('自己找一找，随时可以看提示。', 'Find it yourself. You can ask for a hint.')
+  const readAloud = () => {
+    fallback(false)
+    // Do not send private captions to a remote voice. A wrong tap may have
+    // an explanation in the interface language, distinct from the card's.
+    const phrase = miss && lesson.topic ? feedback : step.text
+    speech(phrase, lesson.lang, () => fallback(true))
+  }
   return (
     <section class="practice" data-topic={lesson.topic} data-step={n}>
       <div class="practice-copy">
@@ -348,7 +445,7 @@ export function Practice({
             class="speak round"
             aria-label={t('读给我听', 'Read aloud')}
             title={t('读给我听', 'Read aloud')}
-            onClick={() => speech(step.text, lesson.lang, () => fallback(true))}
+            onClick={readAloud}
           >
             <Volume2 />
           </button>
@@ -371,15 +468,7 @@ export function Practice({
             <ChevronLeft />
             {t('上一步', 'Back')}
           </button>
-          <button
-            class="btn soft"
-            disabled={success}
-            onClick={() => {
-              remember()
-              reveal(true)
-              magnify(true)
-            }}
-          >
+          <button class="btn soft" disabled={success} onClick={() => magnify(true)}>
             <Search />
             {t('放大看', 'Zoom in')}
           </button>
@@ -391,8 +480,10 @@ export function Practice({
           </button>
           <button
             class="icon-text"
+            disabled={success}
             onClick={() => {
               independent(!free)
+              explain('')
               reveal(false)
               setMiss(0)
             }}
@@ -402,6 +493,7 @@ export function Practice({
           </button>
           <button
             class="icon-text"
+            disabled={success}
             onClick={() => {
               remember()
               setAsk(true)
@@ -420,7 +512,7 @@ export function Practice({
         <button
           class={'screen ' + (success ? 'success' : '')}
           aria-label={step.text}
-          onClick={tap}
+          onClick={e => tap(e)}
           key={n}
         >
           <img src={step.src} width={step.w} height={step.h} alt="" draggable={false} />
@@ -428,7 +520,11 @@ export function Practice({
             <span
               aria-hidden="true"
               class="ring"
-              style={{ left: step.point.x * 100 + '%', top: step.point.y * 100 + '%' }}
+              style={{
+                ...cueStyle(step),
+                left: step.point.x * 100 + '%',
+                top: step.point.y * 100 + '%',
+              }}
             >
               {success && <Check />}
             </span>
@@ -436,23 +532,52 @@ export function Practice({
         </button>
       </div>
       {zoom && (
-        <Dialog title={t('这里放大了', 'A closer look')} close={() => magnify(false)}>
-          <div class="prose zoomed">
-            <p dir="auto">{step.text}</p>
-            <div class="lens">
-              <CloseUp step={step} />
+        <Dialog title={t('放大后也能点', 'Tap the close-up')} close={() => magnify(false)}>
+          <div class="prose zoomed" data-topic={lesson.topic} data-step={n}>
+            <div class="lens-heading">
+              <p dir="auto" lang={lesson.lang}>
+                {step.text}
+              </p>
+              <button class="round" aria-label={t('读给我听', 'Read aloud')} onClick={readAloud}>
+                <Volume2 />
+              </button>
             </div>
-            <button class="btn primary full" onClick={() => magnify(false)}>
-              {t('看清了，回去点', 'Got it. Let me try')}
+            <p role="status" class={'lens-help' + (miss ? ' missed' : '')}>
+              {miss && context
+                ? context
+                : miss
+                  ? t('再试一次，点大图里的圈。', 'Try the circled spot again.')
+                  : t('直接点下面大图里的圈。', 'Tap the circle in this picture.')}
+            </p>
+            <button
+              class="lens"
+              aria-label={t('在放大图上点这一步', 'Try this step in the close-up')}
+              onClick={e => tap(e, true)}
+            >
+              <CloseUp step={step} />
             </button>
-            <button class="text-btn" onClick={yes}>
+            {spoken && (
+              <p class="small" role="alert">
+                {t('这台设备没有可用的本机语音。', 'No on-device voice available.')}
+              </p>
+            )}
+            <button class="btn soft full" onClick={() => magnify(false)}>
+              {t('回到原图', 'Back to the picture')}
+            </button>
+            <button
+              class="text-btn"
+              onClick={() => {
+                remember()
+                yes()
+              }}
+            >
               {t('帮我点这一步', 'Do this step for me')}
               <ChevronRight />
             </button>
           </div>
         </Dialog>
       )}
-      {ask && <Ask step={lesson.topic ? step : undefined} n={n! + 1} close={() => setAsk(false)} />}
+      {ask && <Ask lesson={lesson} n={n! + 1} close={() => setAsk(false)} />}
     </section>
   )
 }

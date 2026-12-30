@@ -1,26 +1,28 @@
+import { groupOf } from './model.ts'
 import type { Topic } from './model.ts'
+import park from '../art/park.webp'
 import garden from '../art/garden.webp'
 import pocket from '../art/garden-small.webp'
-import patchwork from '../art/patches.webp'
+import { patches } from './patches.ts'
 
-// Both the gallery and the practice screen use the same four fabric appliqués.
+// Both the gallery and the practice screen use the same fabric appliqués.
 export function Badge({ id }: { id: Topic }) {
   return (
     <span class={'badge ' + id} aria-hidden="true">
-      <img src={patchwork} alt="" width="660" height="660" draggable={false} />
+      <img src={patches[groupOf(id)]} alt="" width="660" height="660" draggable={false} />
     </span>
   )
 }
 
-export function Family() {
+export function Family({ outing }: { outing: boolean }) {
   return (
     <>
       {['garden-sky', 'family-scene'].map((layer, i) => (
         <picture class={layer} aria-hidden="true" key={layer}>
-          <source media="(max-width: 620px)" srcset={pocket} />
+          {!outing && <source media="(max-width: 620px)" srcset={pocket} />}
           <img
             class={i === 1 ? 'hello-art' : ''}
-            src={garden}
+            src={outing ? park : garden}
             alt=""
             fetchpriority="high"
             draggable={false}
