@@ -95,6 +95,7 @@ test('ask for help with an exact, paused step without giving practice credit', a
   await expect(receiver.locator('.walk')).toHaveAttribute('data-step', '2')
   await expect(receiver.locator('.walk')).not.toHaveClass(/is-playing/)
   await expect(receiver.locator('.walk h1')).toContainText('开往公园')
+  await expect(receiver.locator('.try-now')).toHaveText('从第 1 步开始练')
   await receiver.locator('.try-now').click()
   await expect(receiver.locator('.practice')).toHaveAttribute('data-step', '0')
   await receiver.locator('.back').click()
@@ -108,6 +109,7 @@ test('malformed chapter links start at the beginning and valid links also work i
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#en/camera/watch/3')
   await expect(page.locator('.walk')).toHaveAttribute('data-step', '2')
+  await expect(page.locator('.try-now')).toHaveText('Practice from step 1')
   await page.goto('/#en/camera/watch/2')
   await expect(page.locator('.walk')).toHaveAttribute('data-step', '1')
   for (const bad of ['0', '4', '-1', '02', '2/x', 'untrusted']) {

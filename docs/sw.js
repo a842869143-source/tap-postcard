@@ -2,7 +2,7 @@
 // the user's device or requests beyond this static folder are stored here.
 const scope = self.registration.scope
 const prefix = 'tappostcard:' + scope + ':'
-const cacheKey = prefix + 'MgqlkkNSsrVZ3iKr'
+const cacheKey = prefix + 'qT7mHFs23K/WQS6r'
 const assets = [
   'index.html',
   'manifest.webmanifest',

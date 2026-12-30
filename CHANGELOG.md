@@ -1,5 +1,11 @@
 # Releases
 
+## 1.3.1
+
+- The button under a paused family link now describes the actual practice destination. For example, [Bus 12, step 3](https://a842869143-source.github.io/tap-postcard/#en/bus/watch/3) shows the third step and starts a new learner at step 1.
+- A short review keeps its own numbering. If you chose steps 2 and 4, watching chapter 4 offers to resume at step 2 of that review.
+- Added regression checks for both languages, a full lesson and a nonconsecutive review. The PNG format and classroom materials are unchanged.
+
 ## 1.3.0
 
 - [Going out](https://a842869143-source.github.io/tap-postcard/#en/outing) adds four fictional lessons about weather, bus times, the camera and saving favorites. Eight bilingual tasks now cover 28 taps per language. No camera or location permission is requested.

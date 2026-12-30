@@ -19,7 +19,10 @@ import { useWords } from './ui.tsx'
 
 interface WatchProps {
   lesson: Lesson
+  // Demo chapters index the original lesson. A retry can have fewer steps,
+  // and a help link can open any chapter before the recipient has practiced.
   from: number
+  practiceAt: number
   paused: boolean
   blocked: boolean
   practice: () => void
@@ -27,7 +30,7 @@ interface WatchProps {
 
 // Watching and tapping have separate state. A demo never calls a practice
 // handler or marks a step complete, even when the viewer reaches the end.
-export function Watch({ lesson, from, paused, blocked, practice }: WatchProps) {
+export function Watch({ lesson, from, practiceAt, paused, blocked, practice }: WatchProps) {
   const t = useWords()
   const [at, move] = useState(from)
   const [running, play] = useState(
@@ -199,9 +202,11 @@ export function Watch({ lesson, from, paused, blocked, practice }: WatchProps) {
           ))}
         </div>
         <button class="btn full try-now" onClick={practice}>
-          {from === 0
-            ? t('轮到我练', 'Let me try')
-            : t('回到第 ' + (from + 1) + ' 步练习', 'Resume at step ' + (from + 1))}
+          {practiceAt > 0
+            ? t('回到第 ' + (practiceAt + 1) + ' 步练习', 'Resume at step ' + (practiceAt + 1))
+            : paused
+              ? t('从第 1 步开始练', 'Practice from step 1')
+              : t('轮到我练', 'Let me try')}
           <ArrowRight />
         </button>
         <p class="walk-note">

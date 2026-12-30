@@ -291,6 +291,7 @@ export function Practice({
         key={watchAt ?? 'all'}
         lesson={lesson}
         from={watchAt ?? n ?? 0}
+        practiceAt={complete ? 0 : at}
         paused={watchAt !== undefined}
         blocked={blocked}
         practice={() => {
