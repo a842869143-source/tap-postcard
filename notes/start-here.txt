@@ -1,4 +1,4 @@
-放心点 · TapPostcard 1.3.1
+放心点 · TapPostcard 1.4.0
 
 先解压，再用浏览器打开 TapPostcard.html。内置练习不需要网络或账号。
 如果手机文件管理器只能预览 HTML，可以用电脑浏览器，或联网打开
@@ -13,17 +13,28 @@ https://a842869143-source.github.io/tap-postcard/#zh
 所有任务都在图片上模拟。不会操作手机，也不会打开相机或读取位置。
 天气、车次和站名是示例。出门前请查实际信息。
 
+陪家人一起练
+练手势　先点「看示范」，再试长按、滑动、拖动和放大。每项都有单击按钮。
+防骗练习　四条模拟消息可以反复判断。没把握的题可以单独重练。
+家庭课单　点「选课」挑一到四项。用上下箭头调整顺序。想分享就保存一张邀请图。
+一起讲　先听大家说在哪里点，再揭晓答案。方向键翻步，R 看答案，End 显示课单码。
+链接和课单码只带内置课程和顺序。练习回信由你自己复制、发送。
+
 选一份材料
 中文在 zh 文件夹，英文在 en 文件夹。
 直接看　打开对应的 .gif 动图。播放器需要支持 GIF。
 动手练　点「打开练习图」，选对应的 .png 原图。sunflower.png 只有一步。
 跟着纸练　handbook.pdf 是八页 A4 大字图解。可以只印需要的一页。
+课单　点「打开练习图」选择 plan.png，接着练拍照、收藏和发照片。
+提醒单　safety.pdf 是一页可打印的防骗提醒。
 扫码或点击　classroom.pdf 是在家练，outing.pdf 是出门练。同名 PNG 是扫码图。
+只有一部手机或没有网络时，点「打开练习图」也能读邀请图和两张四码 PNG。
 剪开带走　lesson-cards.pdf 是在家练的四张小卡片。
 扫码或点击 PDF 的网页链接，首次访问需要网络。断网时请从 HTML 直接选任务。
 
 给家人做一张
-点「开始制作」。每步选一张截图，先遮隐私，再标位置、写提示，最多五步。
+点「开始制作」。每步选一张截图，可拖框或点两个对角裁剪，再遮隐私、标位置、写提示。
+每张图最多五步。裁剪后请检查原来的遮挡和点击位置。
 可以复制一步或复用同尺寸截图上的遮挡。图里内容可能移动，务必逐张检查。
 核对整图、放大部分和文字后，可保存 PNG 原图、演示 GIF，或用可信设备打印。
 保留 PNG 底部的小方格。读图失败时，先看图解，或请对方用「原图」或「文件」重发 PNG。
@@ -44,15 +55,25 @@ Go home to take a break. Each set remembers one spot until you close or reload t
 Pick steps to repeat, try without hints or move on to the next lesson.
 All tasks use pictures. No camera or location access. Check real forecasts and buses separately.
 
+Practice together
+Gestures has a three-part demo and single-tap buttons for each action.
+Scam safety uses fictional messages. You can revisit only the situations you missed.
+Open Lesson plan, choose Edit and arrange up to four public tasks. Save an invitation.
+Teach presents one question at a time. Use the arrows, R for the answer and End for the code.
+The link includes the tasks in order. A note to family is yours to copy and send.
+
 Inside the en folder
 Watch a GIF in a viewer. For practice, select Open a card and choose the original PNG.
 Try sunflower.png for a single tap. Use handbook.pdf for eight A4 illustrated guides.
 Print classroom.pdf for At home or outing.pdf for Going out. Scan or tap a card in the PDF.
-The matching PNG files are QR sheets. Cut lesson-cards.pdf into four take-home cards.
+Open plan.png with Open a card. The reader also opens classroom.png and outing.png
+as full plans on one device, offline. Print safety.pdf for four reminders on one page.
+Cut lesson-cards.pdf into four take-home cards.
 Opening public links for the first time needs internet. Offline, use the tasks in the HTML file.
 
 Choose Get started to make a card with one to five screenshots. Cover private details
 before marking taps. Review every screen, close-up and caption, including repeated covers.
+To crop a step, drag a rectangle or tap two opposite corners. Check the target and covers.
 Keep the strip along the bottom. If a compressed copy will not open, use the picture as a guide
 and ask for the original PNG as a file. Include instructions with the PNG. You can also
 make a demo GIF or print to a trusted destination. Leaving the editor clears undo history.

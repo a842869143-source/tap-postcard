@@ -17,6 +17,30 @@
 
 没有把任何单项功能当作首创。这里最值得验证的是一条完整路径，制作者在自己的浏览器完成遮挡，收图人即使不打开网页也有图解，导入同一张图就能练，随后还可以去掉提示、只重练卡住的地方。
 
+## v1.4 里，怎样让一份练习在家里和课堂上都好用
+
+一个人只有一部手机时，很难扫描自己屏幕上的码。为此，家庭课单既能发链接，也能存成一张图片。收到图的人用「打开练习图」选择它就能看到课程列表。四码练习单也能这样打开。程序只匹配内置课程，始终在当前应用里显示，不访问图片提供的地址。二维码的匹配范围见[格式说明](format.md)。
+
+以下是 2026 年 12 月 31 日查阅的项目和文档。星标用来筛选值得研究的项目。取舍主要看长辈能否独立完成、离线是否可用、会不会把家庭信息带出页面。下面的设计是本项目的实现，没有移植示例应用或接入它们的服务。
+
+| 参考项目与具体做法 | 放心点采用的部分 | 需要保留的边界 |
+| --- | --- | --- |
+| [developer-roadmap](https://github.com/nilbuild/developer-roadmap) 的[学习路径和进度](https://roadmap.sh/teams) | 一条从拍照到发给家人的路径。课单按顺序记住每一项，可以中途继续 | 一次最多四项，刷新清空进度。不给家人建账号或远程看板 |
+| [Anki](https://github.com/ankitects/anki) 的[自选复习](https://docs.ankiweb.net/manual/filtered-decks)和[自评](https://docs.ankiweb.net/manual/studying) | 自己勾选想再练的内容，生成一段可以发给家人的回信。防骗情景允许只重练犹豫过的题 | 勾选项、答题经过和回信不会进入分享链接，应用不代发消息 |
+| [Slidev](https://github.com/slidevjs/slidev) 的[演讲者视图](https://sli.dev/guide/ui#presenter-mode) | 课堂先显示问题，等大家指过位置再点开答案。用同一课单生成课后练习码 | 投影只给出内置的虚构画面，讲解不会写入学员的练习进度 |
+| [PhotoSwipe](https://github.com/dimsemenov/PhotoSwipe) 的[双击放大](https://photoswipe.com/click-and-tap-actions/)和 [use-gesture](https://github.com/pmndrs/use-gesture) 的[动作阈值](https://use-gesture.netlify.app/docs/options/) | 分开练长按、横向滑动、拖动和放大，先看分解动作，再自己试 | 保留单击按钮与键盘入口。遵循 W3C 关于[复杂手势](https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html)和[拖动](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)的替代操作建议 |
+| [Cropper.js](https://github.com/fengyuanchen/cropperjs) 的[选区操作](https://fengyuanchen.github.io/cropperjs/api/cropper-selection.html) | 拖框、点两个对角、键盘和边界微调都能裁剪同一张图 | 同步移动遮挡和点击位置，移出裁剪框的点击点须重新标注，旧画面可能仍在撤销记录内 |
+
+### 视觉与可读性
+
+首页把最常做的图上点按放在最前面。「在家练」用蓝色沙发和客厅，「出门练」用公园、向日葵和公交车。窄屏客厅单独构图，给大字和两个主按钮留空。四个新入口在同一行，保留文字与图形。课单按纸张的阅读顺序排列，课堂采用深绿底衬托明亮的手机画面。提醒单按 A4 的实际尺寸留白，关闭背景打印也能识别标题、正文和二维码。
+
+### 还要观察什么
+
+让收图的人在一部手机上独立打开邀请图，记录最先去找哪个按钮。请志愿者在教室最后一排读出问题并指出示范位置。再观察只用一根手指和开启系统大字的参与者能否完成同样的任务。浏览器模拟和自动扫描不能代替这些实际访谈与观察。
+
+[防骗练习的依据](safety.md) · [自动化验证与材料扫描](testing.md)
+
 ## v1.3 里，怎样让两个人看到同一步
 
 选功能时，先看它能否少一次来回解释。比如家人卡在「12 路坐哪个方向」，只给演示首页，接电话的人还得猜卡在哪一屏。现在可以把第 3 步的公开链接复制出去，打开就停在「开往公园」。这条路只收录已知的模拟场景，私人练习只生成不带原文的求助句。

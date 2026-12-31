@@ -1,17 +1,28 @@
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#en/photo">
+  <a href="https://a842869143-source.github.io/tap-postcard/#en/plan/camera,favorite,photo">
     <picture>
       <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="media/post/cover-en-small.webp">
       <source media="(prefers-reduced-motion: reduce)" srcset="media/post/cover-en.webp">
-      <source media="(max-width: 600px)" srcset="media/post/park-en-small.webp">
-      <img width="100%" src="media/post/park-en.webp" alt="TapPostcard turns screenshots into tappable lessons. Try sending a photo. Tap plus, open the album, pick the sunflower and tap Send.">
+      <source media="(max-width: 600px)" srcset="media/post/together-en-small.webp">
+      <img width="100%" src="media/post/together-en.webp" alt="TapPostcard. Teach a phone task on pictures. Try taking, saving and sending a photo in one practice plan.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/tap-postcard/#en"><strong>App</strong></a> · <a href="https://a842869143-source.github.io/tap-postcard/#en/create">Make</a> · <a href="https://a842869143-source.github.io/tap-postcard/#en/open">Open</a> · <a href="media/post/handbook-en.pdf">Guides</a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard.html">Offline</a> · <a href="README.md">中文</a>
+  <a href="https://a842869143-source.github.io/tap-postcard/#en"><strong>App</strong></a> · <a href="https://a842869143-source.github.io/tap-postcard/#en/create">Make</a> · <a href="https://a842869143-source.github.io/tap-postcard/#en/open">Open</a> · <a href="https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard-kit.zip">Offline</a> · <a href="README.md">中文</a>
 </p>
+
+<p align="center">
+  <strong>Make a tap lesson from screenshots.</strong><br>
+  No sign-up. Your pictures stay on your device.
+</p>
+
+<p align="center">
+  <a href="https://a842869143-source.github.io/tap-postcard/#en/gestures"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/gestures-en.webp"><img width="24.8%" src="media/post/gestures-en.webp" alt="Practice gestures"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/safety"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/safety-en.webp"><img width="24.8%" src="media/post/safety-en.webp" alt="Try scam safety"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/plan/camera,favorite,photo"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/plan-en.webp"><img width="24.8%" src="media/post/plan-en.webp" alt="Choose a lesson plan"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/plan/camera,favorite,photo/class"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/teach-en.webp"><img width="24.8%" src="media/post/teach-en.webp" alt="Teach this plan"></picture></a>
+</p>
+
+## Pick a task to try
 
 <p align="center">
   <a href="https://a842869143-source.github.io/tap-postcard/#en/photo"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/photo-en.webp"><img width="24.8%" src="media/post/photo-en.webp" alt="Send a photo in 4 steps"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/call"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/call-en.webp"><img width="24.8%" src="media/post/call-en.webp" alt="Try a video call in 3 steps"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/type"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/type-en.webp"><img width="24.8%" src="media/post/type-en.webp" alt="Make text larger in 4 steps"></picture></a><a href="https://a842869143-source.github.io/tap-postcard/#en/alarm"><picture><source media="(max-width: 600px)" width="49%" srcset="media/post/alarm-en.webp"><img width="24.8%" src="media/post/alarm-en.webp" alt="Set a 7 am alarm in 3 steps"></picture></a><br>
@@ -22,6 +33,31 @@
   <strong><a href="https://a842869143-source.github.io/tap-postcard/#en/photo/watch">Watch once</a>, then try a tap. Every task runs on pictures.</strong><br>
   No real calls, messages or settings changes. No location or camera access.
 </p>
+
+## “I took a photo. How do I send it to you?”
+
+Open the [photo plan](https://a842869143-source.github.io/tap-postcard/#en/plan/camera,favorite,photo) to take a picture, mark it as a favorite and send it in three short lessons. Pick [Day trip](https://a842869143-source.github.io/tap-postcard/#en/plan/alarm,weather,bus) or [Family time](https://a842869143-source.github.io/tap-postcard/#en/plan/type,call,photo), or use Edit to put one to four tasks in your own order. Share one link for the whole plan.
+
+**Only one phone?** Save the [invitation PNG](https://raw.githubusercontent.com/a842869143-source/tap-postcard/main/examples/en/plan.png), then [open it as a card](https://a842869143-source.github.io/tap-postcard/#en/open). Pasting the picture works too. The reader accepts both four-code sheets and plan images in the offline app, so you can practice without a second device.
+
+Take a break and come back to the same tab. At the end, check any tasks you would like to try together. Copy a note for family or repeat just those tasks. The link only carries the lesson order. Closing or refreshing the page clears progress.
+
+## “What does a swipe look like?”
+
+[Open the swipe exercise](https://a842869143-source.github.io/tap-postcard/#en/gestures/swipe), choose Demo, then slide the photo to the left. Try a [long press](https://a842869143-source.github.io/tap-postcard/#en/gestures/hold), [drag a brightness slider](https://a842869143-source.github.io/tap-postcard/#en/gestures/drag) or [spread two fingers](https://a842869143-source.github.io/tap-postcard/#en/gestures/zoom). The big buttons below the picture work with a single tap. Only the practice picture changes brightness.
+
+## “Should I tap this link?”
+
+<p align="center">
+  <a href="https://a842869143-source.github.io/tap-postcard/#en/safety">
+    <picture>
+      <source media="(max-width: 600px)" srcset="media/post/reminders-en-small.webp">
+      <img width="100%" src="media/post/reminders-en.webp" alt="A text says the address on your parcel is wrong. What would you do? Try four fictional situations.">
+    </picture>
+  </a>
+</p>
+
+[Try four fictional situations](https://a842869143-source.github.io/tap-postcard/#en/safety) about deliveries, urgent requests for money, verification codes and screen sharing. Make a choice and read why it matters. Retry just the questions you missed or print [a one-page reminder](https://github.com/a842869143-source/tap-postcard/releases/latest/download/safety-en.pdf). The messages contain no live numbers or links. [Sources and scope](notes/safety.md)
 
 ## “Which way does Bus 12 go?”
 
@@ -73,7 +109,7 @@ Turn a familiar screenshot into a practice card. Your family can read it as a pi
 ### Make a card for your family
 
 1. **[Choose screenshots](https://a842869143-source.github.io/tap-postcard/#en/create).** Take a screenshot before each tap, up to five per card.
-2. **Mark the spot.** Use **Cover details** to hide names, numbers and messages. Tap the button and write a short instruction.
+2. **Crop and cover.** Drag a box or tap opposite corners. Fine-tune each edge, cover names and messages, then mark the target and write a short hint.
 3. **Send the original.** Select **Review & share**. Check every screen, close-up and caption. Send the **original PNG** along with the text from **Copy instructions**.
 
 **Several screenshots look alike?** Duplicate a step and change the instruction. Apply a cover to the same area of matching images, then check each one for shifted content. Undo and redo let you revise marks, text, order and covers.
@@ -83,6 +119,8 @@ The QR code on a custom card opens the reader. Keep the strip of squares along t
 **Anyone with the picture can see anything left uncovered.** Skip payments, passwords, one-time codes, IDs and remote access.
 
 ## Teaching a group?
+
+[Open Teach](https://a842869143-source.github.io/tap-postcard/#en/plan/camera,favorite,photo/class) to ask the group where to tap. Reveal a close-up, then move on. Use the arrow keys to step through a lesson, **R** to show or hide the answer, **1–4** for lessons and **End** for the plan QR code. Teaching leaves the learner’s progress alone.
 
 <p align="center">
   <a href="media/post/lesson-cards-en.pdf">
@@ -136,9 +174,9 @@ The strip is unencrypted. Cropping, stickers and heavy compression can make it u
 
 Screenshots, drafts and progress stay in this tab’s memory. Leaving the editor clears undo history. Refreshing or closing the tab clears the draft. The app has no account system, analytics or third-party speech service. Read-aloud only uses voices the browser identifies as local. GitHub Pages receives ordinary page requests.
 
-Only open cards from people you trust. No calls go out, no photos get sent and no settings change. Follow the circles, try again without them or repeat just the tricky steps. The examples may differ from real screens. The app cannot control your phone or simulate swipes, long presses or typing. Sharing and saving pictures or opening offline HTML depend on your browser and messaging app.
+Only open cards from people you trust. No calls go out, no photos get sent and no settings change. Follow the circles, try again without them or repeat just the tricky steps. The examples may differ from your screen. Each custom step uses one tap. Swipes and long presses have their own exercises. TapPostcard cannot control your phone. Sharing and saving pictures or opening offline HTML depend on your browser and messaging app.
 
-[Safety and privacy](SECURITY.md)
+Help shows the app version and offline status. Browsers can clear their caches. Save the [standalone HTML](https://github.com/a842869143-source/tap-postcard/releases/latest/download/TapPostcard.html) for reliable offline practice. [Safety and privacy](SECURITY.md)
 
 </details>
 

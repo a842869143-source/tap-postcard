@@ -1,8 +1,10 @@
 # App artwork and type
 
-The stitched portraits and eight objects were made for TapPostcard with OpenAI image generation. These are local, transparent WebP exports of the project's [original illustrations](../media/post/README.md). The production build embeds the artwork, envelope, wordmark, paper grain, stitched edge and fonts in the HTML.
+The stitched portraits and twelve objects were made for TapPostcard with OpenAI image generation. These are local, transparent WebP exports of the project's [original illustrations](../media/post/README.md). The production build embeds the artwork, envelope, wordmark, paper grain, stitched edge and fonts in the HTML.
 
-- `garden.webp` and `garden-small.webp` reuse the felt landscape created for the repository cover. The plane and its stitched flight path are inline SVG. The mobile layout uses a separate portrait crop.
+- `room.webp` and `room-small.webp` show the family indoors. They have separate compositions for broad and narrow screens. The plane and its stitched flight path are inline SVG. Keep the people clear of both buttons at the 620 px breakpoint.
+- `garden.webp` and `garden-small.webp` are the landscape used for practice photos and the illustrated walkthrough.
+- `teatime.webp` accompanies the safety exercise. `workshop.webp` holds four patches for gestures, scam safety, plans and teaching, read left to right from the top.
 - `family.webp` is the 860 × 716 portrait used on the classroom sheet.
 - `park.webp` is the outing panorama. The home page and classroom sheet use different views of this illustration.
 - `app-192.png`, `app-512.png` and `app-maskable.png` are opaque launcher icons. Regenerate them from `icon.svg` with `npm run icons`, then rebuild.

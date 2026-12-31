@@ -19,13 +19,14 @@ FILES = {
 TOPICS = ("photo", "call", "type", "alarm", "weather", "bus", "camera", "favorite")
 for lang in ("zh", "en"):
     FILES[f"{lang}/handbook.pdf"] = ROOT / "media" / "post" / f"handbook-{lang}.pdf"
+    FILES[f"{lang}/safety.pdf"] = DIST / "kit" / f"safety-{lang}.pdf"
     FILES[f"{lang}/outing.pdf"] = DIST / "kit" / f"outing-{lang}.pdf"
     FILES[f"{lang}/classroom.pdf"] = DIST / "kit" / f"classroom-{lang}.pdf"
     FILES[f"{lang}/lesson-cards.pdf"] = ROOT / "media" / "post" / f"lesson-cards-{lang}.pdf"
     FILES[f"{lang}/sunflower.png"] = ROOT / "media" / "post" / f"sunflower-{lang}.png"
     for name in TOPICS:
         FILES[f"{lang}/{name}.gif"] = ROOT / "examples" / lang / f"{name}.gif"
-    for name in TOPICS + ("classroom", "outing"):
+    for name in TOPICS + ("classroom", "outing", "plan"):
         FILES[f"{lang}/{name}.png"] = ROOT / "examples" / lang / f"{name}.png"
 
 for path in FILES.values():
@@ -51,6 +52,7 @@ if args.release:
             FILES[f"{lang}/handbook.pdf"],
             FILES[f"{lang}/classroom.pdf"],
             FILES[f"{lang}/outing.pdf"],
+            FILES[f"{lang}/safety.pdf"],
             DIST / f"TapPostcard-demo-{lang}.mp4",
         ])
     if len({item.name for item in assets}) != len(assets):

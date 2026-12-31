@@ -167,7 +167,7 @@
 .controls .btn {
   flex: 1;
   font-size: 1.12em;
-  min-height: 3.1em;
+  min-height: max(44px, 3.1em);
   border-radius: 28px;
 }
 .controls .btn.soft {

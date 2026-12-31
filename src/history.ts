@@ -1,6 +1,6 @@
 import { MAX_STEPS } from './model.ts'
 import type { Draft, DraftStep, Rect } from './model.ts'
-import { maskBox } from './images.ts'
+import { maskBox, tapPixel } from './images.ts'
 
 interface Snapshot {
   draft: Draft
@@ -94,8 +94,8 @@ export function duplicateStep(draft: Draft, index: number): Draft | undefined {
 
 export function coversTap(step: DraftStep) {
   if (!step.point) return false
-  const x = Math.min(step.w - 1, Math.floor(step.point.x * step.w))
-  const y = Math.min(step.h - 1, Math.floor(step.point.y * step.h))
+  const x = tapPixel(step.point.x, step.w)
+  const y = tapPixel(step.point.y, step.h)
   return step.masks.some(mask => {
     const r = maskBox(mask, step)
     return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h

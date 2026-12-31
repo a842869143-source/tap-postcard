@@ -93,6 +93,15 @@ try {
         lang + ' ' + name + ' PDF',
       )
     }
+    await scan(
+      example('plan'),
+      [[708, 884, 318]],
+      [link('plan/camera,favorite,photo')],
+      lang + ' plan invitation',
+    )
+    const safety = pdf('dist/kit/safety-' + lang + '.pdf', [link('safety')])
+    // 41 mm code in the last row of a one-page reminder, including its quiet zone.
+    await scan(safety(), [[315, 1294, 243]], [link('safety')], lang + ' reminders')
     const cutouts = pdf('media/post/lesson-cards-' + lang + '.pdf', groups.daily.map(link))
     // The four take-home cards are an independent, fixed A4 layout.
     const cells = groups.daily.map((_, i) =>

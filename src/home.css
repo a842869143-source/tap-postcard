@@ -1,4 +1,4 @@
-/* The wide and portrait gardens have different horizons. The outer sky
+/* The two rooms and the park have different horizons. A second layer
    extends under the copy while the portrait keeps its aspect ratio. */
 .hello {
   position: relative;
@@ -919,6 +919,75 @@
 .paper-copy .collection-switch {
   margin: 0 0 1.15em;
   width: 100%;
+}
+.hello.daily {
+  background: #c7e1f7;
+}
+.hello.daily .garden-sky img {
+  width: 185%;
+  margin-left: -9%;
+}
+.hello.daily .hello-art {
+  aspect-ratio: 12 / 5;
+  position: absolute;
+  width: auto;
+  max-width: none;
+  right: 0;
+}
+.hello.daily .family-scene {
+  left: 38%;
+  mask-image: linear-gradient(to right, transparent, black 12%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%);
+}
+.hello.daily .airmail {
+  width: 14%;
+  top: 13%;
+  left: 42%;
+}
+@media (min-width: 621px) and (max-width: 800px) {
+  .hello.daily .family-scene {
+    left: 38%;
+  }
+  .app.large .hello.daily:lang(en) .family-scene {
+    left: 41%;
+  }
+  .app.large .hello-copy:lang(en) h1 {
+    font-size: clamp(36px, 5.65vw, 2.4em);
+  }
+  .app.large .hello-copy:lang(en) p {
+    font-size: 0.94em;
+  }
+  .app.large .hero-actions:lang(en) .btn {
+    font-size: 0.94em;
+    padding-inline: 0.74em;
+  }
+}
+@media (max-width: 620px) {
+  .hello.daily .garden-sky {
+    clip-path: none;
+  }
+  .hello.daily .garden-sky img {
+    width: 360%;
+    margin-left: -68%;
+  }
+  .hello.daily .family-scene {
+    inset: 0 0 0 auto;
+    aspect-ratio: 1;
+    height: 100%;
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 42%, black 50%),
+      linear-gradient(to right, transparent 16%, black 25%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent 42%, black 50%),
+      linear-gradient(to right, transparent 16%, black 25%);
+    mask-composite: intersect;
+  }
+  .hello.daily .hello-art {
+    aspect-ratio: 1;
+    width: 100%;
+    object-position: right bottom;
+  }
 }
 .hello.outing {
   background: #c1efef;

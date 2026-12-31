@@ -16,13 +16,18 @@ import { groups } from './model.ts'
 import { Collection } from './collection.tsx'
 import type { CollectionProps } from './collection.tsx'
 import type { Lesson, Topic, Lang, Bookmark } from './model.ts'
+import { pastedImages } from './images.ts'
 import { makeCard, openCard } from './postcard.ts'
+import { openPicture } from './plan-image.ts'
+import type { Plan } from './plan.ts'
 import { Back, useWords } from './ui.tsx'
-import { Badge, Family, Stationery } from './artwork.tsx'
+import type { Activity } from './artwork.tsx'
+import { Badge, Family, Stationery, Patch } from './artwork.tsx'
 
 type Actions = CollectionProps & {
   bookmark?: Bookmark
   start: (id: Topic, watching?: boolean, resume?: Bookmark) => void
+  activity: (name: Activity) => void
   create: () => void
   read: () => void
   sheet: () => void
@@ -47,6 +52,7 @@ export function Home({
   start,
   read,
   create,
+  activity,
   sheet,
   share,
   lang,
@@ -76,7 +82,7 @@ export function Home({
             <span>
               {outing
                 ? t('只在图片上练，不用定位或相机。', 'No GPS or camera needed.')
-                : t('不发照片，不拨号，也不改设置。', 'No real calls, texts or changes.')}
+                : t('不会发图、拨号或改设置。', 'No real calls, texts or changes.')}
             </span>
           </p>
         </div>
@@ -156,12 +162,31 @@ export function Home({
           })}
         </div>
       </section>
+      <nav class="workshop" aria-label={t('更多练习和教学', 'More ways to practice')}>
+        {(
+          [
+            ['gestures', t('练手势', 'Gestures'), t('长按、滑动和放大', 'Hold, swipe and zoom')],
+            ['safety', t('防骗练习', 'Scam safety'), t('遇到可疑消息怎么办', 'Spot a risky message')],
+            ['plan', t('家庭课单', 'Lesson plan'), t('挑几项，发给家人', 'Pick tasks to share')],
+            ['classroom', t('一起讲', 'Teach'), t('逐步提问，点开答案', 'Ask, then reveal')],
+          ] as const
+        ).map(([name, title, hint]) => (
+          <button key={name} class={'activity go-' + name} onClick={() => activity(name)}>
+            <Patch name={name} />
+            <span>
+              <strong>{title}</strong>
+              <small>{hint}</small>
+            </span>
+            <ChevronRight aria-hidden="true" />
+          </button>
+        ))}
+      </nav>
       <div class="card-shelf">
         <section class="make-banner open-banner">
           <Stationery kind="open" />
           <div class="make-copy">
             <h2>{t('家人发来一张图', 'Got a practice card?')}</h2>
-            <p>{t('选原图，看演示或跟着练。', 'Open the original PNG to watch or practice.')}</p>
+            <p>{t('练习图、课单邀请图都能打开。', 'Open an original card or plan image.')}</p>
           </div>
           <button class="btn soft" onClick={read}>
             <FolderOpen />
@@ -193,10 +218,12 @@ export function Home({
 export function Reader({
   home,
   start,
+  showPlan,
   lang,
 }: {
   home: () => void
   start: (lesson: Lesson) => void
+  showPlan: (ids: Plan) => void
   lang: Lang
 }) {
   const t = useWords()
@@ -226,13 +253,16 @@ export function Reader({
     setError('')
     setBusy(true)
     try {
-      const card = await openCard(file)
-      if (active.current) start(card)
+      const card = await openPicture(file)
+      if (!active.current) return
+      if ('plan' in card) showPlan(card.plan)
+      else start(card)
     } catch {
+      if (!active.current) return
       setError(
         t(
-          '没有读出完整的练习图。请选带有底部点阵的整张图，或让家人再发一次原图。',
-          'Could not read this card. Pick the whole picture with the strip at the bottom, or ask for the original.',
+          '没有读出完整的练习图。请保留底部小方格或课单上的二维码，让家人再发一次原图。',
+          'Could not read this card. Keep the full strip or all the plan codes. Ask for the original picture.',
         ),
       )
     } finally {
@@ -242,7 +272,7 @@ export function Reader({
   useEffect(() => {
     function paste(event: ClipboardEvent) {
       if (busy || document.querySelector('dialog[open]')) return
-      const file = Array.from(event.clipboardData?.files ?? []).find(f => f.type.startsWith('image/'))
+      const file = pastedImages(event.clipboardData)[0]
       if (!file) return
       event.preventDefault()
       void pick(file)
@@ -292,8 +322,8 @@ export function Reader({
           <h1>{t('打开练习图', 'Open a card')}</h1>
           <p>
             {t(
-              '选择家人发来的完整练习图，保留底部的小方格。也可以把原图拖进来或粘贴到这里。',
-              'Choose, drop or paste a card from someone you trust. Keep the entire picture, including the strip along the bottom.',
+              '选家人发来的练习图、课单邀请图或四码练习单。保留整张原图，也可以拖进来或粘贴到这里。',
+              'Choose, drop or paste a whole picture from someone you trust. Try a practice card, a plan invitation or a four-code sheet.',
             )}
           </p>
           <input

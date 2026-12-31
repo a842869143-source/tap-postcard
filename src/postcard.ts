@@ -100,8 +100,10 @@ function closeUp(c: Brush, img: HTMLImageElement, step: Step, X: number, Y: numb
   rounded(c, X, Y, W, H, 22)
   c.clip()
   c.drawImage(img, crop.x, crop.y, crop.w, crop.h, X, Y, W, H)
-  c.restore()
+  // A tap may be on the very first pixel after a crop. Keep the highlight
+  // clipped too, or its left edge can mark the reusable screen next door.
   outline(c, step, X + crop.atX * W, Y + crop.atY * H, W / crop.w, 76, 10)
+  c.restore()
 }
 
 export async function makeCard(lesson: Lesson): Promise<Blob> {
@@ -210,7 +212,10 @@ export async function makeCard(lesson: Lesson): Promise<Blob> {
 }
 
 export async function openCard(file: File): Promise<Lesson> {
-  const img = await fromFile(file)
+  return readCard(await fromFile(file))
+}
+
+export function readCard(img: HTMLImageElement): Lesson {
   const W = img.naturalWidth,
     H = img.naturalHeight
   // Read only the bottom band. Never interpret QR links, HTML, scripts or image metadata.
@@ -219,16 +224,20 @@ export async function openCard(file: File): Promise<Lesson> {
   const strip = surface(W, bandHeight, true)
   strip.drawImage(img, 0, bandHeight - H)
   const pixels = strip.getImageData(0, 0, W, bandHeight).data
+  strip.canvas.width = 0
   const plan = readPlan(W, H, (x, y) => {
     const i = ((y + bandHeight - H) * W + x) * 4
     return pixels[i]! + pixels[i + 1]! + pixels[i + 2]! < 420
   })
-  strip.canvas.width = 0
   const steps = plan.steps.map((s, i) => {
     const r = screenBox(s, i)
     const w = Math.round((r.w * W) / PAPER),
       h = Math.round((r.h * W) / PAPER)
-    const c = surface(Math.min(w, r.w), Math.min(h, r.h))
+    // A resized wide picture can round to e.g. 101 × 25. Keep every
+    // reconstructed frame inside the same v1 bounds for another round trip.
+    const cw = Math.min(w, r.w),
+      ch = Math.min(h, r.h)
+    const c = surface(Math.max(cw, Math.ceil(ch / 5)), Math.max(ch, Math.ceil(cw / 4)))
     c.drawImage(img, (r.x * W) / PAPER, (r.y * W) / PAPER, w, h, 0, 0, c.canvas.width, c.canvas.height)
     return { text: s.text, point: s.point, ...frame(c) }
   })

@@ -9,8 +9,17 @@ test('the home artwork and display fonts work offline at both text sizes', async
     for (const big of [false, true]) {
       const size = page.locator('.preferences [aria-pressed]')
       if ((await size.getAttribute('aria-pressed')) !== String(big)) await size.click()
-      for (const width of [320, 390, 609, 768, 1024, 1200, 1440]) {
+      for (const width of [320, 360, 390, 430, 520, 609, 620, 621, 670, 768, 800, 1024, 1200, 1440]) {
         await page.setViewportSize({ width, height: 844 })
+        // Wait for <picture> to switch sources across the 620px breakpoint.
+        await page.waitForFunction(() => {
+          const image = document.querySelector('.hello-art')
+          return (
+            image.complete &&
+            image.naturalHeight > 0 &&
+            (image.naturalWidth === image.naturalHeight) === innerWidth <= 620
+          )
+        })
         const defects = await page.evaluate(async () => {
           const failures = []
           await document.fonts.ready
@@ -31,9 +40,32 @@ test('the home artwork and display fonts work offline at both text sizes', async
               failures.push(button.className)
           }
           const hero = document.querySelector('.hello-art').getBoundingClientRect()
-          const cta = document.querySelector('.hero-actions .primary').getBoundingClientRect()
-          if (cta.right > hero.left + hero.width * 0.07 && cta.bottom > hero.top + hero.height * 0.15)
-            failures.push('portrait covers button')
+          // The daily image includes the wall. In both drawings the people
+          // begin at 55% across. Check the actual figures, not the blank wall.
+          const pocket = innerWidth <= 620
+          if (Math.abs(hero.width / hero.height - (pocket ? 1 : 2.4)) > 0.03)
+            failures.push('distorted artwork')
+          for (const item of document.querySelectorAll(
+            '.hero-actions .btn,.hello-copy h1,.hello-copy p',
+          )) {
+            const range = document.createRange()
+            range.selectNodeContents(item)
+            const rects = item.matches('button')
+              ? [item.getBoundingClientRect()]
+              : [...range.getClientRects()]
+            for (const r of rects) {
+              if (
+                r.right > hero.left + hero.width * 0.55 &&
+                r.bottom > hero.top + hero.height * (pocket ? 0.54 : 0.11)
+              )
+                failures.push(
+                  'portrait overlaps ' +
+                    item.tagName +
+                    ' by ' +
+                    Math.ceil(r.right - hero.left - hero.width * 0.55),
+                )
+            }
+          }
           if (document.documentElement.scrollWidth > innerWidth + 1) failures.push('horizontal scroll')
           return failures
         })

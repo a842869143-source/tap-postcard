@@ -175,10 +175,12 @@ function Paper({ lesson, page }: { lesson: Lesson; page?: number }) {
 }
 
 export function Guide({
+  plan,
   lesson,
   back,
   close,
 }: {
+  plan?: boolean
   lesson: Lesson | Lesson[]
   back: () => void
   close: () => void
@@ -215,7 +217,13 @@ export function Guide({
 
   return (
     <Dialog
-      title={collection ? t('四页步骤图', 'Four step guides') : t('一页操作指南', 'One-page guide')}
+      title={
+        plan
+          ? t('课单步骤图', 'Plan guides')
+          : collection
+            ? t('四页步骤图', 'Four step guides')
+            : t('一页操作指南', 'One-page guide')
+      }
       wide
       close={close}
     >
@@ -235,7 +243,11 @@ export function Guide({
       <div class="guide-controls">
         <button class="icon-text blue" data-testid="guide-back" onClick={back} ref={backButton}>
           <ChevronLeft />
-          {collection ? t('回练习单', 'Back to sheet') : t('返回分享', 'Back to sharing')}
+          {plan
+            ? t('回课单', 'Back to plan')
+            : collection
+              ? t('回练习单', 'Back to sheet')
+              : t('返回分享', 'Back to sharing')}
         </button>
         <button
           class="btn primary"

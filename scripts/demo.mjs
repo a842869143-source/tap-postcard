@@ -15,7 +15,7 @@ const file = pathToFileURL(resolve('dist/TapPostcard.html')).href
 const data = async (path, mime = 'image/png') =>
   'data:' + mime + ';base64,' + (await readFile(path)).toString('base64')
 const logo = await data('art/icon.svg', 'image/svg+xml')
-const people = await data('art/garden-small.webp', 'image/webp')
+const people = await data('art/room-small.webp', 'image/webp')
 const rounded = await data('art/card-latin.woff', 'font/woff')
 const display = await data('art/card-sc.woff', 'font/woff')
 const wordmark = await data('art/wordmark.svg', 'image/svg+xml')
@@ -192,6 +192,57 @@ async function film(lang) {
   await phone.locator('.see-demo').click()
   await phone.locator('.chapter').nth(3).click()
   await snapshot(2.4, 3, zh ? '还有几站？自己试试' : 'How many stops away?')
+  // Record the real guide, swipe, safety feedback, plan, and teaching views.
+  // The illustration contains no pointer or answer overlay added in post.
+  const sample = async selector =>
+    'data:image/png;base64,' +
+    (await phone.locator(selector).screenshot({ animations: 'disabled' })).toString('base64')
+  await stage.evaluate(() => {
+    Object.assign(document.querySelector('.pic').style, {
+      height: 'auto',
+      maxHeight: '554px',
+      top: '50%',
+      transform: 'translateY(-50%)',
+    })
+  })
+  await phone.goto(file + '#' + lang + '/gestures/swipe')
+  await phone.locator('.motion-open').click()
+  await phone.locator('.motion-buttons button').last().click()
+  await showCard(await sample('.gesture-guide'))
+  await phone.locator('.motion-try').click()
+  await snapshot(1.9, 0, zh ? '手指贴着照片，往左滑' : 'Slide a finger to the left')
+  // Show the real drag in progress between the two photos. In the
+  // reduced-motion view the example waits for release before changing.
+  await phone.emulateMedia({ reducedMotion: 'no-preference' })
+  const rect = await phone.locator('.gesture-photo').boundingBox()
+  const at = n => phone.mouse.move(rect.x + rect.width * n, rect.y + rect.height / 2, { steps: 5 })
+  await at(0.82)
+  await phone.mouse.down()
+  await at(0.45)
+  await snapshot(0.8, 0, zh ? '滑动照片' : 'Swipe the photo')
+  await at(0.18)
+  await phone.mouse.up()
+  await phone.locator('.gesture-next').waitFor()
+  await snapshot(1.6, 0, zh ? '换了一张！' : 'A new photo!')
+  await phone.emulateMedia({ reducedMotion: 'reduce' })
+  await phone.goto(file + '#' + lang + '/safety')
+  await phone.locator('.view-reminders').click()
+  await showCard(await sample('.safety-summary-list'))
+  await phone.locator('.safety-resume').click()
+  await snapshot(2.65, 0, zh ? '收到快递短信怎么办？' : 'A text about a parcel?')
+  await phone.locator('[data-choice=safer]').click()
+  await snapshot(2.4, 0, zh ? '自己打开购物应用核实' : 'Check in the shopping app')
+  await phone.goto(file + '#' + lang + '/plan/camera,favorite,photo')
+  await phone.locator('.plan-paper').waitFor()
+  await showCard(await data('examples/' + lang + '/plan.png'))
+  await snapshot(2.65, 0, zh ? '一个码，三项练习' : 'Three tasks, one QR code')
+  await phone.locator('.plan-class').click()
+  await phone.locator('.class-reveal').waitFor()
+  await snapshot(1.9, 0, zh ? '一起讲，先问问家人' : 'Ask where to tap')
+  await phone.locator('.class-reveal').click()
+  await snapshot(2.25, 0, zh ? '再揭开答案' : 'Then reveal the answer')
+  await phone.locator('.class-end').click()
+  await snapshot(2.55, 0, zh ? '把课单带回家' : 'Take the plan home')
   await phone.close()
   await stage.close()
   await writeFile(
@@ -233,6 +284,8 @@ async function film(lang) {
       ...base,
       '-vf',
       'fps=25,format=yuv420p',
+      '-t',
+      String(frames.reduce((total, f) => total + f.duration, 0)),
       '-c:v',
       'libx264',
       '-preset',

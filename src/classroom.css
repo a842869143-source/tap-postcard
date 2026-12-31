@@ -1,0 +1,484 @@
+/* A dark woven mat keeps the bright phone screen legible on a projector. */
+.app.classroom-page {
+  width: min(100%, 1660px);
+  padding: 0;
+}
+.classroom {
+  --felt: #145652;
+  --thread: #fff4c2;
+  --gutter: clamp(14px, 3vw, 54px);
+  --gap: clamp(10px, 1.8vh, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(var(--gap), env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+    max(var(--gap), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  background: var(--paper);
+}
+.classroom:fullscreen {
+  overflow: auto;
+  min-height: 0;
+}
+.classroom button,
+.class-bar,
+.class-bar > strong,
+.class-tools,
+.class-topics,
+.class-count,
+.class-return {
+  display: flex;
+  align-items: center;
+}
+.classroom button {
+  min-width: 44px;
+  min-height: 46px;
+  justify-content: center;
+  padding: 0.48em 0.84em;
+  gap: 0.4em;
+  font: 650 1.08em/1.35 var(--strong);
+  color: var(--felt);
+  background: #e0efeb;
+  border-radius: 14px;
+}
+.class-bar {
+  justify-content: space-between;
+  gap: 6px;
+}
+.class-bar > strong {
+  gap: 0.5em;
+  font: 650 1.36em/1.35 var(--heading);
+}
+.class-tools,
+.class-return {
+  gap: 0.5em;
+}
+.classroom .class-fullscreen {
+  background: transparent;
+}
+.classroom :is(.class-end, .class-restart) {
+  color: white;
+  background: var(--felt);
+}
+.class-stage,
+.class-takeaway {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  gap: clamp(18px, 4vw, 78px);
+}
+.class-mat {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  container-type: size;
+  min-height: 420px;
+  padding: clamp(24px, 4vh, 48px);
+  background: var(--felt);
+  border-radius: 32px;
+}
+.class-mat::before,
+.class-mat::after {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url('../art/grain.svg');
+  opacity: 0.22;
+}
+.class-mat::after {
+  inset: 10px;
+  border: 2px dashed var(--thread);
+  border-radius: 23px;
+  background: none;
+  opacity: 0.64;
+}
+.class-phone {
+  position: relative;
+  width: min(100%, calc(var(--ratio) * 65vh));
+  border-radius: 5.5% / 3.2%;
+  background: white;
+  box-shadow:
+    0 0 0 5px #162537,
+    0 0 0 6px #91a3b0,
+    0 10px 19px #071e2475;
+}
+@supports (height: 1cqh) {
+  .class-phone {
+    width: min(100%, calc(var(--ratio) * 100cqh));
+  }
+}
+.class-phone img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+.class-phone .ring {
+  width: 18%;
+  border-width: clamp(2px, 0.3vw, 6px);
+}
+.classroom:is([data-topic='photo'], [data-topic='call'])[data-step='0'] .class-phone .ring {
+  width: 14%;
+}
+.class-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.8vh, 36px);
+  justify-content: center;
+  padding-block: 0.75em;
+}
+.class-prompt {
+  margin-top: auto;
+}
+.class-count {
+  gap: 0.55em;
+  color: var(--felt);
+  font-size: clamp(1.15em, 1.8vw, 1.65em);
+}
+.class-count .badge {
+  width: 2.65em;
+}
+.class-count span:last-child {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--muted);
+  font: 600 0.92em/1.4 var(--strong);
+}
+.classroom h1 {
+  font-size: clamp(1.82em, 3.3vw, 3.7em);
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+.class-prompt h1 {
+  margin-top: 0.47em;
+}
+.classroom p:not(.notice),
+.class-takeaway ol {
+  font-size: clamp(1.125em, 1.62vw, 1.6em);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.class-detail,
+.class-invite {
+  margin-bottom: auto;
+}
+.class-detail {
+  width: min(100%, 54vh, 39em);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 2px #d0ddd8,
+    var(--lift);
+  background: white;
+}
+.class-detail .lens-inner {
+  border-radius: inherit;
+}
+.class-detail .ring {
+  border-width: clamp(3px, 0.4vw, 7px);
+}
+.class-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.6em;
+}
+.class-controls button {
+  min-height: max(50px, 3em);
+  font-size: clamp(1.1em, 1.4vw, 1.5em);
+}
+.classroom .class-reveal {
+  background: var(--gold);
+  color: #142e46;
+  box-shadow: inset 0 -3px 0 #9d610c34;
+}
+.classroom .class-reveal[aria-expanded='true'] {
+  background: white;
+  color: var(--felt);
+  box-shadow: inset 0 0 0 2px #99b7ae;
+}
+.class-topics {
+  gap: 0.55em;
+  justify-content: center;
+  align-items: stretch;
+}
+.classroom .class-topic {
+  flex: 1;
+  max-width: 24em;
+  background: transparent;
+  color: var(--ink);
+  font-size: clamp(1em, 1.29vw, 1.3em);
+  border: 1px solid #cad7d4;
+}
+.class-topic .badge {
+  width: 2.15em;
+}
+.class-topic b {
+  font: 650 1em/1 var(--heading);
+  color: var(--muted);
+}
+.class-topic[aria-current='step'] {
+  background: var(--felt);
+  color: white;
+  border-color: var(--felt);
+}
+.class-topic[aria-current='step'] b {
+  color: var(--gold);
+}
+.class-takeaway .qr {
+  width: min(100%, 62vh);
+  width: min(100%, 100cqh);
+  max-width: none;
+  height: auto;
+  border-radius: 10px;
+}
+.class-takeaway ol {
+  margin: 0;
+  padding-left: 1.5em;
+  color: var(--ink);
+  font-family: var(--strong);
+}
+.class-takeaway li::marker {
+  color: var(--felt);
+  font-weight: bold;
+}
+.class-return {
+  flex-wrap: wrap;
+}
+@media (hover: hover) {
+  .classroom button:not(:disabled):hover {
+    box-shadow: inset 0 0 0 2px currentColor;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+@media (max-width: 1060px) {
+  .class-controls :is(.class-prev, .class-next) {
+    padding-inline: 0.62em;
+  }
+  .class-controls button span,
+  .classroom .class-fullscreen span {
+    display: none;
+  }
+  .classroom .class-fullscreen {
+    padding-inline: 0;
+  }
+  .classroom .class-topic {
+    padding-inline: 0.5em;
+  }
+}
+@media (max-width: 850px) {
+  .class-topic .class-title {
+    display: none;
+  }
+  .class-controls {
+    gap: 6px;
+  }
+  .classroom .class-reveal {
+    padding-inline: 0.4em;
+  }
+  .classroom .class-reveal:lang(en) svg {
+    display: none;
+  }
+  .class-count {
+    font-size: 1em;
+  }
+  .classroom h1 {
+    font-size: 1.52em;
+  }
+}
+/* Keep the phone, the prompt and all three controls on the same screen.
+   Put the close-up on the opposite half of the picture from the target. */
+@media (max-width: 689px) and (min-height: 521px), (max-width: 529px) {
+  .classroom {
+    --gap: clamp(5px, 1.1vh, 12px);
+    --gutter: clamp(8px, 2.6vw, 16px);
+    --mat-height: clamp(228px, calc(100vh - 265px), 650px);
+    --mat-height: clamp(228px, calc(100svh - 265px), 650px);
+  }
+  .class-bar > strong,
+  .class-invite {
+    display: none;
+  }
+  .class-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(var(--mat-height), 1fr) auto;
+    gap: var(--gap);
+  }
+  .class-stage .class-copy {
+    display: contents;
+  }
+  .class-prompt {
+    grid-row: 1;
+    margin: 0;
+  }
+  .classroom h1 {
+    font-size: clamp(1.24em, 5.3vw, 1.62em);
+  }
+  .class-prompt h1 {
+    margin-top: 0.15em;
+    min-height: 2.56em;
+  }
+  .class-count {
+    gap: 0.35em;
+  }
+  .class-count .badge,
+  .class-topic .badge {
+    width: 1.9em;
+  }
+  .class-stage :is(.class-mat, .class-detail) {
+    grid-area: 2 / 1;
+  }
+  .class-mat {
+    min-height: 0;
+    padding: 18px;
+    border-radius: 19px;
+  }
+  .class-mat::after {
+    inset: 6px;
+    border-radius: 14px;
+  }
+  .class-detail {
+    width: min(67%, calc(var(--mat-height) * 0.59));
+    margin: 13px;
+    justify-self: center;
+    z-index: 1;
+    box-shadow:
+      0 0 0 4px white,
+      0 3px 14px #15373a75;
+  }
+  .class-detail.high {
+    align-self: start;
+  }
+  .class-detail.low {
+    align-self: end;
+  }
+  .class-controls {
+    grid-row: 3;
+  }
+  .classroom button {
+    min-height: 44px;
+    padding: 0.45em;
+    gap: 0.22em;
+    font-size: 1em;
+  }
+  .classroom .class-reveal {
+    min-height: 48px;
+    font-size: 1.06em;
+  }
+  .classroom .class-topic {
+    padding: 0.22em;
+  }
+  .class-tools,
+  .class-topics {
+    gap: 4px;
+  }
+  .class-takeaway {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    justify-content: center;
+  }
+  .class-takeaway .class-mat {
+    --code-mat: clamp(215px, 43vh, 460px);
+    height: var(--code-mat);
+  }
+  @supports not (height: 1cqh) {
+    .class-phone {
+      width: min(100%, calc(var(--ratio) * (var(--mat-height) - 36px)));
+    }
+    .class-takeaway .qr {
+      width: min(100%, calc(var(--code-mat) - 36px));
+    }
+  }
+  .class-takeaway .class-copy {
+    padding: 0 0.4em;
+    gap: 0.6em;
+  }
+  .class-takeaway p:not(.notice),
+  .class-takeaway ol {
+    font-size: 1em;
+  }
+}
+@media (max-width: 370px) {
+  .classroom .class-end svg,
+  .classroom .class-reveal svg {
+    display: none;
+  }
+}
+/* In landscape the lesson shortcuts share the toolbar to leave room for the phone. */
+@media (min-width: 530px) and (max-height: 520px) {
+  .classroom {
+    --gap: 5px;
+    --gutter: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+  }
+  .classroom button {
+    font-size: 1em;
+    min-height: 44px;
+    gap: 0.25em;
+    padding: 0.3em 0.5em;
+  }
+  .classroom .class-topic {
+    padding: 0;
+  }
+  .class-tools,
+  .class-topics {
+    gap: 4px;
+  }
+  .class-topics {
+    grid-area: 1 / 2;
+  }
+  .class-bar > strong,
+  .class-fullscreen span,
+  .class-controls button span,
+  .class-topic b,
+  .class-topic .class-title,
+  .class-count .badge {
+    display: none;
+  }
+  .class-stage,
+  .class-takeaway,
+  .classroom .notice {
+    grid-column: 1 / -1;
+  }
+  .class-stage,
+  .class-takeaway {
+    grid-template-columns: minmax(0, 39%) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .class-mat {
+    min-height: 222px;
+    border-radius: 16px;
+    padding: 15px;
+  }
+  .class-mat::after {
+    inset: 5px;
+    border-radius: 12px;
+  }
+  .class-copy {
+    padding-block: 0;
+    gap: 6px;
+  }
+  .classroom h1 {
+    font-size: clamp(1.16em, 5.8vh, 1.6em);
+  }
+  .classroom p:not(.notice),
+  .class-count,
+  .class-takeaway ol {
+    font-size: 1em;
+    line-height: 1.35;
+  }
+  .class-prompt h1 {
+    margin-top: 0.2em;
+  }
+  .class-detail {
+    width: min(100%, 50vh);
+  }
+}

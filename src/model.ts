@@ -131,11 +131,9 @@ export function isTopic(id: string): id is Topic {
   return (topics as readonly string[]).includes(id)
 }
 
+export const publicSite = 'https://a842869143-source.github.io/tap-postcard/'
 export function publicLink(route: Topic | 'open' | '', lang: Lang, location: Location): string {
   // Rebuild from origin/path. Never forward incoming query strings or other fragments.
-  const base =
-    location.protocol === 'https:'
-      ? new URL('./', location.href).href
-      : 'https://a842869143-source.github.io/tap-postcard/'
+  const base = location.protocol === 'https:' ? new URL('./', location.href).href : publicSite
   return base + '#' + lang + (route ? '/' + route : '')
 }

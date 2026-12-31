@@ -23,34 +23,13 @@ import type { JSX } from 'preact'
 import { publicLink, relativePoint } from './model.ts'
 import { accepts, wrongSpot } from './targets.ts'
 import { fromDetail } from './rehearsal.ts'
-import type { Lang, Lesson, Topic, Bookmark } from './model.ts'
+import type { Lesson, Topic, Bookmark } from './model.ts'
 import { Dialog, useWords } from './ui.tsx'
 import { Badge } from './artwork.tsx'
 import { Watch } from './watch.tsx'
 import { CloseUp, Review } from './review.tsx'
 
-function speech(phrase: string, lang: Lang, fallback: () => void) {
-  try {
-    const synth = window.speechSynthesis
-    const voice = synth.getVoices().find(v => v.localService && v.lang.toLowerCase().startsWith(lang))
-    // No implicit fallback to a network synthesizer for personal instructions.
-    if (!voice) {
-      fallback()
-      return
-    }
-    synth.cancel()
-    const request = new SpeechSynthesisUtterance(phrase)
-    request.voice = voice
-    request.lang = voice.lang
-    request.rate = 0.84
-    request.onerror = e => {
-      if (!['interrupted', 'canceled'].includes(e.error)) fallback()
-    }
-    synth.speak(request)
-  } catch {
-    fallback()
-  }
-}
+import { speech } from './speech.ts'
 
 function Ask({ lesson, n, close }: { lesson: Lesson; n: number; close: () => void }) {
   const t = useWords()
@@ -150,6 +129,7 @@ const outcomes: Record<Topic, [string, string]> = {
 
 interface Props {
   next?: Topic
+  inPlan?: boolean
   start: (id: Topic) => void
   lesson: Lesson
   share: (lesson?: Lesson) => void
@@ -167,6 +147,7 @@ interface Props {
 
 export function Practice({
   next,
+  inPlan,
   start,
   lesson,
   share,
@@ -319,9 +300,17 @@ export function Practice({
                   'That was practice. No real actions were taken on your phone.',
                 )}
           </p>
+          {inPlan && (
+            <button class="btn primary full continue-plan" onClick={() => (next ? start(next) : home())}>
+              {next
+                ? t('接着练 · ', 'Up next · ') + t(...titles[next])
+                : t('回到课单', 'Return to plan')}
+              <ChevronRight />
+            </button>
+          )}
           {tricky.length > 0 && (
             <button
-              class="btn full primary"
+              class={'btn full ' + (inPlan ? 'outline' : 'primary')}
               onClick={() =>
                 tryAgain(
                   [...tricky].sort((a, b) => a - b),
@@ -337,7 +326,7 @@ export function Practice({
             </button>
           )}
           <button
-            class={'btn full ' + (!tricky.length ? 'primary' : 'outline')}
+            class={'btn full ' + (!inPlan && !tricky.length ? 'primary' : 'outline')}
             onClick={() => tryAgain(all, order.length === all.length && !free)}
           >
             {free || order.length < all.length ? <RotateCcw /> : <EyeOff />}
@@ -368,6 +357,7 @@ export function Practice({
             </button>
           </div>
           {!preview &&
+            !inPlan &&
             (next && order.length === all.length ? (
               <button class="next-topic" onClick={() => start(next)}>
                 <Badge id={next} />

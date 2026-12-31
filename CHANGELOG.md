@@ -1,5 +1,16 @@
 # Releases
 
+## 1.4.0
+
+- [Family plans](https://a842869143-source.github.io/tap-postcard/#en/plan/camera,favorite,photo) combine one to four built-in tasks in any order. Choose a preset, share a single link or save an invitation image. Return to each unfinished task in this tab, repeat selected tasks or copy a note to family.
+- The offline reader recognizes a plan invitation or one of the two four-code sheets on a single device. Instructions from a v1 practice card still come from its strip. The public handout reader never follows a decoded URL.
+- [Teach](https://a842869143-source.github.io/tap-postcard/#en/plan/camera,favorite,photo/class) opens a question for each of the 28 built-in steps. Reveal a close-up, switch lessons, print just the chosen guides or finish with a QR code. A presentation does not give practice credit.
+- [Gestures](https://a842869143-source.github.io/tap-postcard/#en/gestures) adds a hold, a swipe, a brightness slider and a two-finger zoom on pictures. Each has a pausable, three-part demo, keyboard support and a single-click alternative.
+- [Scam safety](https://a842869143-source.github.io/tap-postcard/#en/safety) offers four fictional situations with explanations, private retries and a one-page printable reminder. See [sources and scope](notes/safety.md).
+- Crop an individual screenshot by dragging, selecting corners or adjusting edges. Positions and covers move with the crop. Check any tap outside the selection and use undo to recover a previous step.
+- A new indoor illustration distinguishes the two home sets. Help shows the app version and offline availability. The README, walkthrough and kit cover both languages.
+- Fixed missed startup links, a mark on the edge of an exported frame, out-of-range dimensions on a second export, repeated presenter key presses and navigation during selected retries. No new runtime dependency or change to the v1 wire format.
+
 ## 1.3.1
 
 - The button under a paused family link now describes the actual practice destination. For example, [Bus 12, step 3](https://a842869143-source.github.io/tap-postcard/#en/bus/watch/3) shows the third step and starts a new learner at step 1.

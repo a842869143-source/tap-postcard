@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  Crop,
   Eye,
   ImagePlus,
   ImageUp,
@@ -21,9 +22,10 @@ import {
   Trash2,
   Undo2,
 } from 'lucide-preact'
+import { CropDialog } from './crop-dialog.tsx'
 import { coversTap, duplicateStep, EditHistory, planCovers } from './history.ts'
 import type { TextField } from './history.ts'
-import { flatten, loadDraftImage } from './images.ts'
+import { flatten, loadDraftImage, pastedImages } from './images.ts'
 import {
   clamp,
   MAX_STEPS,
@@ -48,12 +50,14 @@ interface MarkupProps {
   corner: Point | null
   setCorner: (p: Point | null) => void
   replace: () => void
+  crop: (step: DraftStep) => void
   revision: number
   busy: boolean
 }
-function Markup({ s, change, corner, setCorner, replace, revision, busy }: MarkupProps) {
+function Markup({ s, change, corner, setCorner, replace, crop, revision, busy }: MarkupProps) {
   const t = useWords()
   const [cover, masking] = useState(false)
+  const [cropping, setCropping] = useState(false)
   const [moving, paint] = useState<Point | null>(null)
   const [cursor, aim] = useState<Point>(s.point ?? { x: 0.5, y: 0.5 })
   const down = useRef<number | null>(null)
@@ -141,6 +145,20 @@ function Markup({ s, change, corner, setCorner, replace, revision, busy }: Marku
         >
           <MousePointerClick />
           {t('标位置', 'Mark a tap')}
+        </button>
+        <button
+          class="crop-open"
+          aria-haspopup="dialog"
+          disabled={!!corner}
+          title={
+            corner
+              ? t('请先完成遮挡', 'Finish the cover first')
+              : t('裁剪这一步的截图', 'Crop this screenshot')
+          }
+          onClick={() => setCropping(true)}
+        >
+          <Crop />
+          {t('裁剪', 'Crop')}
         </button>
         <button
           aria-pressed={cover}
@@ -233,6 +251,17 @@ function Markup({ s, change, corner, setCorner, replace, revision, busy }: Marku
           {t('替换截图', 'Replace')}
         </button>
       </div>
+      {cropping && (
+        <CropDialog
+          step={s}
+          close={() => setCropping(false)}
+          save={next => {
+            setCropping(false)
+            masking(false)
+            crop(next)
+          }}
+        />
+      )}
     </section>
   )
 }
@@ -299,6 +328,20 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
   function setStep(step: DraftStep, field?: TextField) {
     commit({ ...draft, steps: steps.map((v, i) => (i === idx ? step : v)) }, idx, field)
   }
+  function applyCrop(step: DraftStep) {
+    const lost = s?.point && !step.point
+    if (lost) focusMissing.current = true
+    setStep(step)
+    rekey(revision + 1)
+    report(
+      lost
+        ? t('原来的点击位置已裁掉，请重新标位置。', 'The tap was cropped out. Mark a new spot.')
+        : t(
+            '已裁剪这一步。请检查点击位置和遮挡。',
+            'Cropped this step. Check the tap and privacy covers.',
+          ),
+    )
+  }
   function restore(redo: boolean) {
     if (busy) return
     if (corner) {
@@ -337,7 +380,7 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
     fail('')
     if (window.innerWidth <= 800) window.scrollTo(0, 0)
   }
-  async function files(items: File[], replacing = false) {
+  async function files(items: File[], replacing = false, pasted = false) {
     if (busy || !items.length || unfinishedCover()) return
     if (items.length > (replacing ? 1 : MAX_STEPS - count)) {
       fail(
@@ -368,6 +411,16 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
         // Choosing new images from the empty screen starts a separate card.
         if (!count) edits.clear()
         commit({ ...draft, steps: [...steps, ...imports] }, count)
+        if (pasted)
+          report(
+            t(
+              '已粘贴 ' + imports.length + ' 张截图。请先遮住隐私。',
+              'Pasted ' +
+                imports.length +
+                (imports.length === 1 ? ' screenshot.' : ' screenshots.') +
+                ' Cover private details first.',
+            ),
+          )
       }
     } catch (e) {
       if (!active.current) return
@@ -389,11 +442,19 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
   }
   useLayoutEffect(() => {
     const paste = (e: ClipboardEvent) => {
-      if (document.querySelector('dialog[open]')) return
-      const list = Array.from(e.clipboardData?.files ?? [])
+      if (busy || e.defaultPrevented || document.querySelector('dialog[open]')) return
+      // A copied selection can include both text and an image. Pasting in a
+      // text field should still insert the text, not unexpectedly add a step.
+      if (
+        e.target instanceof Element &&
+        e.target.closest('input, textarea, [contenteditable]') &&
+        e.clipboardData?.types.includes('text/plain')
+      )
+        return
+      const list = pastedImages(e.clipboardData)
       if (list.length) {
         e.preventDefault()
-        void files(list)
+        void files(list, false, true)
       }
     }
     const shortcut = (e: KeyboardEvent) => {
@@ -541,7 +602,7 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
       class="creator"
       onDragOver={e => {
         e.preventDefault()
-        dragging(true)
+        if (!document.querySelector('dialog[open]')) dragging(true)
       }}
       onDragLeave={e => {
         if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget))
@@ -550,6 +611,7 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
       onDrop={e => {
         e.preventDefault()
         dragging(false)
+        if (document.querySelector('dialog[open]')) return
         void files(Array.from(e.dataTransfer?.files ?? []))
       }}
     >
@@ -628,11 +690,10 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
               <button class="btn soft full" disabled={busy} onClick={sample}>
                 {t('没有截图？用示例试做', 'Try with sample pictures')}
               </button>
-              <span class="small">
-                {t(
-                  '支持粘贴、拖放或多选。PNG、JPG、WebP',
-                  'Paste, drop or select PNG, JPG or WebP pictures.',
-                )}
+              <span class="small paste-help">
+                {t('可多选、拖放或粘贴', 'Select, drop or paste')}
+                <kbd>Ctrl / ⌘ + V</kbd>
+                <span>{t('PNG、JPG、WebP', 'PNG, JPG, WebP')}</span>
               </span>
               <p class="safe small">
                 <ShieldCheck />
@@ -679,7 +740,11 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
                 </button>
               ))}
               {count < MAX_STEPS && (
-                <button class="add-step" onClick={() => add()}>
+                <button
+                  class="add-step"
+                  onClick={() => add()}
+                  title={t('也可粘贴截图', 'Or paste a screenshot') + ' (Ctrl / ⌘ + V)'}
+                >
                   <Plus />
                   {t('加一步', 'Add')}
                 </button>
@@ -706,6 +771,7 @@ export function Editor({ draft, update, sample, preview, share }: Props) {
             key={idx}
             s={s}
             change={setStep}
+            crop={applyCrop}
             replace={() => add(true)}
             revision={revision}
             busy={busy}

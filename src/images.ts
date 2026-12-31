@@ -89,11 +89,31 @@ export function frame(ctx: Brush): Frame {
   return { w: canvas.width, h: canvas.height, src }
 }
 
+// Keep new screenshots and crops inside the postcard reader's aspect-ratio limits.
+export function screenshotShape({ w, h }: Size) {
+  return Math.min(w, h) >= 64 && w / h >= 0.205 && w / h <= 3.95
+}
+
+// Only use files in a user-initiated paste event. Some browsers expose the
+// same file in both lists, so consult items only if files was empty.
+export function pastedImages(data: DataTransfer | null): File[] {
+  if (!data) return []
+  const files = Array.from(data.files ?? [])
+  if (!files.length) {
+    for (const item of Array.from(data.items ?? [])) {
+      if (item.kind !== 'file') continue
+      const file = item.getAsFile()
+      if (file) files.push(file)
+    }
+  }
+  return files.filter(f => !f.type || f.type.startsWith('image/'))
+}
+
 export async function loadDraftImage(file: File): Promise<DraftStep> {
   const img = await fromFile(file)
   const W = img.naturalWidth,
     H = img.naturalHeight
-  if (W / H < 0.205 || W / H > 3.95 || Math.min(W, H) < 64) throw new Error('shape')
+  if (!screenshotShape({ w: W, h: H })) throw new Error('shape')
   const r = Math.min(1, 1080 / W, 1920 / H)
   const c = surface(Math.round(W * r), Math.round(H * r))
   c.drawImage(img, 0, 0, c.canvas.width, c.canvas.height)
@@ -109,6 +129,12 @@ export function maskBox(mask: Rect, size: Size): Rect {
     w: Math.ceil((mask.x + mask.w) * size.w) - x,
     h: Math.ceil((mask.y + mask.h) * size.h) - y,
   }
+}
+
+// A tap exactly on a pixel boundary can land a rounding error to its left
+// after a crop (e.g. 29 / 100 * 100). Both the crop and cover check use this.
+export function tapPixel(value: number, length: number) {
+  return Math.min(length - 1, Math.floor(value * length + 1e-9))
 }
 
 export async function flatten(draft: Draft): Promise<Lesson> {

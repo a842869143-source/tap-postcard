@@ -5,6 +5,7 @@ import { watch } from 'node:fs'
 
 const read = path => readFile(path, 'utf8')
 const hash = str => createHash('sha256').update(str).digest('base64')
+const release = JSON.parse(await read('package.json')).version
 const script = async () =>
   (
     await build({
@@ -75,6 +76,9 @@ async function generate() {
       "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' blob: data:; font-src data:; manifest-src 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; script-src 'sha256-" +
       hash(js) +
       '\'">\n' +
+      '<meta name="application-version" content="' +
+      release +
+      '">' +
       '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fcfbf7">' +
       '<meta name="description" content="把手机截图做成家人能点着练的图片。TapPostcard turns screenshots into a picture your family can practice on. No accounts or uploads.">' +
       '<meta property="og:title" content="放心点 · TapPostcard"><meta property="og:description" content="发给家人的练习图，点错也没关系。Try a phone task without sending or changing anything.">' +

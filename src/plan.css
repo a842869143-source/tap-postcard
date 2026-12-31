@@ -1,0 +1,467 @@
+.plan-wrap {
+  max-width: 995px;
+  margin: auto;
+}
+.plan-wrap > .warning {
+  margin-top: 0.75em;
+}
+.plan-layout {
+  margin: 1.15em auto 2.3em;
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+  gap: clamp(2em, 6.5vw, 6.1em);
+  align-items: center;
+}
+.plan-paper {
+  position: relative;
+  isolation: isolate;
+  background: white;
+  box-shadow:
+    0 1px 0 #e0e6ec,
+    0 4px 0 -1px white,
+    0 7px 0 -2px #dce4ee,
+    0 14px 30px -10px #31497021;
+  border: 1px solid #d9e2ed;
+  border-radius: 20px 28px 28px 20px;
+  padding: 1.7em clamp(1.5em, 3.3vw, 2.7em) 1.8em;
+}
+.plan-paper::before {
+  content: '';
+  position: absolute;
+  inset: 1.35em auto 1.35em -7px;
+  width: 17px;
+  background: linear-gradient(to bottom, #6b89c9, #a0b8e6 10%, #5279be 19%, transparent 20%) top / 100%
+    2.3em;
+  clip-path: inset(0 0 0 0 round 8px);
+}
+.plan-heading,
+.plan-actions .small,
+.plan-list button,
+.plan-item,
+.plan-thread,
+.pick-topic,
+.picked-order li,
+.picked-order li div,
+.quick-plans,
+.pick-footer,
+.plan-reply label {
+  display: flex;
+  align-items: center;
+}
+.plan-heading {
+  gap: 0.83em;
+}
+.plan-heading .patch-plan {
+  width: 4.1em;
+}
+.plan-heading h1 {
+  font-size: 1.85em;
+  margin-bottom: 0.1em;
+}
+.plan-heading .edit-plan {
+  margin-left: auto;
+  background: var(--ice);
+  flex: none;
+}
+.plan-thread {
+  margin: 1.1em 0 0.62em;
+  gap: 0.3em;
+}
+.plan-thread i {
+  flex: 1;
+  height: 6px;
+  background: #e2e8f2;
+  border-radius: 4px;
+}
+.plan-thread .done {
+  background: var(--green);
+}
+.plan-list,
+.picked-order {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.plan-list {
+  margin-bottom: 1em;
+}
+.plan-list li + li,
+.picked-order li + li {
+  border-top: 1.5px dashed #cdd9e6;
+}
+.plan-list button {
+  gap: 1.1em;
+  text-align: left;
+  width: 100%;
+  padding: 1em 0.32em;
+  border-radius: 12px;
+}
+.plan-list .badge {
+  width: 3.42em;
+}
+.plan-list button > svg {
+  color: #566d8e;
+  margin-left: auto;
+}
+.plan-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.16em;
+}
+.plan-item strong {
+  font: 650 1.28em/1.42 var(--heading);
+}
+.plan-item > span {
+  font-size: 0.98em;
+  color: var(--muted);
+}
+.plan-seq {
+  display: grid;
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  place-items: center;
+  background: var(--ice);
+  color: var(--blue);
+  border-radius: 50%;
+  font: 650 1.08em var(--heading);
+}
+[aria-current='step'] .plan-seq {
+  color: white;
+  background: var(--blue);
+}
+.plan-seq.done {
+  color: var(--green);
+  background: #d8f3e9;
+}
+.plan-seq.done svg {
+  stroke-width: 2.8;
+}
+.start-over {
+  margin-top: 0.5em;
+}
+.plan-portrait {
+  height: auto;
+  width: 10.3em;
+  margin: 0 auto 0.85em;
+}
+.plan-actions {
+  text-align: center;
+}
+.plan-actions h2 {
+  font-size: 1.6em;
+}
+.plan-actions p {
+  font-size: 1.08em;
+  color: var(--muted);
+  margin: 0.58em 0 1.3em;
+  line-height: 1.62;
+  text-align: left;
+  text-wrap: pretty;
+}
+.plan-actions .btn + .btn {
+  margin-top: 0.78em;
+}
+.plan-actions p.small {
+  font-size: 0.94em;
+  gap: 0.57em;
+  margin-top: 1.2em;
+  align-items: flex-start;
+}
+.plan-actions .small svg {
+  margin-top: 0.21em;
+  color: var(--green);
+}
+.quick-plans {
+  flex-wrap: wrap;
+  gap: 0.38em;
+  margin: 1.1em 1.4em;
+}
+.quick-plans span {
+  margin-right: 0.56em;
+  color: var(--muted);
+}
+.quick-plans button[aria-pressed='false'] {
+  background: #f1f4f9;
+}
+.pick-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6em;
+  padding: 0 1.45em 1.44em;
+}
+.pick-columns > section {
+  min-width: 0;
+}
+.pick-columns h3 {
+  font-size: 1.16em;
+  margin-bottom: 0.84em;
+}
+.pick-columns .small {
+  font-size: 1em;
+  color: var(--muted);
+  margin-top: 0.66em;
+}
+.plan-catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6em;
+}
+.pick-topic {
+  position: relative;
+  background: white;
+  border: 1.5px solid #c3d1e1;
+  border-radius: 12px;
+  padding: 0.4em 0.65em;
+  min-height: 3.7em;
+  gap: 0.44em;
+  text-align: left;
+  font-size: 0.98em;
+  font-weight: 600;
+}
+.pick-topic .badge {
+  width: 2.05em;
+}
+.pick-topic[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: var(--ice);
+  color: #11398e;
+}
+.pick-topic svg.lucide {
+  position: absolute;
+  right: -4px;
+  top: -5px;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  padding: 2px;
+  stroke-width: 3;
+}
+.pick-topic:disabled .badge {
+  opacity: 0.65;
+}
+.picked-order li {
+  gap: 0.36em;
+  justify-content: space-between;
+  padding: 0.39em 0;
+}
+.picked-order .round {
+  height: 44px;
+  min-width: 44px;
+  width: 44px;
+  color: var(--blue);
+}
+.picked-order .remove-task {
+  color: #794637;
+}
+.picked-order .round svg.lucide {
+  width: 1.25em;
+  height: 1.25em;
+}
+.pick-footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  gap: 0.5em;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 1em 1.5em;
+  z-index: 1;
+}
+.plan-reply {
+  gap: 0.65em;
+}
+.plan-reply p:not(.small) {
+  font-size: 1.06em;
+}
+.plan-reply label {
+  gap: 0.65em;
+  cursor: pointer;
+  min-height: 46px;
+  font-weight: 600;
+}
+.plan-reply label input {
+  width: 1.38em;
+  height: 1.38em;
+  flex: none;
+}
+@media (hover: hover) {
+  .plan-list button:hover {
+    background: #f3f6fe;
+  }
+  .pick-topic:not(:disabled):hover {
+    box-shadow: 0 0 0 1px var(--blue);
+  }
+}
+@media (max-width: 920px) {
+  .plan-list button {
+    gap: 0.7em;
+  }
+  .plan-heading .patch-plan {
+    width: 3.4em;
+  }
+  .plan-heading h1 {
+    font-size: 1.54em;
+  }
+  .plan-layout {
+    gap: 2em;
+  }
+  .pick-columns {
+    gap: 1em;
+  }
+  .plan-heading .edit-plan {
+    padding-inline: 0.65em;
+  }
+}
+@media (max-width: 780px) {
+  .plan-wrap {
+    max-width: 36em;
+  }
+  .plan-layout {
+    display: block;
+    margin: 0.7em auto 1.4em;
+  }
+  .plan-actions {
+    padding: 2em 0.5em 0;
+    text-align: left;
+  }
+  .plan-actions p {
+    font-size: 1.02em;
+    margin-bottom: 1em;
+  }
+  .plan-actions .plan-portrait {
+    float: right;
+    margin-left: 1em;
+    width: 5em;
+  }
+  .plan-actions h2 {
+    font-size: 1.33em;
+  }
+  .plan-actions .btn {
+    clear: both;
+  }
+  .plan-paper {
+    padding: 1.15em 1.16em 1.4em 1.36em;
+  }
+  .plan-list button {
+    padding: 0.79em 0.1em;
+  }
+  .plan-list .badge {
+    width: 3em;
+  }
+  .plan-list .plan-item strong {
+    font-size: 1.16em;
+  }
+  .quick-plans {
+    margin: 0.8em 1em;
+  }
+  .quick-plans button {
+    padding-inline: 0.75em;
+  }
+  .quick-plans span {
+    display: none;
+  }
+  .pick-columns {
+    padding: 0 1em 1em;
+    grid-template-columns: 1fr;
+  }
+  .pick-columns h3 {
+    margin-bottom: 0.55em;
+  }
+  .pick-topic {
+    padding: 0.4em 0.45em;
+    min-height: 3.4em;
+  }
+  .pick-footer {
+    padding: 0.75em 1em;
+  }
+}
+@media (max-width: 470px) {
+  .plan-heading {
+    gap: 0.61em;
+  }
+  .plan-heading .patch-plan {
+    width: 2.82em;
+  }
+  .plan-heading h1 {
+    font-size: 1.38em;
+  }
+  .plan-paper {
+    padding: 1em 1em 1.12em 1.17em;
+  }
+  .plan-list .badge {
+    width: 2.6em;
+  }
+  .plan-list .plan-seq {
+    font-size: 0.96em;
+  }
+  .plan-list button {
+    gap: 0.61em;
+  }
+  .plan-item > span {
+    font-size: 0.93em;
+  }
+  .plan-list .plan-item strong {
+    font-size: 1.11em;
+  }
+  .app.large .plan-heading .patch-plan {
+    display: none;
+  }
+  .pick-topic .badge {
+    width: 1.78em;
+  }
+  .quick-plans .icon-text {
+    font-size: 0.94em;
+    padding-inline: 0.64em;
+  }
+  .picked-order li {
+    flex-wrap: wrap;
+  }
+  .picked-order li div {
+    margin-left: auto;
+  }
+  .plan-picker {
+    font-size: 0.97em;
+  }
+  .pick-footer .btn,
+  .pick-footer .text-btn {
+    font-size: 1em;
+    padding-inline: 0.66em;
+  }
+  .picked-order li strong {
+    font-size: 1em;
+  }
+}
+@media (max-width: 380px) {
+  .plan-heading .patch-plan,
+  .app.large .pick-topic .badge {
+    display: none;
+  }
+  .plan-list button > svg.lucide {
+    display: none;
+  }
+  .plan-list .plan-item strong {
+    font-size: 1.05em;
+  }
+  .app.large .plan-actions .plan-portrait {
+    display: none;
+  }
+  .pick-columns {
+    padding-inline: 0.75em;
+  }
+  .quick-plans {
+    margin-inline: 0.75em;
+  }
+  .quick-plans .icon-text {
+    font-size: 0.92em;
+  }
+  .pick-footer {
+    padding-inline: 0.66em;
+  }
+}
+@media (max-height: 450px) {
+  .plan-page .dialog-head,
+  .pick-footer {
+    position: static;
+  }
+}

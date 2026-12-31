@@ -282,10 +282,58 @@ test('launcher PNGs and every shortcut are available from the offline shell', as
     [512, 512, 'any'],
     [512, 512, 'maskable'],
   ])
-  expect(spec.targets).toEqual(['./#zh/open', './#zh/outing', './#zh/create'])
-  for (const [i, selector] of ['.reader', '.hello.outing', '.creator'].entries()) {
+  expect(spec.targets).toEqual(['./#zh/open', './#zh/outing', './#zh/create', './#zh/gestures'])
+  for (const [i, selector] of ['.reader', '.hello.outing', '.creator', '.gesture-panel'].entries()) {
     await page.goto('/' + spec.targets[i].slice(2))
     await page.reload()
     await expect(page.locator(selector)).toBeVisible()
   }
+})
+
+test('help distinguishes the standalone file, a cached site and a missing offline shell', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/#zh')
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
+  await page.locator('.preferences .round').click()
+  await expect(page.locator('.offline-info')).toHaveAttribute('data-offline', 'ready')
+  await expect(page.locator('.offline-info small')).toHaveText(/^v\d+\.\d+\.\d+$/)
+  await page.keyboard.press('Escape')
+  // This browser context is disposable. Remove one public test response.
+  await page.evaluate(async () => {
+    const name = (await caches.keys()).find(k => k.startsWith('tappostcard:'))
+    await (await caches.open(name)).delete('./index.html')
+  })
+  await page.locator('.preferences .round').click()
+  await expect(page.locator('.offline-info')).toHaveAttribute('data-offline', 'unknown')
+  await context.setOffline(true)
+  const { pathToFileURL } = await import('node:url')
+  const { resolve } = await import('node:path')
+  await page.goto(pathToFileURL(resolve('dist/TapPostcard.html')).href + '#en')
+  await page.locator('.preferences .round').click()
+  await expect(page.locator('.offline-info')).toHaveAttribute('data-offline', 'file')
+  await expect(page.locator('.offline-info a')).toHaveCount(0)
+})
+
+test('an immediate deep link during startup reaches the requested lesson and still goes back', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    document.addEventListener(
+      'DOMContentLoaded',
+      () => {
+        if (location.hash !== '#zh') return
+        // Some browsers replace an entry navigated before load. Keep one
+        // explicit home entry for the back-navigation assertion.
+        history.pushState(null, '', '#zh')
+        location.hash = 'zh/safety'
+      },
+      { once: true },
+    )
+  })
+  await page.goto(pathToFileURL(resolve('dist/TapPostcard.html')).href + '#zh')
+  await expect(page.locator('.safety-exercise')).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('.hello')).toBeVisible()
 })

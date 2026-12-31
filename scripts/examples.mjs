@@ -135,6 +135,30 @@ try {
       }
     }
     await page.close()
+
+    // The invitation has one public QR. Only step-by-step lesson images use
+    // the interactive PNG format. Print the same reminders available in-app.
+    const extras = await context.newPage()
+    await extras.goto(file + '#' + lang + '/plan/camera,favorite,photo')
+    await extras.locator('.plan-share').click()
+    await saveClick(extras, '.save-plan', 'examples/' + lang + '/plan.png')
+    await extras.keyboard.press('Escape')
+    await extras.goto(file + '#' + lang + '/safety')
+    await extras.locator('.view-reminders').click()
+    await extras.locator('.safety-end a').waitFor()
+    await extras.evaluate(async () => {
+      await document.fonts.ready
+      await Promise.all([...document.images].map(img => img.decode()))
+    })
+    const tips = await extras.pdf({
+      path: 'dist/kit/safety-' + lang + '.pdf',
+      preferCSSPageSize: true,
+      printBackground: false,
+      tagged: true,
+    })
+    assert.equal(tips.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length, 1)
+    await extras.close()
+    console.log('Saved the shared plan and one-page safety guide in ' + lang)
   }
 } finally {
   await browser.close()

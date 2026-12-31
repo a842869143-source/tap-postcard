@@ -47,6 +47,7 @@ export function serialize(lesson: Plan): Uint8Array {
   requireValid(lesson.steps.length >= 1 && lesson.steps.length <= MAX_STEPS)
   const steps = lesson.steps.map(({ text, point, w, h }): WireStep => {
     requireValid(validText(text, MAX_TEXT) && isInt(w, 1, 8192) && isInt(h, 1, 8192))
+    requireValid(w / h >= 0.2 && w / h <= 4)
     requireValid([point.x, point.y].every(n => Number.isFinite(n) && n >= 0 && n <= 1))
     return [text, Math.round(point.x * 1000), Math.round(point.y * 1000), w, h]
   })

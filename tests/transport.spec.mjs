@@ -6,7 +6,7 @@ const fixture = (
   await build({
     stdin: {
       contents:
-        "export {demo} from './src/lessons.ts';export {makeCard,openCard} from './src/postcard.ts';export {fromFile,surface} from './src/images.ts';",
+        "export {cropStep} from './src/crop.ts';export {demo} from './src/lessons.ts';export {makeCard,openCard} from './src/postcard.ts';export {fromFile,surface} from './src/images.ts';",
       resolveDir: process.cwd(),
     },
     bundle: true,
@@ -74,4 +74,68 @@ test('exercise loss and size boundaries with a saved 5-step picture', async ({ p
   expect(rows.rejected).toBe(true)
   expect(rows.results.filter(r => r.width < 220).every(r => !r.ok)).toBe(true)
   expect(rows.results.filter(r => r.edge >= 1600 && r.quality >= 0.55).every(r => r.ok)).toBe(true)
+})
+
+test('a tap on a cropped edge cannot paint its zoom ring onto the original picture', async ({
+  page,
+}) => {
+  await page.goto('about:blank')
+  await page.addScriptTag({ content: fixture })
+  const result = await page.evaluate(async () => {
+    const { cropStep, surface, makeCard, openCard } = transport
+    const before = surface(600, 800)
+    before.fillStyle = '#116a55'
+    before.fillRect(0, 0, 600, 800)
+    const step = await cropStep(
+      {
+        w: 600,
+        h: 800,
+        point: { x: 50 / 600, y: 0.5 },
+        text: 'Try here',
+        src: before.canvas.toDataURL(),
+        masks: [],
+      },
+      { x: 50, y: 32, w: 514, h: 736 },
+    )
+    const blob = await makeCard({ lang: 'en', title: 'Edge', steps: [step] })
+    const restored = await openCard(new File([blob], 'edge.png', { type: 'image/png' }))
+    const img = new Image()
+    img.src = restored.steps[0].src
+    await img.decode()
+    const out = surface(514, 736)
+    out.drawImage(img, 0, 0)
+    const bytes = out.getImageData(0, 0, 514, 736).data
+    let changed = 0
+    for (let i = 0; i < bytes.length; i += 4)
+      if (bytes[i] !== 17 || bytes[i + 1] !== 106 || bytes[i + 2] !== 85) changed++
+    return { point: restored.steps[0].point, changed }
+  })
+  expect(result).toEqual({ point: { x: 0, y: 0.5 }, changed: 0 })
+})
+
+test('a resized wide crop can be re-exported and read a second time', async ({ page }) => {
+  await page.goto('about:blank')
+  await page.addScriptTag({ content: fixture })
+  const result = await page.evaluate(async () => {
+    const { surface, makeCard, openCard, fromFile } = transport
+    const wide = surface(316, 80)
+    wide.fillStyle = '#605ea0'
+    wide.fillRect(0, 0, 316, 80)
+    const original = {
+      lang: 'en',
+      title: 'Wide',
+      steps: [{ text: 'Tap', point: { x: 0.5, y: 0.5 }, w: 316, h: 80, src: wide.canvas.toDataURL() }],
+    }
+    const source = await makeCard(original)
+    const img = await fromFile(new File([source], 'source.png', { type: 'image/png' }))
+    const resized = surface(235, Math.round((img.height * 235) / img.width))
+    resized.imageSmoothingEnabled = false
+    resized.drawImage(img, 0, 0, resized.canvas.width, resized.canvas.height)
+    const bytes = await new Promise(resolve => resized.canvas.toBlob(resolve))
+    const first = await openCard(new File([bytes], 'small.png', { type: 'image/png' }))
+    const again = await makeCard(first)
+    const second = await openCard(new File([again], 'again.png', { type: 'image/png' }))
+    return { title: second.title, point: second.steps[0].point }
+  })
+  expect(result).toEqual({ title: 'Wide', point: { x: 0.5, y: 0.5 } })
 })

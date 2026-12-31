@@ -6,7 +6,7 @@ The source of truth is [format.ts](../src/format.ts) for the wire representation
 
 ## Review cards and animated copies
 
-A subset of steps uses the same picture format as any other custom card. Its title and selected captions stay visible. Step rows keep their original order and are renumbered consecutively. The QR opens the reader. Built-in demo URLs use `/watch` for a full demonstration or `/watch/N` for a paused, one-based step. These public routes carry no picture data. An imported PNG, including a picture exported from a built-in task, is always treated as personal content. Its text cannot promote it to a public lesson.
+A subset of steps uses the same picture format as any other custom card. Its title and selected captions stay visible. Step rows keep their original order and are renumbered consecutively. The QR opens the reader. Built-in demo URLs use `/watch` for a full demonstration or `/watch/N` for a paused, one-based step. These public routes carry no picture data. An imported v1 practice card, including a picture exported from a built-in task, is always treated as personal content. Its text cannot promote it to a public lesson.
 
 The v1.3 interface knows the shapes and labels of some built-in controls. These are rendering hints only. A v1 packet still carries one normalized point per step. The reader draws a standard target on an imported card without inferring other regions. Printable guides and GIFs do not change the picture format.
 
@@ -60,3 +60,17 @@ The packet is always serialized by constructing new arrays from approved fields.
 The checksum catches some accidental changes to the packet. It neither authenticates a card nor checks the surrounding pixels. A malicious sender can create a misleading card. Printed sheets are for scanning the ordinary QR codes. Photographing a printed practice picture is not a supported import path.
 
 When changing the format, keep a decoder for released cards and add compressed fixtures before publishing a new magic value.
+
+
+## Opening public handouts on one device
+
+The v1.4 reader also accepts two public layouts. These are distinct from the v1 practice card. A valid v1 strip always takes precedence. Its screenshots and header QR are never searched for instructions. If a picture does not decode as a practice card, the reader can try these bounded layouts.
+
+| Handout | Expected size | Local recognition |
+| --- | --- | --- |
+| Plan invitation | 1080 × (754 + 166 × task count), 1–4 tasks | A 318 px square at x = 708 and y = height − 368. Its code must describe exactly as many unique tasks as the picture has rows. |
+| Four-code sheet | 1440 × 2036 | Four 430 px squares at x = 169 or 839 and y = 655 or 1258. All four must match the same published set, language, host and order. |
+
+The [handout reader](../src/plan-image.ts) checks for a width of 320–6000 px and a height within two pixels of the scaled layout. It samples only the specified regions. The fixed public site and a build’s own HTTPS directory are the recognized prefixes. The only result passed to the app is a list of known task IDs. The app builds an internal plan in the reader’s language. It does not request, open or copy the decoded URL. Private cards, arbitrary sites, mixed sets and custom text cannot be added to these plans. Use the original PNG. A cropped copy or a camera photo of the printout may be unreadable.
+
+A shared plan uses `#en/plan/camera,favorite,photo` or the corresponding Chinese route. The temporary `/review` position contains no selection. Reloading it returns to the plan. The `/class` view shows the same lessons without changing practice progress.

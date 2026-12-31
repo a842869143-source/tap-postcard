@@ -4,8 +4,11 @@ These files support the [Chinese](../../README.md) and [English](../../README.en
 
 | Files | Source and purpose |
 | --- | --- |
+| `together-*.webp` | The README opens the three-lesson photo plan. Each frame shows a real practice screen from that plan. The desktop and mobile compositions are separate. |
+| `gestures-*.webp`, `safety-*.webp`, `plan-*.webp`, `teach-*.webp` | Four linked activities using the app's felt icons and localized labels. |
+| `reminders-*.webp` | The safety exercise, captured before any choice. The messages are fictional. |
 | `park-*.webp` | A four-tap photo lesson in a felt sunflower garden. Each animation uses nine frames from the actual practice flow, with a separate layout for narrow screens. Only the phone and its caption change. |
-| `cover-*.webp` | A still of the Send step for readers who prefer reduced motion. Place the narrow, reduced-motion source first in each picture. |
+| `cover-*.webp` | A still of the last task in the photo plan for readers who prefer reduced motion. Place the narrow, reduced-motion source first in each picture. |
 | `photo-*`, `call-*`, `type-*`, `alarm-*` | Four linked tickets, one per task. Check that the step counts in the artwork and alternative text match the lessons. |
 | `weather-*`, `bus-*`, `camera-*`, `favorite-*` | Four outing tickets. The offline home page supplies the labels, counts, colors and badges during `npm run showcase`. |
 | `handbook-*.pdf` | Eight one-page A4 guides from the print layout. Run `npm run examples` to regenerate and `npm run verify:materials` to decode the printed codes. |
@@ -18,6 +21,6 @@ These files support the [Chinese](../../README.md) and [English](../../README.en
 | `practice-*.gif`, `practice-*.webp` | Optional close-ups of the photo lesson and a still of the final step. |
 | `strip-*.webp` | A detail from each [sample postcard](../../examples) showing why its bottom edge matters. Import the complete example PNG to practice. |
 
-The felt characters, objects and garden backgrounds were made for TapPostcard with OpenAI image generation. The screens and exported cards use only fictional content from [lessons.ts](../../src/lessons.ts) and [outing.ts](../../src/outing.ts). Display lettering uses [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc). The app ships its own [illustrations and font subsets](../../art/README.md) for offline use.
+The felt characters, objects, room and garden backgrounds were made for TapPostcard with OpenAI image generation. The screens and exported cards use only fictional content from [lessons.ts](../../src/lessons.ts) and [outing.ts](../../src/outing.ts). Display lettering uses [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc). The app ships its own [illustrations and font subsets](../../art/README.md) for offline use.
 
 When updating the artwork, check the repository home and the English file view separately. The sidebar leaves different amounts of room for the two pages. Test narrow and wide windows, light and dark themes, and reduced motion. Open each ticket and confirm the language and lesson. Keep private screenshots out of the repository.

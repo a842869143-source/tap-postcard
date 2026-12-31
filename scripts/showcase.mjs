@@ -1,6 +1,7 @@
 // Render the bilingual GitHub feature panel from a real offline session.
 // The example is fictional. No user profile, network or clipboard is used.
 import { chromium } from 'playwright'
+import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -315,8 +316,226 @@ async function tickets(browser, base, lang) {
     await writeFile('media/post/' + topic + '-' + lang + '.webp', Buffer.from(frame, 'base64'))
   }
 }
+
+// Use real screens from the three lessons linked by the README cover. The
+// numbers describe the order of lessons, not the tap count inside a lesson.
+async function family(lang) {
+  const zh = lang === 'zh'
+  const app = await browser.newPage({
+    offline: true,
+    reducedMotion: 'reduce',
+    viewport: { width: 390, height: 900 },
+    deviceScaleFactor: 2,
+  })
+  const frame = await browser.newPage({
+    offline: true,
+    deviceScaleFactor: 1.25,
+    reducedMotion: 'reduce',
+  })
+  const image = async (path, type = 'image/webp') => data(await readFile('art/' + path), type)
+  const room = await image('room.webp')
+  const portrait = await image('room-small.webp')
+  const envelope = await image('icon.svg', 'image/svg+xml')
+  const word = await image('wordmark.svg', 'image/svg+xml')
+  const photos = []
+  for (const [topic, step, label] of [
+    ['camera', 1, zh ? '拍照片' : 'Take a photo'],
+    ['favorite', 2, zh ? '点收藏' : 'Favorite it'],
+    ['photo', 3, zh ? '发照片' : 'Send it'],
+  ]) {
+    await app.goto(base + '#' + lang + '/' + topic)
+    for (let n = 0; n < step; n++)
+      await app
+        .locator('.practice[data-topic="' + topic + '"][data-step="' + n + '"] .screen')
+        .press('Enter')
+    const phone = app.locator('.practice[data-topic="' + topic + '"][data-step="' + step + '"] .screen')
+    await phone.locator('img').evaluate(im => im.decode())
+    await app.evaluate(() => document.activeElement.blur())
+    photos.push([data(await phone.screenshot({ animations: 'disabled' })), label])
+  }
+  for (const small of [false, true]) {
+    await frame.setViewportSize(small ? { width: 880, height: 920 } : { width: 1440, height: 640 })
+    await frame.setContent(`<!DOCTYPE html><html lang="${lang}"><meta charset="utf-8">
+   <style>
+    @font-face{font-family:Round;src:url('${rounded}')}
+    @font-face{font-family:Card;src:url('${sc}')}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden}
+    body::before{content:'';position:absolute;inset:0;z-index:-1;background:#c9e4f9 url('${room}') right center / cover no-repeat;border-radius:42px}
+    body{position:relative;isolation:isolate;color:#113469;
+        font-family:Round,Card,"Noto Sans SC","Microsoft YaHei",sans-serif}
+    main{position:absolute;inset:15px;border:2px dashed #fff9;border-radius:31px;pointer-events:none}
+    .copy{position:absolute;left:82px;top:74px}
+    .name{display:flex;align-items:center;gap:12px;font-size:39px;letter-spacing:-.02em}
+    .name img{width:61px}
+    .brand{display:block;width:344px;margin:27px 0 36px -4px}
+    .en .name{font-size:56px;gap:12px;margin:63px 0 35px}
+    .en .button{font-size:32px}
+    .en .name img{width:69px}
+    h1{font-size:${zh ? 45 : 43}px;font-weight:normal;letter-spacing:-.015em;line-height:1.34;margin:0}
+    .button{margin-top:41px;display:inline-flex;align-items:center;gap:17px;background:#214dd2;color:white;border-radius:100px;padding:19px 38px 20px;
+        font-size:${zh ? 37 : 36}px;box-shadow:0 5px 0 #123997,0 9px 18px #19449a38;line-height:1.28}
+    .button svg{width:31px;fill:#ffdb5a}
+    .phone{position:absolute;left:511px;top:52px;width:276px;border-radius:36px;padding:10px;transform:rotate(-5deg);
+       background:linear-gradient(125deg,#122d56,#314b70 42%,#132f5a);box-shadow:0 0 0 2px #617793,0 4px 0 2px #0d2037,0 20px 32px #0e264440,0 2px 8px #1b366a33}
+    #screen{display:block;width:100%;height:auto;border-radius:26px;background:#fff}
+    .caption{position:absolute;left:514px;width:275px;top:502px;text-align:center}
+    .caption span{display:inline-flex;align-items:center;gap:12px;justify-content:center;white-space:nowrap;line-height:1.1;font-size:${zh ? 36 : 32}px;background:white;padding:13px 26px 13px 16px;border-radius:48px;box-shadow:0 8px 21px #223d7533}
+    i{font:normal 29px/46px Round;width:46px;height:46px;color:white;background:#2354d5;border-radius:50%}
+    b{font-weight:normal}
+    @media(max-width:900px){
+     body::before{background-image:url('${portrait}');background-position:right bottom}
+     .copy{left:0;top:51px;width:100%}
+     .name{font-size:48px;position:absolute;left:468px;top:36px}
+     .name img{width:67px}
+     .brand{margin:0 0 0 72px;width:349px}
+     .en .name{font-size:88px;position:static;margin:0;justify-content:center}
+     .en .name img{width:110px}
+     h1{margin-top:31px;text-align:center;font-size:${zh ? 49 : 42}px}
+     br{display:none}
+     .button,.en .button{position:absolute;right:57px;top:244px;font-size:${zh ? 41 : 36}px}
+     .phone{left:74px;top:302px;width:300px}
+     .caption{left:96px;width:301px;top:767px}
+     .caption span{font-size:38px}
+    }
+   </style>
+   <body class="${lang}"><main></main>
+     <div class="copy"><div class="name"><img src="${envelope}" alt="">TapPostcard</div>
+      ${zh ? '<img class="brand" src="' + word + '" alt="">' : ''}
+      <h1>${zh ? '教家人用手机，<br>先在图上练一遍。' : 'Teach a phone task.<br> Practice on pictures.'}</h1>
+      <div class="button"><svg viewBox="0 0 30 34"><path d="M2 5Q2 0 7 2L28 14Q32 17 28 20L7 32Q2 34 2 29Z"/></svg>${zh ? '试试家庭课单' : 'Try the photo plan'}</div>
+     </div>
+     <div class="phone"><img id="screen" alt=""></div>
+     <div class="caption"><span><i></i><b></b></span></div>
+   </body></html>`)
+    const frames = []
+    for (const [i, [src, label]] of photos.entries()) {
+      await frame.evaluate(
+        async ({ src, i, label }) => {
+          document.querySelector('#screen').src = src
+          document.querySelector('i').textContent = String(i + 1)
+          document.querySelector('b').textContent = label
+          await document.fonts.ready
+          await Promise.all([...document.images].map(im => im.decode()))
+        },
+        { src, i, label },
+      )
+      frames.push(await frame.screenshot({ omitBackground: true }))
+      if (i === 2) await savePanel(frame, 'cover', lang, small)
+    }
+    // Encode from memory, keeping 2.2 seconds per lesson and alpha at the corners.
+    const movie = execFileSync(
+      'ffmpeg',
+      [
+        '-v',
+        'error',
+        '-f',
+        'image2pipe',
+        '-c:v',
+        'png',
+        '-framerate',
+        '5/11',
+        '-i',
+        'pipe:0',
+        '-fps_mode',
+        'passthrough',
+        '-c:v',
+        'libwebp_anim',
+        '-pix_fmt',
+        'bgra',
+        '-quality',
+        '88',
+        '-compression_level',
+        '5',
+        '-loop',
+        '0',
+        '-f',
+        'webp',
+        'pipe:1',
+      ],
+      { input: Buffer.concat(frames), maxBuffer: 8 * 1024 * 1024, windowsHide: true },
+    )
+    if (movie.toString('latin1').match(/ANMF/g)?.length !== 3) throw Error('Check animated cover')
+    await writeFile('media/post/together-' + lang + (small ? '-small' : '') + '.webp', movie)
+  }
+  await frame.close()
+  await app.close()
+}
+
+async function workshop(lang) {
+  const zh = lang === 'zh'
+  const app = await browser.newPage({
+    offline: true,
+    reducedMotion: 'reduce',
+    viewport: { width: 410, height: 864 },
+    deviceScaleFactor: 2,
+  })
+  const frame = await browser.newPage({
+    offline: true,
+    deviceScaleFactor: 1.5,
+    viewport: { width: 456, height: 152 },
+  })
+  const yarn = data(await readFile('art/workshop.webp'), 'image/webp')
+  const tea = data(await readFile('art/teatime.webp'), 'image/webp')
+  const grain = data(await readFile('art/grain.svg'), 'image/svg+xml')
+  const baseStyle = `
+    @font-face{font-family:Round;src:url('${rounded}')}
+    @font-face{font-family:Card;src:url('${sc}')}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden}
+    body{position:relative;color:#153254;font-family:Round,Card,"Noto Sans SC","Microsoft YaHei",sans-serif}
+ `
+  await app.goto(base + '#' + lang)
+  const names = await app.locator('.activity strong').allTextContents()
+  for (const [i, key] of ['gestures', 'safety', 'plan', 'teach'].entries()) {
+    await frame.setContent(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${baseStyle}
+    section{position:absolute;inset:8px;border-radius:41px;border:3px solid #d6e0ed;display:flex;align-items:center;color:#153560;
+      background:#fffefa;font-size:${zh ? 51 : 42}px;letter-spacing:-.012em;white-space:nowrap;gap:8px;padding:0 27px 0 12px}
+    span{flex:none;width:120px;height:120px;background:url('${yarn}') ${i % 2 === 0 ? '0' : '100%'} ${i < 2 ? '0' : '100%'} / 200% 200%}
+    svg{flex:none;width:27px;margin-left:auto;stroke:#2752bb;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:5px}
+   </style><body><section><span></span>${names[i]}<svg viewBox="0 0 32 48"><path d="M8 8 24 24 8 40"/></svg></section></body></html>`)
+    await savePanel(frame, key, lang, false)
+  }
+  await app.goto(base + '#' + lang + '/safety')
+  const scene = app.locator('.safety-exercise')
+  await scene.waitFor()
+  await app.evaluate(() => document.fonts.ready)
+  const screen = data(await scene.screenshot({ animations: 'disabled' }))
+  for (const small of [false, true]) {
+    await frame.setViewportSize(small ? { width: 820, height: 830 } : { width: 1344, height: 595 })
+    await frame.setContent(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${baseStyle}
+   section{width:100%;height:100%;position:relative;background:#fff0cb;border-radius:42px;isolation:isolate;overflow:hidden}
+   section:before{content:'';position:absolute;inset:0;opacity:.23;z-index:-1;background:url('${grain}')}
+   section:after{content:'';position:absolute;inset:15px;border-radius:32px;border:2px dashed #c57a3159;z-index:-1}
+   .family{width:516px;position:absolute;bottom:7px;left:62px}
+   .frame{width:${zh ? 465 : 433}px;position:absolute;right:128px;top:50%;transform:translateY(-50%) rotate(2deg);background:#fcfbf7;
+     padding:21px 21px 10px;border-radius:35px;box-shadow:0 15px 32px #72451333,0 2px 1px #ac864a36}
+   .frame img{display:block;width:100%;border-radius:18px}
+   h2,p{position:absolute;left:82px;margin:0;color:#50300c;font-weight:normal}
+   h2{font-size:${zh ? 55 : 58}px;top:60px;line-height:1.2;letter-spacing:-.012em}
+   p{display:flex;align-items:center;gap:16px;top:153px;background:#086454;color:#fff;font-size:36px;line-height:1.15;padding:20px 34px;border-radius:55px;box-shadow:0 5px 0 #084839}
+   svg{width:39px;fill:none;stroke:#ffda75;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+   @media(max-width:900px){
+     .family{width:385px;bottom:25px;left:9px}
+     .frame{width:${zh ? 432 : 414}px;right:37px;top:495px;transform:translateY(-50%)}
+     h2{top:53px;left:0;width:100%;text-align:center;font-size:56px}
+     p{left:50%;transform:translateX(-50%);white-space:nowrap;top:148px;font-size:35px;padding:16px 30px}
+   }
+  </style><body><section>
+    <img class="family" src="${tea}" alt="">
+    <h2>${zh ? '快递地址错了？' : 'A text about a parcel?'}</h2>
+    <p>${zh ? '试试防骗练习' : 'Try scam safety'}<svg viewBox="0 0 44 38"><path d="M4 19H40L25 4M40 19 25 34"/></svg></p>
+    <div class="frame"><img src="${screen}" alt=""></div>
+  </section></body></html>`)
+    await savePanel(frame, 'reminders', lang, small)
+  }
+  await app.close()
+  await frame.close()
+}
 try {
   for (const lang of ['zh', 'en']) {
+    await workshop(lang)
+    await family(lang)
     await tickets(browser, base, lang)
     await draw(lang)
     await features(lang)

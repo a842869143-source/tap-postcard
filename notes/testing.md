@@ -17,7 +17,22 @@ $env:TEST_ENGINE = 'webkit'
 npm run e2e
 ```
 
-Run `npm run examples` after a build to export the included fictional cards, re-open them in isolated offline tabs and render the classroom PDFs. This step uses Chromium. Run `npm run demo` to capture the current release walkthrough from those example cards. Run `npm run showcase` to render the new bilingual tickets, demo, review, editor and guide panels from the offline app. The other [README images](../media/post/README.md) are separate editorial exports. The animation step additionally needs ffmpeg with GIF and H.264 output. `python scripts/pack.py` uses Python 3's standard library to bundle the offline HTML, exercise images, instructions and PDFs. Use `python scripts/pack.py --release` after generating the two MP4 files to also produce a list of SHA-256 checksums. None of these steps publishes anything.
+Run `npm run examples` after a build to export the included fictional cards, re-open them in isolated offline tabs and render the classroom PDFs. This step uses Chromium. Run `npm run demo` to capture the current release walkthrough from those example cards. Run `npm run showcase` to render bilingual [README panels](../media/post/README.md), including the responsive three-scene covers. The animation commands also need ffmpeg with GIF, H.264 and animated WebP output. `python scripts/pack.py` uses Python 3's standard library to bundle the offline HTML, exercise images, instructions and PDFs. Use `python scripts/pack.py --release` after generating the two MP4 files to also produce a list of SHA-256 checksums. None of these steps publishes anything.
+
+## Version 1.4.0 test notes
+
+All 41 Node tests passed. On Windows, Chrome passed 97 browser tests. Playwright WebKit passed 96 and skipped the Chromium-only test that injects a multi-touch sequence through the DevTools Protocol. These are browser and emulated phone checks. Physical phones, assistive hardware, paper scans, chat services and classroom use still need hands-on testing.
+
+- [Plan tests](../tests/plan.spec.mjs) open a saved invitation and both four-code sheets offline on the same device. They check the order, language, invalid or mixed codes, separate progress, selected retries and what goes into the reply and link. [Classroom tests](../tests/classroom.spec.mjs) check hidden answers, keyboard navigation, the take-home code and the return to practice.
+- [Gesture tests](../tests/gestures.spec.mjs) cover all four exercises, paused motion, one-tap alternatives and canceled touches. In a separate Chrome replay, 11 of 20 quick taps on Next after a swipe were initially missed. After the fix the same scenario advanced correctly 24 times in 24 attempts. [Safety tests](../tests/safety.spec.mjs) cover both choices, explanations, local retries and the printable reminder.
+- [Cropping](../tests/crop.spec.mjs) and [picture transport](../tests/transport.spec.mjs) cover clipping, keeping covers and targets aligned, undo, masked pixels, original edge colors and a second export. The five-step JPEG test below still read 24 of 27 copies per engine. Keep the complete PNG.
+- In a separate offline check, each engine read 18 v1.3.1 cards in the new reader, the 18 new cards in v1.3.1 and the 18 new cards in the new reader. Titles, first instructions and step counts matched. This comparison covers the existing **card** format. Opening an invitation or a four-code sheet as a plan needs v1.4.0 or later.
+- A separate layout sweep in each engine covered 30 views, 20 viewports from 320 × 568 to 1920 × 1080 including landscape, two languages and two text sizes. The 2,400 cases per engine reported no horizontal overflow or undersized visible controls under the selected checks. This does not measure legibility for individual readers.
+- On loopback, the v1.3.1 offline cache updated to v1.4.0 in both engines. The open page stayed in place until reload. The new cache contained only six public files. Five routes reopened offline. [Journey tests](../tests/journey.spec.mjs) also check all four shortcuts and the offline status shown when a cached file is missing.
+
+### Check the finished classroom files
+
+After `npm run examples`, run `npm run verify:materials`. This optional release check requires Poppler's `pdfinfo` and `pdftoppm` on PATH and the same Chromium browser as the example generator. It reads the delivered PNG files, renders the PDFs at 144 dpi and decodes QR pixels in a separate offline page. It compares 78 QR targets and 42 PDF link annotations with the public language and lesson routes. These include the two one-step samples, which must point to the reader, both plan invitations and both one-page safety reminders. Keep a physical scan test on the release checklist when a printer and phone are available.
 
 ## Version 1.3.1 test notes
 
@@ -29,10 +44,6 @@ The release passed 22 Node tests and 63 Playwright tests in each of Chrome and P
 - A separate browser layout sweep covered both home screens and 28 demo steps, Chinese and English, both text sizes and 14 viewports from 320 × 568 to 1600 × 1000. Each engine checked 1,680 combinations for horizontal overflow, selected label clipping and overlap between the magnifier and marked target. No violations were observed in this sweep.
 - For compatibility, each browser read the eight original task PNGs from each of the v1.0.0, v1.1.0 and v1.2.0 Git tags. The v1.2.0 reader also recognized all 16 current task PNGs. The check compared step counts with networking disabled. The five-step JPEG stress test read 24 of 27 copies in each engine. The three 720 px long-edge copies are too narrow. Send the original PNG file.
 - The standalone file includes pictures, fonts, lessons and the PNG worker. The web cache contains only the HTML shell, manifest, SVG and three launcher PNGs. [Offline tests](../tests/journey.spec.mjs) reopen the three app shortcuts after disconnecting the test context.
-
-### Check the finished classroom files
-
-After `npm run examples`, run `npm run verify:materials`. This optional release check requires Poppler's `pdfinfo` and `pdftoppm` on PATH and the same Chromium browser as the example generator. It reads the delivered PNG files, renders the PDFs at 144 dpi and decodes QR pixels in a separate offline page. It compares 74 QR targets and 40 PDF link annotations with the public language and lesson routes. This includes the two one-step samples, which must point to the reader. Keep a physical scan test on the release checklist when a printer and phone are available.
 
 ## Version 1.2 test notes
 
